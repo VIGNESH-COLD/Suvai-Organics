@@ -53,7 +53,8 @@
                     <!-- Status Badge -->
                     <div class="flex items-center space-x-4">
                         <span class="px-4 py-2 rounded-full font-bold text-sm
-                            {% if order.status == 'completed' %} bg-green-100 text-green-800
+                            {% if order.status in ['delivered', 'completed'] %} bg-green-100 text-green-800
+                            {% elif order.status == 'shipped' %} bg-purple-100 text-purple-800
                             {% elif order.status == 'processing' %} bg-blue-100 text-blue-800
                             {% elif order.status == 'cancelled' %} bg-red-100 text-red-800
                             {% else %} bg-yellow-100 text-yellow-800 {% endif %}">
@@ -99,8 +100,8 @@
                                     {% for item in order.items %}
                                     <tr>
                                         <td class="px-6 py-4">
-                                            <div class="text-sm font-medium text-gray-900">{{ item.product.name }}</div>
-                                            <div class="text-xs text-gray-500">SKU: {{ item.product.sku }}</div>
+                                            <div class="text-sm font-medium text-gray-900">{{ item.display_name }}</div>
+                                            <div class="text-xs text-gray-500">SKU: {{ item.display_sku }}</div>
                                         </td>
                                         <td class="px-6 py-4 text-sm text-gray-500">₹{{ "%.2f"|format(item.price) }}
                                         </td>
@@ -110,12 +111,18 @@
                                     </tr>
                                     {% endfor %}
                                 </tbody>
-                                <tfoot class="bg-gray-50">
+                                <tfoot class="bg-gray-50 text-sm">
                                     <tr>
-                                        <td colspan="3" class="px-6 py-4 text-right font-bold text-gray-700">Total
-                                            Amount</td>
-                                        <td class="px-6 py-4 text-right font-bold text-green-700 text-xl">₹{{
-                                            "%.2f"|format(order.total_amount) }}</td>
+                                        <td colspan="3" class="px-6 py-2 text-right text-gray-600">Subtotal</td>
+                                        <td class="px-6 py-2 text-right font-medium text-gray-800">₹{{ "%.2f"|format(order.subtotal if order.subtotal else (order.total_amount / 1.18 if order.tax_amount else order.total_amount)) }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="px-6 py-2 text-right text-gray-600">GST (18%)</td>
+                                        <td class="px-6 py-2 text-right font-medium text-gray-800">₹{{ "%.2f"|format(order.tax_amount if order.tax_amount else 0.0) }}</td>
+                                    </tr>
+                                    <tr class="border-t">
+                                        <td colspan="3" class="px-6 py-3 text-right font-bold text-gray-800">Total Amount</td>
+                                        <td class="px-6 py-3 text-right font-bold text-green-700 text-xl">₹{{ "%.2f"|format(order.total_amount) }}</td>
                                     </tr>
                                 </tfoot>
                             </table>
@@ -168,20 +175,25 @@
                             <h2 class="text-xl font-bold text-gray-800 mb-4">Update Status</h2>
                             <form action="{{ url_for('update_order_status', order_id=order.id) }}" method="POST"
                                 class="space-y-3">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                 <button name="status" value="processing" type="submit"
-                                    class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition flex items-center justify-center">
-                                    <i class="fas fa-truck mr-2"></i> Mark as Processing
+                                    class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition flex items-center justify-center {% if order.status == 'processing' %}ring-2 ring-blue-400{% endif %}">
+                                    <i class="fas fa-box-open mr-2"></i> Mark as Processing
                                 </button>
-                                <button name="status" value="completed" type="submit"
-                                    class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition flex items-center justify-center">
-                                    <i class="fas fa-check-circle mr-2"></i> Mark as Completed
+                                <button name="status" value="shipped" type="submit"
+                                    class="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700 transition flex items-center justify-center {% if order.status == 'shipped' %}ring-2 ring-purple-400{% endif %}">
+                                    <i class="fas fa-truck mr-2"></i> Mark as Shipped
+                                </button>
+                                <button name="status" value="delivered" type="submit"
+                                    class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition flex items-center justify-center {% if order.status in ['delivered', 'completed'] %}ring-2 ring-green-400{% endif %}">
+                                    <i class="fas fa-check-circle mr-2"></i> Mark as Delivered
                                 </button>
                                 <button name="status" value="cancelled" type="submit"
-                                    class="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700 transition flex items-center justify-center">
+                                    class="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700 transition flex items-center justify-center {% if order.status == 'cancelled' %}ring-2 ring-red-400{% endif %}">
                                     <i class="fas fa-times-circle mr-2"></i> Cancel Order
                                 </button>
                                 <button name="status" value="pending" type="submit"
-                                    class="w-full bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600 transition flex items-center justify-center">
+                                    class="w-full bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600 transition flex items-center justify-center {% if order.status == 'pending' %}ring-2 ring-yellow-400{% endif %}">
                                     <i class="fas fa-undo mr-2"></i> Revert to Pending
                                 </button>
                             </form>

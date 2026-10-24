@@ -8,7 +8,7 @@ services:
       - "5000:5000"
     volumes:
       # Persist the SQLite database
-      - ./instance:/app/instance
+      - ./data:/app/data
       # Persist user uploaded images (products, gallery)
       - ./static/uploads:/app/static/uploads
       # Persist generated logos or static changes if needed

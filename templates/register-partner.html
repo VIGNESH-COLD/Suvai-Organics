@@ -233,6 +233,7 @@
                 </div>
 
                 <form action="{{ url_for('register_partner') }}" method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
                             <label class="block text-gray-700 mb-2" for="business-name">Business Name</label>

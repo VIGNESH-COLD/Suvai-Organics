@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{% block title %}Admin - Suvai Organics{% endblock %}</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -128,6 +129,16 @@
                             class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'partners' %}active{% endif %}">
                             <i class="fas fa-handshake w-5 mr-3 text-admin-accent"></i>
                             <span>Partners</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('contact_queries_manage') }}"
+                            class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'contacts' %}active{% endif %}">
+                            <i class="fas fa-envelope w-5 mr-3 text-admin-accent"></i>
+                            <span>Inquiries</span>
+                            {% if unread_queries_count is defined and unread_queries_count > 0 %}
+                            <span class="ml-auto bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full">{{ unread_queries_count }}</span>
+                            {% endif %}
                         </a>
                     </li>
                 </ul>

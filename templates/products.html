@@ -57,6 +57,9 @@
         <!-- Search Bar -->
         <div class="max-w-2xl mx-auto mb-10">
             <form action="{{ url_for('products') }}" method="GET" class="relative">
+                {% if selected_category %}
+                <input type="hidden" name="category" value="{{ selected_category }}">
+                {% endif %}
                 <input type="text" name="search" value="{{ search_query if search_query else '' }}"
                     placeholder="Search for rice, millet, oil..."
                     class="w-full pl-6 pr-14 py-4 rounded-full border border-gray-200 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-sm text-lg">
@@ -70,13 +73,13 @@
         {% if categories %}
         <!-- Category Filters -->
         <div class="flex flex-wrap justify-center gap-3 mb-8">
-            <a href="{{ url_for('products') }}"
-                class="category-btn px-6 py-2 rounded-full border border-gray-300 {% if not search_query %}active{% endif %}">
+            <a href="{{ url_for('products', search=search_query) }}"
+                class="category-btn px-6 py-2 rounded-full border border-gray-300 {% if not selected_category %}active{% endif %}">
                 All Products
             </a>
             {% for category in categories %}
-            <a href="{{ url_for('products', search=category) }}"
-                class="category-btn px-6 py-2 rounded-full border border-gray-300 {% if search_query == category %}active{% endif %}">
+            <a href="{{ url_for('products', category=category, search=search_query) }}"
+                class="category-btn px-6 py-2 rounded-full border border-gray-300 {% if selected_category == category %}active{% endif %}">
                 {{ category }}
             </a>
             {% endfor %}
@@ -128,6 +131,7 @@
                         </div>
 
                         <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit"
                                 class="w-12 h-12 rounded-full flex items-center justify-center transition shadow-md
                                     {% if product.stock > 0 %} bg-primary text-white hover:bg-dark hover:scale-110 {% else %} bg-gray-300 text-gray-500 cursor-not-allowed {% endif %}"

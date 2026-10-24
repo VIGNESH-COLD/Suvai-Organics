@@ -15,6 +15,7 @@
       </h3>
 
       <form action="{{ url_for('products_upload') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-1">Product SKU</label>
           <input type="text" name="sku" required
@@ -117,12 +118,18 @@
                   class="text-sm {% if product.stock > 5 %}text-green-600{% elif product.stock > 0 %}text-yellow-600{% else %}text-red-600{% endif %}">
                   Stock: {{ product.stock }}
                 </span>
-                <form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" class="inline"
-                  onsubmit="return confirm('Delete this product?')">
-                  <button type="submit" class="text-red-500 hover:text-red-700 text-sm">
-                    <i class="fas fa-trash"></i>
-                  </button>
-                </form>
+                <div class="flex items-center gap-2">
+                  <a href="{{ url_for('product_edit', product_id=product.id) }}" class="text-blue-600 hover:text-blue-800 text-sm p-1" title="Edit Product">
+                    <i class="fas fa-edit"></i>
+                  </a>
+                  <form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" class="inline"
+                    onsubmit="return confirm('Remove this product from the store?')">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="text-red-500 hover:text-red-700 text-sm p-1" title="Remove Product">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                </div>
               </div>
             </div>
           </div>

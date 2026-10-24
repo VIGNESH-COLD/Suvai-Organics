@@ -2,98 +2,132 @@
 
 A full-stack Flask application for selling organic products, featuring a complete customer shopping experience and a comprehensive admin management dashboard.
 
-## 📋 Prerequisites
+## Prerequisites
 
-- **Python 3.8+**
-- **pip** (Python package manager)
-- **Virtual Environment** (recommended)
+- Python 3.8+
+- pip (Python package manager)
+- Virtual Environment (recommended) or Docker Desktop
 
-## 🚀 Installation & Setup
+## Installation and Setup
 
-1. **Navigate to the project directory:**
+1. Navigate to the project directory:
    ```powershell
    cd "path/to/suvai-organics"
    ```
 
-2. **Create a virtual environment:**
+2. Create a virtual environment:
    ```powershell
    python -m venv venv
    ```
 
-3. **Activate the virtual environment:**
-   - **Windows (PowerShell):**
+3. Activate the virtual environment:
+   - Windows (PowerShell):
      ```powershell
      .\venv\Scripts\activate
      ```
-   - **Type:** You should see `(venv)` at the start of your command line.
+   - Linux/macOS:
+     ```bash
+     source venv/bin/activate
+     ```
+   You should see `(venv)` in your terminal prompt.
 
-4. **Install dependencies:**
+4. Install dependencies:
    ```powershell
    pip install -r requirements.txt
    ```
 
-## 🐳 Docker Setup (Recommended)
+## Docker Setup
 
-Run the application in a container without installing Python locally.
+Run the application inside a Docker container without local Python dependencies.
 
-1. **Install Docker Desktop**.
-2. **Start the application:**
+1. Ensure Docker Desktop is installed and running.
+2. Build and start the container:
    ```powershell
    docker-compose up --build
    ```
-3. **Access the website:** [http://localhost:5000](http://localhost:5000)
-4. **Stop the application:** Press `Ctrl+C` or run:
+3. Access the website: [http://localhost:5000](http://localhost:5000)
+4. Stop the container: Press `Ctrl + C` or run:
    ```powershell
    docker-compose down
    ```
 
-## ▶️ How to Start the Website (Manual)
+## Starting the Application (Local Development)
 
-1. **Ensure your virtual environment is activated** (`(venv)` is visible).
-2. **Run the Flask application:**
+1. Ensure your virtual environment is active.
+2. Start the Flask application:
    ```powershell
    python app.py
    ```
-3. **Open your browser** and visit:
+3. Open your browser and navigate to:
    - [http://localhost:5000](http://localhost:5000)
 
-## 🛑 How to Stop the Website
+## Stopping the Application
 
-1. Go to the terminal where the server is running.
-2. Press **`Ctrl + C`** to stop the server.
-3. To exit the virtual environment, type:
+1. Press `Ctrl + C` in the terminal where Flask is running.
+2. Deactivate the virtual environment when finished:
    ```powershell
    deactivate
    ```
 
-## 📖 How to Use
+## Testing
 
-### 👤 Customer Features
-- **Browse Products**: Visit the **Products** page to view and search for items.
-- **Register/Login**: Create a customer account to save your order history.
-- **Shopping Cart**: Add items to your cart. The cart is saved in your session.
-- **Checkout**: Place an order (login verified).
-- **Profile**: View your past orders and status.
+Run the automated test suite to verify application integrity, security, order workflows, and audit fixes:
 
-### 🔑 Admin Features
-- **Admin Login**: Access the admin panel at `/admin-login`.
-  - *Note: Check database or ask administrator for initial credentials.*
-- **Dashboard**: View real-time sales stats, recent orders, and inventory counts.
-- **Manage Products**: Add, edit, or delete products (`/products/upload`).
-- **Manage Orders**: View order details and update status (`Pending` -> `Shipped` -> `Delivered`).
-- **Manage Farmers/Partners**: Approve or reject registrations.
-- **Gallery**: Upload images to the gallery.
+```powershell
+python -m unittest tests/test_audit_fixes.py
+```
 
-## 📂 Project Structure
+Or with pytest if installed:
 
-- `app.py`: Main application entry point (Routes, Models, Config).
-- `templates/`: HTML files for frontend.
+```powershell
+pytest tests/test_audit_fixes.py -v
+```
+
+## Populating Real-World Products and Gallery
+
+To seed or refresh the authentic organic store catalog (cold-pressed oils, millets, heritage rice, wild honey, natural spices) and gallery photos:
+
+```powershell
+python scratch/populate_organic_store.py
+```
+
+## Application Features
+
+### Customer Features
+- Browse and Filter Products: Search by keyword or filter by organic category (Cold-Pressed Oils, Millets & Grains, Honey & Sweeteners, Spices & Masalas, Dairy & Ghee, Pulses & Lentils, Health Foods).
+- User Authentication: Secure registration and login with bcrypt password hashing and CSRF protection.
+- Shopping Cart: Add and manage product quantities in session cart.
+- Checkout & Order Confirmation: Input shipping address, calculate subtotal and taxes, and review invoice details.
+- Order History: Authenticated customer profile to track order statuses.
+- Contact and Inquiries: Send inquiries directly to the store management.
+- Farmer and Business Partner Applications: Register as an organic farming partner or distributor.
+
+### Admin Features
+- Admin Dashboard: Access via `/admin-login` to inspect revenue, orders, inventory levels, and customer activity.
+- Product Management: Add, edit, upload images, update inventory, and soft-delete products (`/products/upload`, `/product/edit/<id>`).
+- Order Management: Filter orders by status (Pending, Processing, Shipped, Delivered, Cancelled) and update delivery progress.
+- Partner and Farmer Approvals: Review, approve, or reject vendor and farmer submissions.
+- Contact Inquiries: View, triage, and mark inquiries as read or resolved (`/admin/contact-queries`).
+- Gallery Management: Upload and categorize real-world organic farm images.
+
+## Project Structure
+
+- `app.py`: Core application routes, SQLAlchemy models, authentication, CSRF validation, and startup migrations.
+- `data/`: SQLite database storage (`data/suvai.db`).
+- `templates/`: Jinja2 templates for store pages, customer auth, and admin interfaces.
   - `layout.html` / `admin-layout.html`: Base templates.
-- `static/`: CSS, JavaScript, and Images (`uploads/`, `images/`).
-- `instance/`: SQLite database file (`suvai.db`).
+  - `products.html`, `cart.html`, `checkout.html`, `order-confirmation.html`.
+  - `admin-dashboard.html`, `product-edit.html`, `contact-manage.html`.
+- `static/`:
+  - `uploads/`: Uploaded product images.
+  - `uploads/gallery/`: Gallery showcase photos.
+  - `css/`, `js/`, `images/`: Frontend styling and assets.
+- `tests/`: Automated test suite (`test_audit_fixes.py`).
+- `scratch/`: Database population and maintenance utilities.
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
-- **404 Errors**: Ensure URL is correct.
-- **Database Errors**: Delete `instance/suvai.db` and restart `app.py` to re-initialize (Warning: Data loss).
-- **Dependency Issues**: Run `pip install -r requirements.txt` again.
+- Port Conflict (Port 5000 in use): Ensure any previous Flask instances or background tasks are terminated, or change port in `app.run(port=...)`.
+- Missing Database Tables: The application runs automatic migrations on startup (`run_db_migrations()`).
+- Image Upload Permissions: Ensure the `static/uploads` and `static/uploads/gallery` directories have write permissions.
+- CSRF Token Errors: Ensure form submissions include `csrf_token` via the Jinja `{{ csrf_token() }}` helper.

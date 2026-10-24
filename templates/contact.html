@@ -445,9 +445,21 @@
                 <div class="bg-white rounded-xl shadow-lg p-8 scroll-section">
                     <h2 class="text-3xl font-heading font-bold text-primary mb-6">Send Us a Message</h2>
                     <p class="text-gray-700 mb-8">Have questions about our products, farming practices, or partnerships?
-                        Fill out the form below and we'll get back to you soon.</p>
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    <div class="mb-6 space-y-2">
+                        {% for category, message in messages %}
+                        <div class="p-4 rounded-lg text-sm font-medium {% if category == 'success' %}bg-green-100 text-green-800 border border-green-200{% elif category == 'error' %}bg-red-100 text-red-800 border border-red-200{% else %}bg-blue-100 text-blue-800 border border-blue-200{% endif %}">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endwith %}
 
                     <form action="{{ url_for('contact') }}" method="POST" class="space-y-6">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <div>
                             <label for="name" class="block text-gray-700 mb-2">Your Name</label>
                             <input type="text" id="name" name="name"
