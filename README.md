@@ -36,29 +36,50 @@ A full-stack Flask application for selling organic products, featuring a complet
    pip install -r requirements.txt
    ```
 
-## Docker Setup
+## Production & Docker Setup
 
-Run the application inside a Docker container without local Python dependencies.
+Run the application inside a production-hardened Docker container (Python 3.12, unprivileged user, Gunicorn WSGI server, healthcheck):
 
-1. Ensure Docker Desktop is installed and running.
+1. Copy the example environment file and configure secrets:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Generate a strong `SECRET_KEY`:
+   ```powershell
+   python -c "import secrets; print(secrets.token_hex(32))"
+   ```
+   Set `SECRET_KEY`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD` inside `.env`. For plain HTTP local Docker testing only, set `SESSION_COOKIE_SECURE=false` (keep `true` behind HTTPS in production).
+
 2. Build and start the container:
    ```powershell
    docker-compose up --build
    ```
-3. Access the website: [http://localhost:5000](http://localhost:5000)
+3. Access the website: [http://localhost:5000](http://localhost:5000) (Healthcheck: `GET /health`)
 4. Stop the container: Press `Ctrl + C` or run:
    ```powershell
    docker-compose down
    ```
 
+### Option 2: Render (Web Service) + TiDB Cloud (Database)
+
+1. Create a free Starter database cluster in **TiDB Cloud**, create a database (e.g., `suvai_organics`), and copy your host, port (`4000`), user, and password.
+2. Push this repo to GitHub and create a **Blueprint** (using `render.yaml`) or a **Docker Web Service** on Render with:
+   - **Health Check Path:** `/health`
+   - **Environment Variables:** `TIDB_HOST`, `TIDB_PORT=4000`, `TIDB_USER`, `TIDB_PASSWORD`, `TIDB_DB_NAME=suvai_organics`, `MYSQL_SSL=true`, `TRUST_PROXY_COUNT=1`, `SESSION_COOKIE_SECURE=true`, `SECRET_KEY`, and initial `ADMIN_USERNAME` / `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+
 ## Starting the Application (Local Development)
 
 1. Ensure your virtual environment is active.
-2. Start the Flask application:
+2. Initialize the database and create an admin account via CLI (or set `ADMIN_USERNAME` / `ADMIN_PASSWORD` environment variables):
+   ```powershell
+   flask --app app.py create-admin
+   ```
+3. Start the Flask application:
    ```powershell
    python app.py
    ```
-3. Open your browser and navigate to:
+   (Set `$env:FLASK_DEBUG="true"` only when local debugging is needed; debug mode is disabled by default.)
+4. Open your browser and navigate to:
    - [http://localhost:5000](http://localhost:5000)
 
 ## Stopping the Application
@@ -69,26 +90,12 @@ Run the application inside a Docker container without local Python dependencies.
    deactivate
    ```
 
-## Testing
+## Health Check
 
-Run the automated test suite to verify application integrity, security, order workflows, and audit fixes:
-
-```powershell
-python -m unittest tests/test_audit_fixes.py
-```
-
-Or with pytest if installed:
+Verify the running service and database connectivity:
 
 ```powershell
-pytest tests/test_audit_fixes.py -v
-```
-
-## Populating Real-World Products and Gallery
-
-To seed or refresh the authentic organic store catalog (cold-pressed oils, millets, heritage rice, wild honey, natural spices) and gallery photos:
-
-```powershell
-python scratch/populate_organic_store.py
+curl http://localhost:5000/health
 ```
 
 ## Application Features
@@ -121,9 +128,7 @@ python scratch/populate_organic_store.py
 - `static/`:
   - `uploads/`: Uploaded product images.
   - `uploads/gallery/`: Gallery showcase photos.
-  - `css/`, `js/`, `images/`: Frontend styling and assets.
-- `tests/`: Automated test suite (`test_audit_fixes.py`).
-- `scratch/`: Database population and maintenance utilities.
+  - `images/`: Logo and static image assets.
 
 ## Troubleshooting
 

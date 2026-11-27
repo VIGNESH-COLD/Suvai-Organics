@@ -1,24 +1,26 @@
-# Ignore virtual environment
+# Ignore virtual environments
 venv/
 env/
+.venv/
 
 # Ignore python cache files
 __pycache__/
 *.py[cod]
 *.so
 
-# Ignore git directory
+# Ignore git & local dev files
 .git/
 .gitignore
-
-# Ignore environment variables file (if any secrets)
-.env
-
-# Ignore database file (should be volume mapped, not copied initially to avoid overwriting)
-instance/suvai.db
-
-# Ignore vscode settings
+.pytest_cache/
 .vscode/
-
-# Ignore artifacts directory if inside project
 .gemini/
+
+# Ignore environment secrets
+.env
+.env.*
+
+# Ignore local database files (persisted via mounted volume)
+data/*.db
+data/*.db.*
+data/*.sqlite*
+instance/
