@@ -25,7 +25,7 @@ from flask_login import (
     LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 )
 from flask_bcrypt import Bcrypt
-from sqlalchemy import text, inspect, func, URL
+from sqlalchemy import text, inspect, func, URL, create_engine
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.utils import secure_filename
 
@@ -123,7 +123,7 @@ elif MYSQL_URI or TIDB_HOST:
             password=os.environ.get('TIDB_PASSWORD') or '',
             host=TIDB_HOST,
             port=int(os.environ.get('TIDB_PORT', '4000')),
-            database=(os.environ.get('TIDB_DB_NAME') or 'test').strip(),
+            database=(os.environ.get('TIDB_DB_NAME') or 'suvai_organics').strip(),
         )
 
     use_ssl = _env_bool(
@@ -560,10 +560,31 @@ def create_admin():
         app.logger.info("Initial admin account created for username '%s'.", admin_username)
 
 
+def _ensure_mysql_database():
+    """Create the target MySQL/TiDB database if it does not exist yet."""
+    if db.engine.dialect.name != 'mysql':
+        return
+    engine_url = db.engine.url
+    db_name = engine_url.database
+    if not db_name or not re.fullmatch(r'[A-Za-z0-9_]+', db_name):
+        return
+    server_url = engine_url.set(database=None)
+    connect_args = app.config.get('SQLALCHEMY_ENGINE_OPTIONS', {}).get('connect_args', {})
+    tmp_engine = create_engine(server_url, connect_args=connect_args, isolation_level='AUTOCOMMIT')
+    try:
+        with tmp_engine.connect() as conn:
+            conn.execute(text(f"CREATE DATABASE IF NOT EXISTS `{db_name}`"))
+    except Exception as exc:
+        app.logger.warning("Could not auto-create database '%s': %s", db_name, exc)
+    finally:
+        tmp_engine.dispose()
+
+
 def run_db_migrations():
     """Safely check and add any missing columns for backward-compatible evolution."""
     with app.app_context():
         try:
+            _ensure_mysql_database()
             db.create_all()
             insp = inspect(db.engine)
             is_mysql = db.engine.dialect.name == 'mysql'
