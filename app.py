@@ -660,10 +660,241 @@ def run_db_migrations():
             app.logger.warning("Migration note: %s", exc)
 
 
+DEFAULT_PRODUCTS = [
+    {
+        'sku': 'SUV-OIL-001',
+        'name': 'Marachekku Coconut Oil (Cold-Pressed)',
+        'category': 'Cold-Pressed Oils',
+        'price': 320.0,
+        'unit': '500 ml bottle',
+        'stock': 50,
+        'image_filename': 'suvai_coconut_oil.jpg',
+        'description': 'Traditional wood-pressed (marachekku) virgin coconut oil extracted from sun-dried copra. Unrefined and cold-extracted, ideal for South Indian cooking and hair care.',
+    },
+    {
+        'sku': 'SUV-OIL-002',
+        'name': 'Nallennai: Wood-Pressed Sesame Oil',
+        'category': 'Cold-Pressed Oils',
+        'price': 380.0,
+        'unit': '500 ml bottle',
+        'stock': 40,
+        'image_filename': 'suvai_sesame_oil.jpg',
+        'description': 'Authentic Tamil nallennai (gingelly oil) pressed in a wooden chekku with palm jaggery. Rich aroma suited for tempering, pickles, and everyday cooking.',
+    },
+    {
+        'sku': 'SUV-OIL-003',
+        'name': 'Chekku Groundnut Oil (Cold-Pressed)',
+        'category': 'Cold-Pressed Oils',
+        'price': 280.0,
+        'unit': '500 ml bottle',
+        'stock': 55,
+        'image_filename': 'suvai_groundnut_oil.jpg',
+        'description': 'Pure cold-pressed oil from native groundnut varieties. Unbleached with natural nutty flavor for deep frying, roasting, and daily meals.',
+    },
+    {
+        'sku': 'SUV-MIL-001',
+        'name': 'Thinai: Unpolished Foxtail Millet',
+        'category': 'Millets & Grains',
+        'price': 110.0,
+        'unit': '1 kg pack',
+        'stock': 80,
+        'image_filename': 'suvai_foxtail_millet.jpg',
+        'description': 'Naturally grown unpolished foxtail millet (thinai) retaining natural fiber and minerals. Ideal for pongal, dosa batter, upma, and khichdi.',
+    },
+    {
+        'sku': 'SUV-MIL-002',
+        'name': 'Kambu: Pearl Millet (Bajra)',
+        'category': 'Millets & Grains',
+        'price': 95.0,
+        'unit': '1 kg pack',
+        'stock': 70,
+        'image_filename': 'suvai_pearl_millet.jpg',
+        'description': 'Rainfed Tamil Nadu pearl millet (kambu) dried naturally on farm yards. Suited for traditional kambu koozh, dosai, and flatbreads.',
+    },
+    {
+        'sku': 'SUV-GRN-001',
+        'name': 'Mappillai Samba: Heritage Red Rice',
+        'category': 'Millets & Grains',
+        'price': 145.0,
+        'unit': '1 kg pack',
+        'stock': 60,
+        'image_filename': 'suvai_mappillai_samba.jpg',
+        'description': 'Traditional Tamil heirloom red rice grown without synthetic pesticides. Unpolished grain with hearty texture for sadam, biryani, and pongal.',
+    },
+    {
+        'sku': 'SUV-GRN-002',
+        'name': 'Karuppu Kavuni: Heritage Black Rice',
+        'category': 'Millets & Grains',
+        'price': 180.0,
+        'unit': '1 kg pack',
+        'stock': 35,
+        'image_filename': 'suvai_black_rice.jpg',
+        'description': 'Whole-grain heritage black rice prized in Tamil cuisine for sweet payasam, kanji, and steamed rice bowls.',
+    },
+    {
+        'sku': 'SUV-HON-001',
+        'name': 'Wild Forest Honey (Raw & Unfiltered)',
+        'category': 'Honey & Sweeteners',
+        'price': 480.0,
+        'unit': '500 g glass jar',
+        'stock': 30,
+        'image_filename': 'suvai_wild_honey.jpg',
+        'description': 'Raw multi-floral honey gathered sustainably from Western Ghats forest flora. Unheated and unfiltered with natural floral aroma.',
+    },
+    {
+        'sku': 'SUV-SWT-001',
+        'name': 'Karupatti: Traditional Palm Jaggery',
+        'category': 'Honey & Sweeteners',
+        'price': 220.0,
+        'unit': '500 g block',
+        'stock': 45,
+        'image_filename': 'suvai_palm_jaggery.jpg',
+        'description': 'Slow-simmered palmyra palm jaggery (karupatti) crafted in small rural batches with zero chemical clarifiers. Rich flavor for coffee and sweets.',
+    },
+    {
+        'sku': 'SUV-SWT-002',
+        'name': 'Nattu Sakkarai: Country Cane Sugar',
+        'category': 'Honey & Sweeteners',
+        'price': 90.0,
+        'unit': '1 kg pack',
+        'stock': 65,
+        'image_filename': 'suvai_country_sugar.jpg',
+        'description': 'Unrefined brown country sugar made from naturally grown sugarcane juice with no sulphur or bleaching agents.',
+    },
+    {
+        'sku': 'SUV-SPC-001',
+        'name': 'Salem Manjal: Stone-Ground Turmeric Powder',
+        'category': 'Spices & Masalas',
+        'price': 165.0,
+        'unit': '250 g pack',
+        'stock': 85,
+        'image_filename': 'suvai_turmeric.jpg',
+        'description': 'Sun-cured Salem turmeric fingers stone-ground at low temperature for vibrant golden color and rich natural aroma.',
+    },
+    {
+        'sku': 'SUV-SPC-002',
+        'name': 'Kuzhambhu Milagai: Sambar Chilli Powder',
+        'category': 'Spices & Masalas',
+        'price': 140.0,
+        'unit': '250 g pack',
+        'stock': 60,
+        'image_filename': 'suvai_chilli_powder.jpg',
+        'description': 'Sun-dried native chilli varieties milled cleanly for balanced heat and rich color in sambar, kuzhambhu, and rasam.',
+    },
+    {
+        'sku': 'SUV-SPC-003',
+        'name': 'Karuveppilai Podi: Curry Leaf Powder',
+        'category': 'Spices & Masalas',
+        'price': 120.0,
+        'unit': '200 g jar',
+        'stock': 50,
+        'image_filename': 'suvai_curry_leaf_powder.jpg',
+        'description': 'Fragrant shade-dried curry leaves slow-roasted with lentils and spices. Ready to mix with hot rice, ghee, idli, or dosa.',
+    },
+    {
+        'sku': 'SUV-GHE-001',
+        'name': 'A2 Desi Cow Ghee (Bilona Method)',
+        'category': 'Dairy & Ghee',
+        'price': 890.0,
+        'unit': '500 ml glass jar',
+        'stock': 20,
+        'image_filename': 'suvai_a2_ghee.jpg',
+        'description': 'Small-batch bilona ghee hand-churned from cultured curd of pasture-grazed native cows. Golden danedar texture and rich aroma.',
+    },
+    {
+        'sku': 'SUV-DAL-001',
+        'name': 'Kollu: Whole Horse Gram',
+        'category': 'Pulses & Lentils',
+        'price': 130.0,
+        'unit': '1 kg pack',
+        'stock': 55,
+        'image_filename': 'suvai_horse_gram.jpg',
+        'description': 'Dryland-grown native horse gram (kollu) suited for traditional South Indian rasam, kollu podi, and sundal.',
+    },
+    {
+        'sku': 'SUV-DAL-002',
+        'name': 'Ulundhu: Whole Black Urad Dal',
+        'category': 'Pulses & Lentils',
+        'price': 160.0,
+        'unit': '1 kg pack',
+        'stock': 50,
+        'image_filename': 'suvai_urad_dal.jpg',
+        'description': 'Unpolished whole black urad dal (karuppu ulundhu) prized for fluffy idli/dosa batter and traditional ulundhu kali.',
+    },
+    {
+        'sku': 'SUV-HLT-001',
+        'name': 'Sukku Malli Coffee: Dry Ginger Herbal Mix',
+        'category': 'Health Foods',
+        'price': 195.0,
+        'unit': '200 g pack',
+        'stock': 40,
+        'image_filename': 'suvai_herbal_coffee.jpg',
+        'description': 'Soothing caffeine-free Tamil blend of roasted coriander seeds (malli), dry ginger (sukku), pepper, and palm jaggery.',
+    },
+]
+
+DEFAULT_GALLERY = [
+    ('gallery_paddy_fields.jpg', 'Golden Paddy Fields in Tamil Nadu Delta Region', 'Farming'),
+    ('gallery_wood_press.jpg', 'Traditional Marachekku (Wooden Oil Press) at Work', 'Process'),
+    ('gallery_bee_keeping.jpg', 'Wild Bee Keeping in the Western Ghats Forests', 'Nature'),
+    ('gallery_organic_harvest.jpg', 'Seasonal Produce Harvest from Partner Farms', 'Harvest'),
+    ('gallery_native_cows.jpg', 'Native Kangayam Cows Grazing on Open Pastures', 'Livestock'),
+    ('gallery_soil_prep.jpg', 'Natural Soil Preparation and Composting', 'Process'),
+    ('gallery_millet_drying.jpg', 'Sun-Drying of Native Millets in Village Courtyard', 'Process'),
+    ('gallery_spices_harvest.jpg', 'Freshly Harvested Spices: Turmeric & Chillies', 'Harvest'),
+]
+
+
+def seed_default_catalog(force=False):
+    """Populate initial Tamil Nadu catalog and gallery records if tables are empty (or when forced)."""
+    with app.app_context():
+        inserted_products = 0
+        if force or Product.query.count() == 0:
+            for item in DEFAULT_PRODUCTS:
+                if Product.query.filter_by(sku=item['sku']).first():
+                    continue
+                img_path = os.path.join(app.config['UPLOAD_FOLDER'], item['image_filename'])
+                prod = Product(
+                    sku=item['sku'],
+                    name=item['name'],
+                    description=item['description'],
+                    price=item['price'],
+                    unit=item['unit'],
+                    category=item['category'],
+                    stock=item['stock'],
+                    image_filename=item['image_filename'] if os.path.exists(img_path) else None,
+                    is_active=True,
+                )
+                db.session.add(prod)
+                inserted_products += 1
+
+        inserted_gallery = 0
+        if force or GalleryItem.query.count() == 0:
+            for filename, caption, category in DEFAULT_GALLERY:
+                if GalleryItem.query.filter_by(filename=filename).first():
+                    continue
+                if os.path.exists(os.path.join(app.config['GALLERY_FOLDER'], filename)):
+                    db.session.add(GalleryItem(filename=filename, caption=caption, category=category))
+                    inserted_gallery += 1
+
+        if inserted_products or inserted_gallery:
+            db.session.commit()
+        return inserted_products, inserted_gallery
+
+
 def init_app():
-    """Run database migrations and initial admin setup (intended for startup/CLI)."""
+    """Run database migrations, initial admin setup, and default storefront seeding."""
     run_db_migrations()
     create_admin()
+    if os.environ.get('SKIP_DEFAULT_SEED', '').strip() != '1':
+        seed_default_catalog(force=False)
+
+
+@app.cli.command('seed-catalog')
+def seed_catalog_cli():
+    """Insert missing default products and gallery items cleanly."""
+    prods, gals = seed_default_catalog(force=True)
+    click.echo(f"Seeded {prods} product(s) and {gals} gallery item(s).")
 
 
 @app.cli.command('create-admin')

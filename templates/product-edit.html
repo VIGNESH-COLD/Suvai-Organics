@@ -77,9 +77,13 @@
           </label>
           <select id="edit-category" name="category" required
             class="w-full min-h-[44px] px-4 py-2 border border-gray-300 rounded-lg text-sm text-dark bg-white">
-            {% for cat in ['Rice', 'Millets', 'Oils', 'Spices', 'Sweeteners', 'Snacks', 'Other'] %}
+            {% set catalog_categories = ['Cold-Pressed Oils', 'Millets & Grains', 'Honey & Sweeteners', 'Spices & Masalas', 'Dairy & Ghee', 'Pulses & Lentils', 'Health Foods', 'Rice', 'Millets', 'Oils', 'Spices', 'Sweeteners', 'Snacks', 'Other'] %}
+            {% for cat in catalog_categories %}
             <option value="{{ cat }}" {% if product.category == cat %}selected{% endif %}>{{ cat }}</option>
             {% endfor %}
+            {% if product.category and product.category not in catalog_categories %}
+            <option value="{{ product.category }}" selected>{{ product.category }}</option>
+            {% endif %}
           </select>
         </div>
       </div>
