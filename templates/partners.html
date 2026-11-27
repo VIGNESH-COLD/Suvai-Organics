@@ -1,209 +1,88 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout.html" %}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Partners - Suvai Organics</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#4a6c3c',
-            secondary: '#a8c48f',
-            accent: '#d4a76a',
-            light: '#f8f5e9',
-            dark: '#2c3e22',
-          },
-          fontFamily: {
-            heading: ['Playfair Display', 'serif'],
-            body: ['Poppins', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    .nav-link {
-      position: relative;
-      display: inline-block;
-    }
+{% block title %}Our Partners - Suvai Organics{% endblock %}
 
-    .nav-link:after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #4a6c3c;
-      transition: width 0.4s ease;
-    }
-
-    .nav-link:hover:after {
-      width: 100%;
-    }
-
-    /* Mobile menu styles */
-    .mobile-menu {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.5s ease-out;
-    }
-
-    .mobile-menu.active {
-      max-height: 500px;
-    }
-  </style>
-</head>
-
-<body class="font-body text-dark bg-light">
-  <!-- Header -->
-  <header class="sticky top-0 z-50 bg-white shadow-md">
-    <div class="container mx-auto px-4">
-      <div class="flex justify-between items-center py-4">
-        <div class="flex items-center">
-          <a href="{{ url_for('home')}}" class="flex items-center">
-            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-              class="w-10 h-10 rounded-full mr-3 object-cover">
-            <h1 class="text-xl md:text-2xl font-heading font-bold text-primary">Suvai Organics</h1>
-          </a>
-        </div>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden md:flex space-x-8">
-          <a href="{{ url_for('home') }}"
-            class="font-medium text-gray-600 hover:text-primary transition nav-link">Home</a>
-          <a href="{{ url_for('about') }}"
-            class="font-medium text-gray-600 hover:text-primary transition nav-link">About Us</a>
-          <a href="{{ url_for('products') }}"
-            class="font-medium text-gray-600 hover:text-primary transition nav-link">Our Products</a>
-          <a href="{{ url_for('natural_farming') }}"
-            class="font-medium text-gray-600 hover:text-primary transition nav-link">Natural Farming</a>
-          <a href="{{ url_for('farmers') }}"
-            class="font-medium text-gray-600 hover:text-primary transition nav-link">Our Farmers</a>
-          <a href="{{ url_for('gallery') }}"
-            class="font-medium text-gray-600 hover:text-primary transition nav-link">Gallery</a>
-          <a href="{{ url_for('contact') }}"
-            class="font-medium text-primary hover:text-accent transition nav-link">Contact Us</a>
-        </nav>
-
-        <div class="flex items-center space-x-4">
-          <a href="{{ url_for('view_cart') }}" class="relative">
-            <i class="fas fa-shopping-cart text-xl text-gray-600 hover:text-primary"></i>
-            {% if session.get('cart') %}
-            <span
-              class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">{{
-              session['cart']|length }}</span>
-            {% endif %}
-          </a>
-
-          {% if current_user.is_authenticated %}
-          <a href="{{ url_for('profile') }}"
-            class="hidden md:block text-primary font-medium hover:text-dark transition">Hi, {{
-            current_user.username }}</a>
-          <a href="{{ url_for('customer_logout') }}"
-            class="hidden md:block bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition text-sm">Logout</a>
-          {% else %}
-          <a href="{{ url_for('customer_login') }}"
-            class="hidden md:block text-gray-600 hover:text-primary font-medium transition">Login</a>
-          <a href="{{ url_for('register_main')}}"
-            class="hidden md:block bg-primary text-white px-4 py-2 rounded-full hover:bg-dark transition">Register</a>
-          {% endif %}
-
-          <button class="md:hidden text-gray-600" id="mobile-menu-button">
-            <i class="fas fa-bars text-xl"></i>
-          </button>
-        </div>
+{% block content %}
+<!-- Hero Header -->
+<section class="bg-primary-dark text-white py-12 md:py-16">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="max-w-2xl">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white mb-4">
+          Retail &amp; Community Partners
+        </h1>
+        <p class="text-lg text-[#e5eadf] leading-relaxed">
+          Neighborhood stores, distributors, and culinary kitchens carrying Suvai Organics staples directly to communities.
+        </p>
       </div>
-
-      <!-- Mobile Navigation -->
-      <div class="mobile-menu md:hidden bg-white border-t mt-2" id="mobile-menu">
-        <div class="px-4 py-5 space-y-3">
-          <a href="{{ url_for('home')}}" class="block font-medium text-gray-600 hover:text-primary transition">Home</a>
-          <a href="{{ url_for('about')}}" class="block font-medium text-gray-600 hover:text-primary transition">About
-            Us</a>
-          <a href="{{ url_for('products')}}" class="block font-medium text-gray-600 hover:text-primary transition">Our
-            Products</a>
-          <a href="{{ url_for('natural_farming')}}"
-            class="block font-medium text-gray-600 hover:text-primary transition">Natural Farming</a>
-          <a href="{{ url_for('farmers')}}" class="block font-medium text-gray-600 hover:text-primary transition">Our
-            Farmers</a>
-          <a href="{{ url_for('gallery')}}"
-            class="block font-medium text-gray-600 hover:text-primary transition">Gallery</a>
-          <a href="{{ url_for('contact')}}" class="block font-medium text-primary hover:text-accent transition">Contact
-            Us</a>
-          <a href="{{ url_for('register_main')}}"
-            class="block bg-primary text-white px-4 py-2 rounded-full hover:bg-dark transition text-center">Register</a>
-        </div>
-      </div>
+      <a href="{{ url_for('register_partner') }}"
+        class="inline-flex items-center justify-center min-h-[44px] bg-accent hover:bg-[#704617] text-white font-semibold px-6 py-3 rounded-full transition shrink-0">
+        Apply to Partner With Us
+      </a>
     </div>
-  </header>
+  </div>
+</section>
 
-  <!-- Hero -->
-  <section class="py-16 bg-primary text-white text-center">
-    <div class="container mx-auto px-4">
-      <h2 class="text-4xl font-heading font-bold mb-3">Our Partners</h2>
-      <p class="text-lg opacity-90">Organizations and people collaborating to spread natural, organic living</p>
-    </div>
-  </section>
-
-  <!-- Partner List -->
-  <section class="py-12">
-    <div class="container mx-auto px-4">
-      {% if partners %}
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {% for p in partners %}
-        <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition">
-          <h3 class="text-xl font-bold text-primary">{{ p.business_name }}</h3>
-          <p class="text-gray-600 mb-2">{{ p.type or 'Partner' }}</p>
-          <div class="mt-3 text-sm text-gray-500 space-y-1">
-            <div><i class="fas fa-user mr-2 text-accent"></i> {{ p.contact_person }}</div>
-            {% if p.email %}
-            <div><i class="fas fa-envelope mr-2 text-accent"></i> {{ p.email }}</div>
-            {% endif %}
-            {% if p.phone %}
-            <div><i class="fas fa-phone mr-2 text-accent"></i> {{ p.phone }}</div>
-            {% endif %}
+<!-- Partners Directory -->
+<section class="py-12 md:py-16">
+  <div class="container mx-auto px-4">
+    {% if partners %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for partner in partners %}
+      <article class="bg-white rounded-2xl shadow-sm border border-secondary/80 p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <h2 class="text-xl font-heading font-bold text-primary-dark">
+              {{ partner.business_name }}
+            </h2>
+            <span class="px-3 py-1 rounded-full bg-secondary/70 text-primary-dark text-xs font-semibold shrink-0">
+              {{ partner.type or 'Partner' }}
+            </span>
           </div>
+
+          <ul class="space-y-2 text-sm text-dark/90 mt-4">
+            <li class="flex items-center gap-2.5">
+              <i class="fas fa-user text-primary w-4 text-center" aria-hidden="true"></i>
+              <span>{{ partner.contact_person }}</span>
+            </li>
+            {% if partner.email %}
+            <li class="flex items-center gap-2.5">
+              <i class="fas fa-envelope text-primary w-4 text-center" aria-hidden="true"></i>
+              <a href="mailto:{{ partner.email }}" class="hover:text-primary underline-offset-4 hover:underline break-all">
+                {{ partner.email }}
+              </a>
+            </li>
+            {% endif %}
+            {% if partner.phone %}
+            <li class="flex items-center gap-2.5">
+              <i class="fas fa-phone-alt text-primary w-4 text-center" aria-hidden="true"></i>
+              <span class="tabular-nums">{{ partner.phone }}</span>
+            </li>
+            {% endif %}
+          </ul>
         </div>
-        {% endfor %}
-      </div>
-      {% else %}
-      <div class="bg-white rounded-xl shadow p-10 text-center">
-        <div
-          class="bg-gray-100 border-2 border-dashed rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
-          <i class="fas fa-handshake text-3xl text-gray-400"></i>
+
+        {% if partner.created_at %}
+        <div class="pt-4 border-t border-secondary text-xs text-muted tabular-nums">
+          Partner since {{ partner.created_at.strftime('%Y') }}
         </div>
-        <h3 class="text-xl font-bold text-gray-600 mb-2">No Partners Listed Yet</h3>
-        <p class="text-gray-500">We are currently building our network.</p>
-      </div>
-      {% endif %}
+        {% endif %}
+      </article>
+      {% endfor %}
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-dark text-white py-10 mt-8">
-    <div class="container mx-auto px-4 text-center">
-      <p class="text-gray-300">© 2023 Suvai Organics. All rights reserved.</p>
+    {% else %}
+    <div class="max-w-lg mx-auto text-center bg-white rounded-2xl p-10 border border-secondary/80">
+      <i class="fas fa-handshake text-4xl text-primary mb-4" aria-hidden="true"></i>
+      <h2 class="text-xl font-heading font-bold text-primary-dark mb-2">Partner Directory Growing</h2>
+      <p class="text-muted mb-6">
+        Interested in stocking chemical-free oils, unpolished millets, and heirloom rice at your store or wellness collective?
+      </p>
+      <a href="{{ url_for('register_partner') }}"
+        class="inline-flex items-center justify-center min-h-[44px] bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-2.5 rounded-full transition">
+        Submit Partner Application
+      </a>
     </div>
-  </footer>
-
-  <script>
-    // Mobile menu toggle
-    const btn = document.getElementById('mobile-menu-button');
-    const menu = document.getElementById('mobile-menu');
-
-    btn.addEventListener('click', () => {
-      menu.classList.toggle('active');
-    });
-  </script>
-</body>
-
-</html>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

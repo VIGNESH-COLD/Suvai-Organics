@@ -3,18 +3,24 @@
 {% block title %}{{ status_code }} - {{ title }} | Suvai Organics{% endblock %}
 
 {% block content %}
-<section class="py-20 bg-light">
+<section class="py-16">
     <div class="container mx-auto px-4">
-        <div class="max-w-lg mx-auto bg-white rounded-2xl shadow-lg p-10 text-center">
-            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span class="text-2xl font-heading font-bold text-primary">{{ status_code }}</span>
+        <div class="max-w-lg mx-auto bg-surface rounded-2xl border border-[#dce3d5] shadow-sm p-10 text-center">
+            <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-5">
+                <span class="text-xl font-heading font-bold text-primary-dark tabular-nums">{{ status_code }}</span>
             </div>
-            <h1 class="text-3xl font-heading font-bold text-primary mb-4">{{ title }}</h1>
-            <p class="text-gray-600 mb-8">{{ message }}</p>
-            <a href="{{ url_for('home') }}"
-                class="inline-block bg-primary text-white px-6 py-3 rounded-full hover:bg-dark transition font-medium">
-                Return Home
-            </a>
+            <h1 class="text-3xl font-heading font-bold text-primary-dark mb-3">{{ title }}</h1>
+            <p class="text-muted mb-7">{{ message }}</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="{{ url_for('home') }}"
+                    class="inline-flex items-center justify-center min-h-[44px] bg-primary text-white px-6 py-2.5 rounded-full hover:bg-primary-dark transition font-medium">
+                    Return Home
+                </a>
+                <a href="{{ url_for('products') }}"
+                    class="inline-flex items-center justify-center min-h-[44px] border border-primary text-primary px-6 py-2.5 rounded-full hover:bg-primary hover:text-white transition font-medium">
+                    Browse Products
+                </a>
+            </div>
         </div>
     </div>
 </section>

@@ -23,3 +23,13 @@ instance/
 .pytest_cache/
 .vscode/
 .gemini/
+
+# Local AI assistant harnesses & Impeccable local consent
+.agent/
+.agents/
+.claude/
+.codex/
+.dsh/
+.qoder/
+.impeccable/config.local.json
+node_modules/

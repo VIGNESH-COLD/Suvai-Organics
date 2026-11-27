@@ -1,702 +1,193 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Farmers - Suvai Organics | Taste the Purity of Nature</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#4a6c3c',
-                        secondary: '#a8c48f',
-                        accent: '#d4a76a',
-                        light: '#f8f5e9',
-                        dark: '#2c3e22',
-                    },
-                    fontFamily: {
-                        heading: ['Playfair Display', 'serif'],
-                        body: ['Poppins', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.6s ease-out forwards',
-                        'slide-up': 'slideUp 0.7s ease-out forwards',
-                        'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: 0 },
-                            '100%': { opacity: 1 }
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(20px)', opacity: 0 },
-                            '100%': { transform: 'translateY(0)', opacity: 1 }
-                        },
-                        pulse: {
-                            '0%, 100%': { opacity: 1 },
-                            '50%': { opacity: 0.5 }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .farm-pattern {
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="20" cy="20" r="3" fill="%234a6c3c" opacity="0.1"/><circle cx="50" cy="20" r="3" fill="%234a6c3c" opacity="0.1"/><circle cx="80" cy="20" r="3" fill="%234a6c3c" opacity="0.1"/><circle cx="20" cy="50" r="3" fill="%234a6c3c" opacity="0.1"/><circle cx="50" cy="50" r="3" fill="%234a6c3c" opacity="0.1"/><circle cx="80" cy="50" r="3" fill="%234a6c3c" opacity="0.1"/><circle cx="20" cy="80" r="3" fill="%234a6c3c" opacity="0.1"/><circle cx="50" cy="80" r="3" fill="%234a6c3c" opacity="0.1"/><circle cx="80" cy="80" r="3" fill="%234a6c3c" opacity="0.1"/></svg>');
-            background-size: 150px;
-        }
+{% block title %}Our Farmers - Suvai Organics{% endblock %}
 
-        .support-item {
-            position: relative;
-            padding-left: 2rem;
-        }
+{% block content %}
+<!-- Hero Header -->
+<section class="bg-primary-dark text-white py-12 md:py-16">
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white mb-4">
+        Our Soil Warriors
+      </h1>
+      <p class="text-lg text-[#e5eadf] leading-relaxed">
+        Meet the Tamil Nadu growers cultivating heirloom rice, millets, oilseeds, and pulses with patience and chemical-free care.
+      </p>
+    </div>
+  </div>
+</section>
 
-        .support-item::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            top: 0;
-            color: #4a6c3c;
-            font-weight: bold;
-        }
-
-        .farmer-hero {
-            background: linear-gradient(rgba(42, 62, 34, 0.8), rgba(42, 62, 34, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234a6c3c" opacity="0.1"/></svg>');
-            background-size: cover;
-            background-position: center;
-        }
-
-        .leaf-icon {
-            position: absolute;
-            top: -20px;
-            right: -15px;
-            font-size: 40px;
-            color: #a8c48f;
-            opacity: 0.7;
-            transform: rotate(20deg);
-        }
-
-        /* Navigation underline effect */
-        .nav-link {
-            position: relative;
-            display: inline-block;
-        }
-
-        .nav-link:after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #4a6c3c;
-            transition: width 0.4s ease;
-        }
-
-        .nav-link:hover:after {
-            width: 100%;
-        }
-
-        /* Mobile menu */
-        .mobile-menu {
-            transform: translateX(100%);
-            transition: transform 0.4s ease-in-out;
-        }
-
-        .mobile-menu.open {
-            transform: translateX(0);
-        }
-    </style>
-</head>
-
-<body class="font-body text-dark bg-light">
-    <!-- Header -->
-    <header class="sticky top-0 z-50 bg-white shadow-md">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center">
-                    <a href="{{ url_for('home') }}" class="flex items-center">
-                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-                            class="w-10 h-10 rounded-full mr-3 object-cover">
-                        <h1 class="text-xl md:text-2xl font-heading font-bold text-primary">Suvai Organics</h1>
-                    </a>
-                </div>
-
-                <nav class="hidden md:flex space-x-6 xl:space-x-8">
-                    <a href="{{ url_for('home') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Home</a>
-                    <a href="{{ url_for('about') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">About Us</a>
-                    <a href="{{ url_for('products') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Our Products</a>
-                    <a href="{{ url_for('natural_farming') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Natural Farming</a>
-                    <a href="{{ url_for('farmers') }}"
-                        class="font-medium text-primary hover:text-accent transition nav-link">Our Farmers</a>
-                    <a href="{{ url_for('gallery') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Gallery</a>
-                    <a href="{{ url_for('contact') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Contact Us</a>
-                </nav>
-
-                <div class="flex items-center space-x-4">
-                    {% if current_user.is_authenticated %}
-                    <a href="{{ url_for('profile') }}"
-                        class="hidden md:block text-gray-600 hover:text-primary transition" title="My Profile">
-                        <i class="fas fa-user-circle text-xl"></i>
-                    </a>
-                    <a href="{{ url_for('customer_logout') }}"
-                        class="hidden md:block bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition text-sm">Logout</a>
-                    {% else %}
-                    <a href="{{ url_for('customer_login') }}"
-                        class="hidden md:block text-gray-600 hover:text-primary transition font-medium">Login</a>
-                    <a href="{{ url_for('register_customer') }}"
-                        class="hidden md:block bg-primary text-white px-4 py-2 rounded-full hover:bg-dark transition text-sm">Register</a>
-                    {% endif %}
-
-                    <a href="{{ url_for('view_cart') }}" class="relative text-gray-600 hover:text-primary transition">
-                        <i class="fas fa-shopping-cart text-xl"></i>
-                        <span
-                            class="absolute -top-2 -right-2 bg-accent text-white text-xs font-bold px-1.5 py-0.5 rounded-full cart-count">0</span>
-                    </a>
-
-                    <button id="mobileMenuButton" class="md:hidden text-gray-600">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+<!-- Farming Community Story -->
+<section class="py-12 md:py-16">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl overflow-hidden shadow-md bg-white border border-secondary/70">
+          <img src="{{ url_for('static', filename='uploads/gallery/gallery_paddy_fields.jpg') }}"
+            alt="Cultivated fields managed by Suvai Organics partner farmers in Tamil Nadu"
+            loading="lazy"
+            class="w-full h-64 sm:h-80 lg:h-[380px] object-cover">
+          <div class="px-5 py-3.5 bg-primary-dark text-white text-sm font-medium">
+            Regional farm plots practicing natural soil care across Tamil Nadu
+          </div>
         </div>
-    </header>
+      </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-white z-40 md:hidden overflow-y-auto">
-        <div class="container mx-auto px-4 py-8">
-            <div class="flex justify-between items-center mb-10">
-                <div class="flex items-center">
-                    <a href="{{ url_for('home') }}" class="flex items-center">
-                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-                            class="w-10 h-10 rounded-full mr-3 object-cover">
-                        <h1 class="text-xl font-heading font-bold text-primary">Suvai Organics</h1>
-                    </a>
-                </div>
-                <button id="closeMobileMenu" class="text-gray-600">
-                    <i class="fas fa-times text-xl"></i>
-                </button>
-            </div>
+      <div class="lg:col-span-6 space-y-5">
+        <h2 class="text-2xl sm:text-3xl font-heading font-bold text-primary-dark">
+          Partnership Built on Fair Harvest Value
+        </h2>
+        <p class="text-dark/90 leading-relaxed">
+          Farmers are the custodians of our regional seed heritage and living topsoil. Instead of pushing growers into chemical inputs and uncertain wholesale auctions, we partner directly from sowing through harvest.
+        </p>
 
-            <nav class="flex flex-col space-y-4">
-                <a href="{{ url_for('home') }}"
-                    class="font-medium text-gray-600 hover:text-primary transition py-2">Home</a>
-                <a href="{{ url_for('about') }}"
-                    class="font-medium text-gray-600 hover:text-primary transition py-2">About Us</a>
-                <a href="{{ url_for('products') }}"
-                    class="font-medium text-gray-600 hover:text-primary transition py-2">Our Products</a>
-                <a href="{{ url_for('natural_farming') }}"
-                    class="font-medium text-gray-600 hover:text-primary transition py-2">Natural Farming</a>
-                <a href="{{ url_for('farmers') }}"
-                    class="font-medium text-primary hover:text-accent transition py-2">Our Farmers</a>
-                <a href="{{ url_for('gallery') }}"
-                    class="font-medium text-gray-600 hover:text-primary transition py-2">Gallery</a>
-                <a href="{{ url_for('contact') }}"
-                    class="font-medium text-gray-600 hover:text-primary transition py-2">Contact Us</a>
-            </nav>
+        <ul class="space-y-3 text-dark bg-white rounded-2xl p-6 border border-secondary/80">
+          <li class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-primary mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Growers committed to chemical-free cultivation without synthetic sprays</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-primary mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Transparent procurement pricing paid directly to partner farmers</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-primary mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Indigenous paddy, millet, and oilseed preservation across local soils</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-check-circle text-primary mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Shared community workshops on composting and rainwater conservation</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="mt-8 pt-8 border-t border-gray-100">
-                {% if current_user.is_authenticated %}
-                <div class="flex items-center mb-4">
-                    <div
-                        class="bg-primary/10 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-primary">
-                        {{ current_user.username[0].upper() }}
-                    </div>
-                    <div>
-                        <p class="font-medium text-gray-800">{{ current_user.username }}</p>
-                        <p class="text-xs text-gray-500">{{ current_user.email }}</p>
-                    </div>
-                </div>
-                <a href="{{ url_for('profile') }}"
-                    class="block text-center w-full border border-gray-300 text-gray-700 px-6 py-3 rounded-full hover:bg-gray-50 transition mb-3">My
-                    Profile</a>
-                <a href="{{ url_for('customer_logout') }}"
-                    class="block text-center w-full bg-red-50 text-red-600 px-6 py-3 rounded-full hover:bg-red-100 transition">Logout</a>
-                {% else %}
-                <a href="{{ url_for('customer_login') }}"
-                    class="block text-center w-full border border-primary text-primary px-6 py-3 rounded-full hover:bg-primary/5 transition mb-3">Login</a>
-                <a href="{{ url_for('register_customer') }}"
-                    class="block text-center w-full bg-primary text-white px-6 py-3 rounded-full hover:bg-dark transition">Register</a>
-                {% endif %}
-            </div>
-        </div>
+<!-- Approved Farmer Profiles -->
+<section class="py-12 md:py-16 bg-white border-y border-secondary/60">
+  <div class="container mx-auto px-4">
+    <div class="max-w-2xl mx-auto text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-heading font-bold text-primary-dark mb-3">
+        Approved Partner Growers
+      </h2>
+      <p class="text-muted">
+        Verified farmers supplying produce into our seasonal pantry harvests.
+      </p>
     </div>
 
-    <!-- Hero Section -->
-    <section class="farmer-hero py-16 md:py-20 text-center text-white animate-on-scroll">
-        <div class="container mx-auto px-4">
-            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-4 md:mb-6">Our Soil
-                Warriors</h1>
-            <p class="text-lg sm:text-xl max-w-3xl mx-auto">Meet the farmers bringing purity from our fields to your
-                table</p>
-        </div>
-    </section>
-
-    <!-- Introduction -->
-    <section class="py-12 md:py-16 animate-on-scroll">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col lg:flex-row items-center gap-8 md:gap-10">
-                <div class="w-full lg:w-1/2">
-                    <div class="relative">
-                        <div
-                            class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64 md:h-96 transition duration-500 transform hover:scale-[1.02] overflow-hidden">
-                            <img src="https://us.images.westend61.de/0001009114pw/a-small-group-of-people-harvesting-autumn-vegetables-in-the-fields-on-a-small-family-farm-MINF02021.jpg"
-                                alt="Farmers" class="w-full h-full object-cover">
-                        </div>
-                        <div
-                            class="absolute -bottom-4 sm:-bottom-6 -right-4 sm:-right-6 bg-primary rounded-lg p-4 shadow-lg w-2/3 transform transition hover:scale-105">
-                            <p class="text-white font-bold text-base sm:text-lg">100+ farmers growing with Suvai
-                                Organics</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="w-full lg:w-1/2 mt-8 lg:mt-0">
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-4 md:mb-6">Our
-                        Farming Community</h2>
-                    <p class="text-gray-700 mb-6">At Suvai Organics, we believe that farmers are the true heroes of our
-                        food system. They are the custodians of our land and the keepers of traditional wisdom.</p>
-
-                    <div class="bg-light rounded-lg p-6 mb-6 md:mb-8 transition transform hover:scale-[1.02]">
-                        <h3 class="text-xl font-bold text-primary mb-4">Why Our Farmers Matter</h3>
-                        <ul class="space-y-3">
-                            <li class="flex items-start">
-                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                                <span>First-generation farmers preserving traditional methods</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                                <span>100% commitment to chemical-free farming</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                                <span>Direct partnership ensuring fair prices</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                                <span>Local knowledge adapted to modern sustainability</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div
-                            class="bg-primary text-white p-4 rounded-lg text-center transition transform hover:scale-105">
-                            <div class="text-2xl sm:text-3xl font-bold mb-1">100+</div>
-                            <p class="text-light text-sm sm:text-base">Farmers in our network</p>
-                        </div>
-                        <div
-                            class="bg-secondary text-dark p-4 rounded-lg text-center transition transform hover:scale-105">
-                            <div class="text-2xl sm:text-3xl font-bold mb-1">12</div>
-                            <p class="text-sm sm:text-base">Districts covered</p>
-                        </div>
-                    </div>
-                </div>
+    {% if farmers %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for farmer in farmers %}
+      <article class="bg-light rounded-2xl p-6 border border-secondary/80 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-full bg-primary text-white font-heading font-bold text-lg flex items-center justify-center shrink-0" aria-hidden="true">
+              {{ farmer.name[0].upper() if farmer.name else 'F' }}
             </div>
-        </div>
-    </section>
+            <div>
+              <h3 class="text-xl font-heading font-bold text-primary-dark">{{ farmer.name }}</h3>
+              <p class="text-sm font-medium text-accent">
+                <i class="fas fa-map-marker-alt mr-1" aria-hidden="true"></i>{{ farmer.location }}
+              </p>
+            </div>
+          </div>
 
-    <!-- Farmer Profiles -->
-    <section class="py-12 md:py-16 bg-light farm-pattern animate-on-scroll">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto text-center mb-10 md:mb-16">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-3 md:mb-4">Meet Our
-                    Farmers</h2>
-                <p class="text-gray-700">Real people, real stories, real food</p>
-                <div class="w-24 h-1 bg-accent mx-auto mt-4 md:mt-6"></div>
-            </div>
-
-            {% if farmers %}
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-                {% for farmer in farmers %}
-                <div
-                    class="farmer-card bg-white rounded-xl overflow-hidden shadow-md transition duration-300 ease-in-out transform hover:-translate-y-2 hover:shadow-lg">
-                    <div
-                        class="h-56 sm:h-64 bg-gray-200 border-2 border-dashed w-full relative overflow-hidden flex items-center justify-center">
-                        <!-- Placeholder for dynamic image since model doesn't have it yet -->
-                        <i class="fas fa-user-circle text-6xl text-gray-400"></i>
-                        <div class="absolute bottom-4 left-4 bg-primary text-white px-4 py-2 rounded-lg text-sm">
-                            {{ farmer.crops or 'Organic Farmer' }}
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6">
-                        <h3 class="text-xl font-bold text-primary mb-1">{{ farmer.name }}</h3>
-                        <p class="text-accent mb-3">{{ farmer.location }}</p>
-                        <p class="text-gray-600 mb-4">"Proud to be part of the Suvai Organics family, bringing
-                            chemical-free produce to your table."</p>
-                        <div class="flex items-center">
-                            <div
-                                class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary font-bold">
-                                {{ farmer.name[0] }}
-                            </div>
-                            <div class="ml-3">
-                                <p class="text-sm text-gray-500">Joined</p>
-                                <p class="font-medium">{{ farmer.created_at.strftime('%Y') }}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-            {% else %}
-            <div class="text-center py-12">
-                <div
-                    class="bg-gray-100 border-2 border-dashed rounded-full w-24 h-24 mx-auto mb-4 flex items-center justify-center">
-                    <i class="fas fa-tractor text-3xl text-gray-400"></i>
-                </div>
-                <h3 class="text-xl font-bold text-gray-600 mb-2">No Farmers Publicly Listed Yet</h3>
-                <p class="text-gray-500">We are currently updating our farmer profiles.</p>
-            </div>
-            {% endif %}
+          {% if farmer.crops %}
+          <div class="flex flex-wrap gap-2 mb-3">
+            {% for crop in farmer.crops.split(',') if crop.strip() %}
+            <span class="px-3 py-1 rounded-full bg-secondary/70 text-primary-dark text-xs font-semibold">
+              {{ crop.strip() }}
+            </span>
+            {% endfor %}
+          </div>
+          {% endif %}
         </div>
 
-        <div class="text-center mt-10 md:mt-12">
-            <a href="{{ url_for('gallery') }}"
-                class="inline-block bg-primary text-white px-6 py-3 sm:px-8 sm:py-3 rounded-full hover:bg-dark transition transform hover:scale-105">
-                <i class="fas fa-images mr-2"></i>View More Farmer Stories
-            </a>
+        <div class="pt-4 border-t border-secondary flex items-center justify-between text-xs text-muted">
+          <span>Partner Grower</span>
+          <span class="font-semibold text-primary-dark tabular-nums">
+            Joined {{ farmer.created_at.strftime('%Y') if farmer.created_at else 'Recently' }}
+          </span>
         </div>
-        </div>
-    </section>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="max-w-lg mx-auto text-center bg-light rounded-2xl p-10 border border-secondary/80">
+      <i class="fas fa-tractor text-4xl text-primary mb-4" aria-hidden="true"></i>
+      <h3 class="text-xl font-heading font-bold text-primary-dark mb-2">Farmer Profiles Updating Soon</h3>
+      <p class="text-muted mb-5">
+        Approved grower profiles are published here as seasonal verifications complete.
+      </p>
+      <a href="{{ url_for('gallery') }}"
+        class="inline-flex items-center justify-center min-h-[44px] bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-2.5 rounded-full transition">
+        Explore Farm Gallery
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
 
-    <!-- Farmer Support -->
-    <section class="py-12 md:py-16 animate-on-scroll">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto text-center mb-10 md:mb-16">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-3 md:mb-4">How We
-                    Support Our Farmers</h2>
-                <p class="text-gray-700">Building sustainable livelihoods through partnership</p>
-                <div class="w-24 h-1 bg-accent mx-auto mt-4 md:mt-6"></div>
-            </div>
+<!-- Support & Application Section -->
+<section class="py-12 md:py-16">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-10">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-secondary/80">
+        <h2 class="text-xl sm:text-2xl font-heading font-bold text-primary-dark mb-4">Training &amp; Field Guidance</h2>
+        <ul class="space-y-3 text-dark/90 text-sm sm:text-base">
+          <li class="flex items-start gap-3">
+            <i class="fas fa-seedling text-primary mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Practical workshops on natural soil nutrition and bio-inputs</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-seedling text-primary mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Indigenous seed exchange and seasonal crop rotation planning</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-seedling text-primary mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Water-saving mulching and rainfed farming practices</span>
+          </li>
+        </ul>
+      </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
-                <div
-                    class="bg-white rounded-xl shadow-lg p-6 md:p-8 relative overflow-hidden transition transform hover:scale-[1.02]">
-                    <div class="leaf-icon">
-                        <i class="fas fa-seedling"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-heading font-bold text-primary mb-4 md:mb-6">Training &
-                        Education</h3>
-                    <ul class="space-y-3 md:space-y-4">
-                        <li class="support-item">Regular workshops on natural farming techniques</li>
-                        <li class="support-item">On-field demonstrations and mentoring</li>
-                        <li class="support-item">Seasonal planting guides and crop planning</li>
-                        <li class="support-item">Soil health management programs</li>
-                        <li class="support-item">Water conservation techniques training</li>
-                    </ul>
-                </div>
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-secondary/80">
+        <h2 class="text-xl sm:text-2xl font-heading font-bold text-primary-dark mb-4">Direct Market Access</h2>
+        <ul class="space-y-3 text-dark/90 text-sm sm:text-base">
+          <li class="flex items-start gap-3">
+            <i class="fas fa-handshake text-accent mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Direct farm-gate buying without middleman commissions</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-handshake text-accent mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Fair pricing recognizing the care of chemical-free harvests</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="fas fa-handshake text-accent mt-1 shrink-0" aria-hidden="true"></i>
+            <span>Steady demand across millets, oilseeds, pulses, and paddy</span>
+          </li>
+        </ul>
+      </div>
+    </div>
 
-                <div
-                    class="bg-white rounded-xl shadow-lg p-6 md:p-8 relative overflow-hidden transition transform hover:scale-[1.02]">
-                    <div class="leaf-icon">
-                        <i class="fas fa-hands-helping"></i>
-                    </div>
-                    <h3 class="text-xl md:text-2xl font-heading font-bold text-primary mb-4 md:mb-6">Economic Support
-                    </h3>
-                    <ul class="space-y-3 md:space-y-4">
-                        <li class="support-item">Fair pricing model with premium for organic produce</li>
-                        <li class="support-item">Advance payments for seasonal crops</li>
-                        <li class="support-item">Direct market access eliminating middlemen</li>
-                        <li class="support-item">Financial planning assistance</li>
-                        <li class="support-item">Community savings and loan programs</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="mt-10 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-                <div
-                    class="stat-card bg-secondary p-5 md:p-6 rounded-xl text-center transition transform hover:-translate-y-1">
-                    <div class="text-4xl md:text-5xl font-bold text-primary mb-3">100%</div>
-                    <h4 class="text-lg md:text-xl font-bold text-dark mb-2">Fair Pricing</h4>
-                    <p class="text-gray-700 text-sm md:text-base">Farmers receive fair compensation for their organic
-                        produce</p>
-                </div>
-
-                <div
-                    class="stat-card bg-light p-5 md:p-6 rounded-xl text-center transition transform hover:-translate-y-1">
-                    <div class="text-4xl md:text-5xl font-bold text-primary mb-3">250+</div>
-                    <h4 class="text-lg md:text-xl font-bold text-dark mb-2">Training Sessions</h4>
-                    <p class="text-gray-700 text-sm md:text-base">Conducted in the last two years across Tamil Nadu</p>
-                </div>
-
-                <div
-                    class="stat-card bg-accent p-5 md:p-6 rounded-xl text-center text-white transition transform hover:-translate-y-1">
-                    <div class="text-4xl md:text-5xl font-bold text-white mb-3">40%</div>
-                    <h4 class="text-lg md:text-xl font-bold text-white mb-2">Income Growth</h4>
-                    <p class="text-light text-sm md:text-base">Average increase for farmers in our network</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Farmer Testimonials -->
-    <section class="py-12 md:py-16 bg-light animate-on-scroll">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto text-center mb-10 md:mb-16">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary mb-3 md:mb-4">Voices
-                    from Our Fields</h2>
-                <p class="text-gray-700">What our farmers say about working with Suvai Organics</p>
-                <div class="w-24 h-1 bg-accent mx-auto mt-4 md:mt-6"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-                <div class="bg-white p-6 md:p-8 rounded-xl shadow-md transition transform hover:scale-[1.02]">
-                    <div class="text-accent text-4xl md:text-5xl mb-4">"</div>
-                    <p class="text-gray-700 mb-4 md:mb-6">Suvai Organics gave me the confidence to transition to natural
-                        farming. Their training and fair prices have transformed my small farm into a sustainable
-                        business.</p>
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 rounded-full bg-gray-200 border-2 border-dashed animate-pulse"></div>
-                        <div class="ml-4">
-                            <h4 class="font-bold text-primary">Anandhi R.</h4>
-                            <p class="text-gray-600 text-sm md:text-base">Vegetable Farmer, Coimbatore</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-6 md:p-8 rounded-xl shadow-md transition transform hover:scale-[1.02]">
-                    <div class="text-accent text-4xl md:text-5xl mb-4">"</div>
-                    <p class="text-gray-700 mb-4 md:mb-6">After joining Suvai Organics, I no longer worry about market
-                        prices. They provide fair compensation and timely payments. Most importantly, they respect
-                        farmers.</p>
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 rounded-full bg-gray-200 border-2 border-dashed animate-pulse"></div>
-                        <div class="ml-4">
-                            <h4 class="font-bold text-primary">Muthuvel K.</h4>
-                            <p class="text-gray-600 text-sm md:text-base">Rice Farmer, Thanjavur</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-6 md:p-8 rounded-xl shadow-md transition transform hover:scale-[1.02]">
-                    <div class="text-accent text-4xl md:text-5xl mb-4">"</div>
-                    <p class="text-gray-700 mb-4 md:mb-6">The community support through Suvai Organics is invaluable. We
-                        share knowledge, seeds, and celebrate each other's successes. It feels like a family.</p>
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 rounded-full bg-gray-200 border-2 border-dashed animate-pulse"></div>
-                        <div class="ml-4">
-                            <h4 class="font-bold text-primary">Geetha P.</h4>
-                            <p class="text-gray-600 text-sm md:text-base">Millet Farmer, Dindigul</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Join Farmer Network -->
-    <section class="py-12 md:py-16 bg-primary text-white animate-on-scroll">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-heading font-bold mb-4 md:mb-6">Join Our Farmer Network
-                </h2>
-                <p class="text-lg mb-6 md:mb-8 max-w-2xl mx-auto">Are you practicing natural farming? Partner with Suvai
-                    Organics for training, fair prices, and market access.</p>
-
-                <div
-                    class="bg-white rounded-2xl p-6 md:p-8 text-dark max-w-2xl mx-auto transition transform hover:scale-[1.02]">
-                    <h3 class="text-xl md:text-2xl font-heading font-bold text-primary mb-3 md:mb-4">Benefits for
-                        Farmers</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 mb-4 md:mb-6">
-                        <div class="flex items-start">
-                            <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-sm md:text-base">Guaranteed fair prices for organic produce</span>
-                        </div>
-                        <div class="flex items-start">
-                            <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-sm md:text-base">Regular training on natural farming techniques</span>
-                        </div>
-                        <div class="flex items-start">
-                            <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-sm md:text-base">Access to organic seeds and inputs</span>
-                        </div>
-                        <div class="flex items-start">
-                            <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-sm md:text-base">Timely payments and advance for crops</span>
-                        </div>
-                        <div class="flex items-start">
-                            <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-sm md:text-base">Community support and knowledge sharing</span>
-                        </div>
-                        <div class="flex items-start">
-                            <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
-                            <span class="text-sm md:text-base">Direct market access without middlemen</span>
-                        </div>
-                    </div>
-
-                    <a href="{{ url_for('register_main') }}"
-                        class="inline-block bg-primary text-white px-6 py-3 md:px-8 md:py-3 rounded-full hover:bg-dark transition transform hover:scale-105 mt-3 md:mt-4">
-                        Register as a Farmer Partner
-                    </a>
-                </div>
-
-                <div class="mt-6 md:mt-8 text-light">
-                    <p><i class="fas fa-phone-alt mr-2"></i> Call our Farmer Support: +91 98765 43210</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white pt-12 md:pt-16 pb-8">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-8 md:mb-12 text-center md:text-left">
-
-                <!-- Brand Section -->
-                <div class="flex flex-col items-center md:items-start">
-                    <div class="flex items-center mb-4">
-                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-                            class="w-10 h-10 rounded-full mr-3 object-cover">
-                        <h3 class="text-xl font-heading font-bold text-white">Suvai Organics</h3>
-                    </div>
-                    <div class="flex space-x-6">
-                        <a href="#" class="text-gray-300 hover:text-accent transition">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#" class="text-gray-300 hover:text-accent transition">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="text-gray-300 hover:text-accent transition">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                        <a href="#" class="text-gray-300 hover:text-accent transition">
-                            <i class="fab fa-youtube"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Quick Links -->
-                <div class="flex flex-col items-center md:items-start">
-                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="{{ url_for('home') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">Home</a>
-                        </li>
-                        <li><a href="{{ url_for('about') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">About
-                                Us</a></li>
-                        <li><a href="{{ url_for('products') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">Our
-                                Products</a></li>
-                        <li><a href="{{ url_for('natural_farming') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">Natural
-                                Farming</a></li>
-                        <li><a href="{{ url_for('farmers') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">Our
-                                Farmers</a></li>
-                    </ul>
-                </div>
-
-                <!-- Contact Us -->
-                <div class="flex flex-col items-center md:items-start">
-                    <h4 class="text-lg font-bold mb-4">Contact Us</h4>
-                    <ul class="space-y-3">
-                        <li class="flex items-start justify-center md:justify-start">
-                            <i class="fas fa-envelope mt-1 mr-3 text-accent"></i>
-                            <span>contact@suvaiorganics.com</span>
-                        </li>
-                        <li class="flex items-start justify-center md:justify-start">
-                            <i class="fas fa-phone-alt mt-1 mr-3 text-accent"></i>
-                            <span>+91 98765 43210</span>
-                        </li>
-                        <li class="flex items-start justify-center md:justify-start">
-                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-accent"></i>
-                            <span>Tamil Nadu, India</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-6 md:pt-8 border-t border-gray-700 text-center">
-                <p class="text-gray-400">© 2023 Suvai Organics. All rights reserved.</p>
-                <p class="mt-2 text-gray-500 text-sm">Join us in building a healthier tomorrow.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobileMenuButton');
-        const closeMobileMenu = document.getElementById('closeMobileMenu');
-        const mobileMenu = document.getElementById('mobileMenu');
-
-        if (mobileMenuButton) {
-            mobileMenuButton.addEventListener('click', function () {
-                mobileMenu.classList.add('open');
-                document.body.style.overflow = 'hidden';
-            });
-        }
-
-        if (closeMobileMenu) {
-            closeMobileMenu.addEventListener('click', function () {
-                mobileMenu.classList.remove('open');
-                document.body.style.overflow = '';
-            });
-        }
-
-        // Scroll animations
-        document.addEventListener('DOMContentLoaded', function () {
-            const observerOptions = {
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('animate-fade-in');
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.animate-on-scroll').forEach(section => {
-                observer.observe(section);
-            });
-
-            // Add slide-up animation to farmer cards when they come into view
-            const farmerCardsObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry, index) => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => {
-                            entry.target.classList.add('animate-slide-up');
-                        }, index * 150);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            document.querySelectorAll('.farmer-card').forEach(card => {
-                farmerCardsObserver.observe(card);
-            });
-
-            // Add slide-up animation to stat cards
-            const statCardsObserver = new IntersectionObserver((entries) => {
-                entries.forEach((entry, index) => {
-                    if (entry.isIntersecting) {
-                        setTimeout(() => {
-                            entry.target.classList.add('animate-slide-up');
-                        }, index * 150);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            document.querySelectorAll('.stat-card').forEach(card => {
-                statCardsObserver.observe(card);
-            });
-        });
-    </script>
-</body>
-
-</html>
+    <div class="max-w-3xl mx-auto bg-primary-dark text-white rounded-2xl p-8 text-center">
+      <h2 class="text-2xl sm:text-3xl font-heading font-bold text-white mb-3">
+        Grow Chemical-Free Crops With Us
+      </h2>
+      <p class="text-[#e5eadf] mb-6 max-w-xl mx-auto">
+        Are you farming organically in Tamil Nadu? Share your location and crop varieties to partner with Suvai Organics.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="{{ url_for('register_farmer') }}"
+          class="inline-flex items-center justify-center min-h-[44px] bg-accent hover:bg-[#704617] text-white font-semibold px-7 py-3 rounded-full transition">
+          Apply as a Partner Farmer
+        </a>
+        <a href="{{ url_for('gallery') }}"
+          class="inline-flex items-center justify-center min-h-[44px] bg-white hover:bg-light text-primary-dark font-semibold px-7 py-3 rounded-full transition">
+          View Farm Gallery
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

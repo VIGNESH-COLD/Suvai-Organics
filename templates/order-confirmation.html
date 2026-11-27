@@ -1,243 +1,108 @@
 {% extends "layout.html" %}
 
-{% block title %}Order Confirmation - Suvai Organics{% endblock %}
-
-{% block styles %}
-<style>
-    .confirmation-hero {
-        background: linear-gradient(rgba(42, 62, 34, 0.85), rgba(42, 62, 34, 0.85)), url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
-        background-size: cover;
-        background-position: center;
-    }
-
-    .success-animation {
-        animation: successPulse 2s ease-in-out;
-    }
-
-    @keyframes successPulse {
-        0% {
-            transform: scale(1);
-        }
-
-        50% {
-            transform: scale(1.1);
-        }
-
-        100% {
-            transform: scale(1);
-        }
-    }
-</style>
-{% endblock %}
+{% block title %}Order #{{ order.id }} Confirmed - Suvai Organics{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="confirmation-hero py-16 text-center">
-    <div class="container mx-auto px-4">
-        <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4 text-white">Order Confirmed!</h1>
-        <p class="text-xl text-white opacity-90">Thank you for your purchase</p>
-    </div>
-</section>
+<section class="py-10">
+    <div class="container mx-auto px-4 max-w-4xl space-y-6">
+        <!-- Confirmation Banner -->
+        <div class="bg-surface rounded-2xl border border-[#dce3d5] shadow-sm p-8 text-center">
+            <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check text-2xl text-primary-dark" aria-hidden="true"></i>
+            </div>
+            <h1 class="text-3xl font-heading font-bold text-primary-dark mb-2">Order #{{ order.id }} Confirmed</h1>
+            <p class="text-muted max-w-xl mx-auto">
+                Thank you for ordering from Suvai Organics. Your order is saved and queued for packing. Please bookmark this page for reference.
+            </p>
+        </div>
 
-<!-- Confirmation Section -->
-<section class="py-16">
-    <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto">
-            <!-- Success Message -->
-            <div class="bg-white rounded-xl shadow-lg p-8 text-center mb-8">
-                <div
-                    class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 success-animation">
-                    <i class="fas fa-check text-4xl text-green-600"></i>
+        <!-- Order & Delivery Details -->
+        <div class="bg-surface rounded-xl border border-[#dce3d5] shadow-sm p-6 md:p-8">
+            <h2 class="text-xl font-heading font-bold text-primary-dark mb-5">Order Details</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div class="space-y-2.5">
+                    <div class="flex justify-between">
+                        <span class="text-muted">Order ID</span>
+                        <span class="font-semibold text-dark tabular-nums">#{{ order.id }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-muted">Placed On</span>
+                        <span class="font-medium text-dark tabular-nums">{{ order.created_at.strftime('%Y-%m-%d %H:%M') if order.created_at else 'N/A' }}</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-muted">Status</span>
+                        <span class="px-3 py-0.5 bg-amber-100 text-amber-900 rounded-full text-xs font-semibold">
+                            {{ order.status.title() if order.status else 'Pending' }}
+                        </span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-muted">Payment</span>
+                        <span class="font-medium text-dark">{{ order.payment_method.upper() if order.payment_method else 'COD' }}</span>
+                    </div>
                 </div>
-                <h2 class="text-3xl font-heading font-bold text-green-600 mb-4">Order Placed Successfully!</h2>
-                <p class="text-lg text-gray-600 mb-6">Your order has been confirmed and is being processed. We'll send
-                    you updates on your order status.</p>
-                <div class="bg-green-50 border border-green-200 rounded-lg p-4 inline-block">
-                    <p class="text-green-800 font-medium">
-                        <i class="fas fa-envelope mr-2"></i>
-                        A confirmation email has been sent to your registered email address.
-                    </p>
+
+                <div class="space-y-1.5 md:border-l md:border-[#dce3d5] md:pl-6">
+                    <p class="font-semibold text-dark">{{ order.customer_name or 'N/A' }}</p>
+                    <p class="text-muted tabular-nums">Phone: {{ order.phone or 'N/A' }}</p>
+                    <p class="text-dark">{{ order.shipping_address }}</p>
+                    <p class="text-dark">{{ order.city }} - {{ order.pin_code }}</p>
                 </div>
             </div>
+        </div>
 
-            <!-- Order Details -->
-            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
-                <h3 class="text-2xl font-heading font-bold text-primary mb-6 flex items-center">
-                    <i class="fas fa-receipt mr-3"></i>
-                    Order Details
-                </h3>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Order Information -->
-                    <div>
-                        <h4 class="text-lg font-semibold text-primary mb-4">Order Information</h4>
-                        <div class="space-y-3">
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Order ID:</span>
-                                <span class="font-medium">#{{ order.id }}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Order Date:</span>
-                                <span class="font-medium">{{ order.created_at.strftime('%Y-%m-%d %H:%M') if
-                                    order.created_at else 'N/A' }}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Order Status:</span>
-                                <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">
-                                    {{ order.status.title() if order.status else 'Pending' }}
-                                </span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Payment Method:</span>
-                                <span class="font-medium">{{ order.payment_method.upper() if order.payment_method else
-                                    'COD' }}</span>
-                            </div>
+        <!-- Items & Summary -->
+        <div class="bg-surface rounded-xl border border-[#dce3d5] shadow-sm p-6 md:p-8">
+            <h2 class="text-xl font-heading font-bold text-primary-dark mb-4">Items Ordered</h2>
+            <div class="divide-y divide-[#dce3d5]">
+                {% for item in order.items %}
+                <div class="py-3.5 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 min-w-0">
+                        {% if item.product and item.product.image_filename %}
+                        <img src="{{ url_for('static', filename='uploads/' + item.product.image_filename) }}"
+                            alt="{{ item.display_name }}" class="w-14 h-14 object-cover rounded-lg border border-[#dce3d5] shrink-0">
+                        {% else %}
+                        <div class="w-14 h-14 bg-secondary/40 rounded-lg flex items-center justify-center shrink-0">
+                            <i class="fas fa-leaf text-primary" aria-hidden="true"></i>
+                        </div>
+                        {% endif %}
+                        <div class="min-w-0">
+                            <h3 class="font-semibold text-dark truncate">{{ item.display_name }}</h3>
+                            <p class="text-xs text-muted tabular-nums">Qty: {{ item.quantity }} × ₹{{ "%.2f"|format(item.price) }}</p>
                         </div>
                     </div>
-
-                    <!-- Customer Information -->
-                    <div>
-                        <h4 class="text-lg font-semibold text-primary mb-4">Customer Information</h4>
-                        <div class="space-y-3">
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Customer Name:</span>
-                                <span class="font-medium">{{ order.customer_name or 'N/A' }}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Phone:</span>
-                                <span class="font-medium">{{ order.phone or 'N/A' }}</span>
-                            </div>
-                        </div>
-                    </div>
+                    <span class="font-semibold text-dark tabular-nums">₹{{ "%.2f"|format(item.price * item.quantity) }}</span>
                 </div>
+                {% endfor %}
             </div>
 
-            <!-- Order Items -->
-            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
-                <h3 class="text-2xl font-heading font-bold text-primary mb-6 flex items-center">
-                    <i class="fas fa-shopping-bag mr-3"></i>
-                    Order Items
-                </h3>
-
-                <div class="space-y-4">
-                    {% if order.items %}
-                    {% for item in order.items %}
-                    <div class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg">
-                        <div class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center">
-                            {% if item.product and item.product.image_filename %}
-                            <img src="{{ url_for('static', filename='uploads/' + item.product.image_filename) }}"
-                                alt="{{ item.product.name }}" class="w-full h-full object-cover rounded-lg">
-                            {% else %}
-                            <i class="fas fa-leaf text-gray-400 text-xl"></i>
-                            {% endif %}
-                        </div>
-                        <div class="flex-1">
-                            <h4 class="font-medium text-primary">{{ item.display_name }}</h4>
-                            <p class="text-sm text-gray-600">Quantity: {{ item.quantity }} × ₹{{ "%.2f"|format(item.price) }}</p>
-                        </div>
-                        <div class="font-medium text-gray-900">
-                            ₹{{ "%.2f"|format(item.price * item.quantity) }}
-                        </div>
-                    </div>
-                    {% endfor %}
-                    {% else %}
-                    <div class="text-center py-8 text-gray-500">
-                        <i class="fas fa-box text-3xl mb-2"></i>
-                        <p>Order items will be displayed here</p>
-                    </div>
-                    {% endif %}
+            <div class="border-t border-[#dce3d5] mt-4 pt-4 space-y-2 text-sm">
+                <div class="flex justify-between text-muted">
+                    <span>Subtotal</span>
+                    <span class="font-medium text-dark tabular-nums">₹{{ "%.2f"|format(order.subtotal if order.subtotal else (order.total_amount / 1.18 if order.tax_amount else order.total_amount)) }}</span>
+                </div>
+                <div class="flex justify-between text-muted">
+                    <span>Shipping</span>
+                    <span class="font-medium text-primary-dark">Free</span>
+                </div>
+                <div class="flex justify-between text-muted">
+                    <span>Tax (18% GST)</span>
+                    <span class="font-medium text-dark tabular-nums">₹{{ "%.2f"|format(order.tax_amount if order.tax_amount else 0.0) }}</span>
+                </div>
+                <div class="border-t border-[#dce3d5] pt-2.5 flex justify-between text-lg font-bold text-primary-dark">
+                    <span>Total Amount</span>
+                    <span class="tabular-nums">₹{{ "%.2f"|format(order.total_amount) }}</span>
                 </div>
             </div>
+        </div>
 
-            <!-- Shipping Information -->
-            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
-                <h3 class="text-2xl font-heading font-bold text-primary mb-6 flex items-center">
-                    <i class="fas fa-shipping-fast mr-3"></i>
-                    Shipping Information
-                </h3>
-
-                <div class="bg-gray-50 rounded-lg p-4">
-                    <p class="text-gray-700">{{ order.shipping_address or 'Shipping address not provided' }}</p>
-                    <p class="text-gray-700 mt-1">{{ order.city }} - {{ order.pin_code }}</p>
-                </div>
-            </div>
-
-            <!-- Payment Summary -->
-            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
-                <h3 class="text-2xl font-heading font-bold text-primary mb-6 flex items-center">
-                    <i class="fas fa-calculator mr-3"></i>
-                    Payment Summary
-                </h3>
-
-                <div class="space-y-3">
-                    <div class="flex justify-between text-lg">
-                        <span class="text-gray-600">Subtotal:</span>
-                        <span class="font-medium">₹{{ "%.2f"|format(order.subtotal if order.subtotal else (order.total_amount / 1.18 if order.tax_amount else order.total_amount)) }}</span>
-                    </div>
-                    <div class="flex justify-between text-lg">
-                        <span class="text-gray-600">Shipping:</span>
-                        <span class="text-green-600 font-medium">Free</span>
-                    </div>
-                    <div class="flex justify-between text-lg">
-                        <span class="text-gray-600">Tax (18% GST):</span>
-                        <span class="font-medium">₹{{ "%.2f"|format(order.tax_amount if order.tax_amount else 0.0) }}</span>
-                    </div>
-                    <div class="border-t border-gray-200 pt-3">
-                        <div class="flex justify-between text-xl font-bold text-primary">
-                            <span>Total Amount:</span>
-                            <span>₹{{ "%.2f"|format(order.total_amount) }}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Next Steps -->
-            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
-                <h3 class="text-2xl font-heading font-bold text-primary mb-6 flex items-center">
-                    <i class="fas fa-info-circle mr-3"></i>
-                    What Happens Next?
-                </h3>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-check text-white text-2xl"></i>
-                        </div>
-                        <h4 class="font-semibold text-primary mb-2">Order Confirmed</h4>
-                        <p class="text-sm text-gray-600">We've received your order and are processing it</p>
-                    </div>
-
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-box text-primary text-2xl"></i>
-                        </div>
-                        <h4 class="font-semibold text-primary mb-2">Processing</h4>
-                        <p class="text-sm text-gray-600">We'll pack your items and prepare for shipping</p>
-                    </div>
-
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-truck text-white text-2xl"></i>
-                        </div>
-                        <h4 class="font-semibold text-primary mb-2">Shipping</h4>
-                        <p class="text-sm text-gray-600">Your order will be delivered within 3-5 business days</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="text-center space-y-4">
-                <a href="{{ url_for('products') }}"
-                    class="inline-block bg-primary text-white px-8 py-3 rounded-lg hover:bg-dark transition font-medium text-lg">
-                    <i class="fas fa-shopping-bag mr-2"></i>
-                    Continue Shopping
-                </a>
-
-                <div class="text-gray-500">
-                    <p>Need help? <a href="{{ url_for('contact') }}"
-                            class="text-primary hover:text-dark underline">Contact our support team</a></p>
-                </div>
-            </div>
+        <div class="text-center pt-2 space-y-3">
+            <a href="{{ url_for('products') }}"
+                class="inline-flex items-center justify-center min-h-[48px] bg-primary text-white px-8 py-3 rounded-full hover:bg-primary-dark transition font-medium">
+                Continue Shopping
+            </a>
+            <p class="text-sm text-muted">
+                Questions about your order? <a href="{{ url_for('contact') }}" class="text-primary font-medium underline">Contact support</a>
+            </p>
         </div>
     </div>
 </section>

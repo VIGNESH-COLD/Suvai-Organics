@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ 'Terms & Conditions' if policy_type == 'terms' else 'Privacy Policy' }} - Suvai Organics{% endblock %}
+
+{% block content %}
+<section class="py-12">
+    <div class="container mx-auto px-4 max-w-3xl">
+        <div class="bg-surface rounded-2xl border border-[#dce3d5] shadow-sm p-8 space-y-6">
+            {% if policy_type == 'terms' %}
+            <h1 class="text-3xl font-heading font-bold text-primary-dark">Terms &amp; Conditions</h1>
+            <p class="text-dark leading-relaxed">
+                By placing an order or registering an account with Suvai Organics, you agree to provide accurate delivery and contact information so our fulfillment team can process and deliver your order.
+            </p>
+            <div class="space-y-4 text-sm text-dark leading-relaxed">
+                <div>
+                    <h2 class="text-lg font-heading font-bold text-dark mb-1">Pricing &amp; Taxes</h2>
+                    <p class="text-muted">All product prices are listed in Indian Rupees (INR). Applicable 18% GST is computed transparently at cart and checkout before you confirm your order.</p>
+                </div>
+                <div>
+                    <h2 class="text-lg font-heading font-bold text-dark mb-1">Orders &amp; Availability</h2>
+                    <p class="text-muted">Inventory is verified when an order is placed. Payment is collected via Cash on Delivery or confirmed UPI upon delivery.</p>
+                </div>
+            </div>
+            {% else %}
+            <h1 class="text-3xl font-heading font-bold text-primary-dark">Privacy Policy</h1>
+            <p class="text-dark leading-relaxed">
+                Suvai Organics collects only the details needed to fulfill orders, maintain customer accounts, and respond to inquiries submitted through this storefront.
+            </p>
+            <div class="space-y-4 text-sm text-dark leading-relaxed">
+                <div>
+                    <h2 class="text-lg font-heading font-bold text-dark mb-1">Information We Collect</h2>
+                    <p class="text-muted">Account credentials (stored as salted bcrypt hashes), order shipping details, and voluntary contact or farmer/partner application submissions.</p>
+                </div>
+                <div>
+                    <h2 class="text-lg font-heading font-bold text-dark mb-1">How We Use It</h2>
+                    <p class="text-muted">Your information is used solely for order fulfillment, customer support, and partner/farmer review. To request updates or removal, contact us via the inquiry form.</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="pt-4 border-t border-[#dce3d5]">
+                <a href="{{ url_for('home') }}" class="inline-flex items-center min-h-[44px] text-primary font-medium hover:underline">
+                    <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i>Return Home
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

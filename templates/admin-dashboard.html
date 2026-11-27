@@ -1,172 +1,175 @@
 {% extends "admin-layout.html" %}
 {% set admin_active_page = 'dashboard' %}
 
-{% block title %}Dashboard - Suvai Admin{% endblock %}
+{% block title %}Dashboard - Suvai Organics Admin{% endblock %}
 
 {% block page_title %}Dashboard Overview{% endblock %}
 
 {% block content %}
-<!-- Stats Grid -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-  <!-- Total Revenue -->
-  <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-green-500">
-    <div class="flex items-center justify-between">
+<!-- Summary Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+  <div class="bg-white rounded-xl border border-gray-200 p-5">
+    <div class="flex items-center justify-between gap-3">
       <div>
-        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Revenue</p>
-        <p class="text-3xl font-bold text-gray-900 mt-1">₹{{ "%.2f"|format(stats.total_revenue) }}</p>
+        <p class="text-xs font-semibold text-muted uppercase tracking-wide">Total Revenue</p>
+        <p class="text-2xl sm:text-3xl font-bold text-primary-dark mt-1 tabular-nums">₹{{ "%.2f"|format(stats.total_revenue) }}</p>
       </div>
-      <div class="bg-green-100 rounded-full p-3">
-        <i class="fas fa-rupee-sign text-green-600 text-xl"></i>
+      <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0" aria-hidden="true">
+        <i class="fas fa-rupee-sign text-lg"></i>
       </div>
     </div>
-    <p class="text-sm text-green-600 mt-2"><i class="fas fa-arrow-up mr-1"></i> From {{ stats.completed_orders }} orders
+    <p class="text-xs text-emerald-800 font-medium mt-3 tabular-nums">
+      From {{ stats.completed_orders }} delivered order{{ 's' if stats.completed_orders != 1 else '' }}
     </p>
   </div>
 
-  <!-- Total Products -->
-  <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-500">
-    <div class="flex items-center justify-between">
+  <div class="bg-white rounded-xl border border-gray-200 p-5">
+    <div class="flex items-center justify-between gap-3">
       <div>
-        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Products</p>
-        <p class="text-3xl font-bold text-gray-900 mt-1">{{ stats.product_count }}</p>
+        <p class="text-xs font-semibold text-muted uppercase tracking-wide">Catalog Products</p>
+        <p class="text-2xl sm:text-3xl font-bold text-primary-dark mt-1 tabular-nums">{{ stats.product_count }}</p>
       </div>
-      <div class="bg-blue-100 rounded-full p-3">
-        <i class="fas fa-box text-blue-600 text-xl"></i>
+      <div class="w-11 h-11 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center shrink-0" aria-hidden="true">
+        <i class="fas fa-box text-lg"></i>
       </div>
     </div>
-    <a href="{{ url_for('products_upload') }}" class="text-sm text-blue-600 mt-2 inline-block hover:underline">Manage
-      Products →</a>
+    <a href="{{ url_for('products_upload') }}" class="inline-flex items-center min-h-[44px] text-sm font-medium text-blue-800 hover:underline mt-1">
+      Manage Products &rarr;
+    </a>
   </div>
 
-  <!-- Pending Orders -->
-  <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-orange-500">
-    <div class="flex items-center justify-between">
+  <div class="bg-white rounded-xl border border-gray-200 p-5">
+    <div class="flex items-center justify-between gap-3">
       <div>
-        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Pending Orders</p>
-        <p class="text-3xl font-bold text-gray-900 mt-1">{{ stats.pending_orders }}</p>
+        <p class="text-xs font-semibold text-muted uppercase tracking-wide">Pending Orders</p>
+        <p class="text-2xl sm:text-3xl font-bold text-primary-dark mt-1 tabular-nums">{{ stats.pending_orders }}</p>
       </div>
-      <div class="bg-orange-100 rounded-full p-3">
-        <i class="fas fa-clock text-orange-600 text-xl"></i>
+      <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-900 flex items-center justify-center shrink-0" aria-hidden="true">
+        <i class="fas fa-clock text-lg"></i>
       </div>
     </div>
-    <a href="{{ url_for('orders_manage') }}" class="text-sm text-orange-600 mt-2 inline-block hover:underline">View
-      Orders →</a>
+    <a href="{{ url_for('orders_manage') }}" class="inline-flex items-center min-h-[44px] text-sm font-medium text-accent hover:underline mt-1">
+      Review Orders &rarr;
+    </a>
   </div>
 
-  <!-- Approved Farmers -->
-  <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-purple-500">
-    <div class="flex items-center justify-between">
+  <div class="bg-white rounded-xl border border-gray-200 p-5">
+    <div class="flex items-center justify-between gap-3">
       <div>
-        <p class="text-sm font-medium text-gray-500 uppercase tracking-wide">Approved Farmers</p>
-        <p class="text-3xl font-bold text-gray-900 mt-1">{{ stats.farmer_count }}</p>
+        <p class="text-xs font-semibold text-muted uppercase tracking-wide">Approved Farmers</p>
+        <p class="text-2xl sm:text-3xl font-bold text-primary-dark mt-1 tabular-nums">{{ stats.farmer_count }}</p>
       </div>
-      <div class="bg-purple-100 rounded-full p-3">
-        <i class="fas fa-tractor text-purple-600 text-xl"></i>
+      <div class="w-11 h-11 rounded-full bg-secondary text-primary-dark flex items-center justify-center shrink-0" aria-hidden="true">
+        <i class="fas fa-tractor text-lg"></i>
       </div>
     </div>
-    <a href="{{ url_for('farmers_manage') }}" class="text-sm text-purple-600 mt-2 inline-block hover:underline">Manage
-      Farmers →</a>
+    <a href="{{ url_for('farmers_manage') }}" class="inline-flex items-center min-h-[44px] text-sm font-medium text-primary hover:underline mt-1">
+      Manage Farmers &rarr;
+    </a>
   </div>
 </div>
 
-<!-- Two Column Layout -->
+<!-- Main Workspace Grid -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-  <!-- Recent Orders -->
-  <div class="lg:col-span-2 bg-white rounded-xl shadow-sm">
-    <div class="p-6 border-b border-gray-100 flex justify-between items-center">
-      <h3 class="text-lg font-bold text-gray-800"><i class="fas fa-shopping-bag text-admin-accent mr-2"></i>Recent
-        Orders</h3>
-      <a href="{{ url_for('orders_manage') }}" class="text-sm text-blue-600 hover:underline">View All</a>
+  <!-- Recent Orders Table -->
+  <section class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between gap-4">
+      <h2 class="text-lg font-heading font-bold text-primary-dark">Recent Orders</h2>
+      <a href="{{ url_for('orders_manage') }}" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-primary hover:underline">
+        View All Orders &rarr;
+      </a>
     </div>
+
     <div class="overflow-x-auto">
-      <table class="w-full">
-        <thead class="bg-gray-50">
+      <table class="w-full min-w-[540px]">
+        <thead class="bg-gray-50 border-b border-gray-200">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Order ID</th>
-            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Customer</th>
-            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Amount</th>
-            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
-            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Action</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold text-muted uppercase">Order ID</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold text-muted uppercase">Customer</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold text-muted uppercase">Amount</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold text-muted uppercase">Status</th>
+            <th class="px-5 py-3 text-right text-xs font-semibold text-muted uppercase">Action</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
           {% if recent_orders %}
           {% for order in recent_orders %}
           <tr class="hover:bg-gray-50">
-            <td class="px-6 py-4 text-sm font-medium text-gray-900">#{{ order.id }}</td>
-            <td class="px-6 py-4 text-sm text-gray-600">{{ order.customer_name }}</td>
-            <td class="px-6 py-4 text-sm font-semibold text-gray-900">₹{{ "%.2f"|format(order.total_amount) }}</td>
-            <td class="px-6 py-4">
-              <span class="px-2 py-1 text-xs font-semibold rounded-full
-                                    {% if order.status == 'pending' %}bg-yellow-100 text-yellow-800
-                                    {% elif order.status == 'processing' %}bg-blue-100 text-blue-800
-                                    {% elif order.status == 'shipped' %}bg-purple-100 text-purple-800
-                                    {% elif order.status == 'delivered' %}bg-green-100 text-green-800
-                                    {% else %}bg-gray-100 text-gray-800{% endif %}">
+            <td class="px-5 py-3.5 text-sm font-semibold text-dark tabular-nums">#{{ order.id }}</td>
+            <td class="px-5 py-3.5 text-sm text-dark">{{ order.customer_name }}</td>
+            <td class="px-5 py-3.5 text-sm font-semibold text-dark tabular-nums">₹{{ "%.2f"|format(order.total_amount) }}</td>
+            <td class="px-5 py-3.5">
+              <span class="inline-flex px-2.5 py-1 text-xs font-semibold rounded-full
+                {% if order.status == 'pending' %}bg-amber-100 text-amber-900
+                {% elif order.status == 'processing' %}bg-blue-100 text-blue-900
+                {% elif order.status == 'shipped' %}bg-indigo-100 text-indigo-900
+                {% elif order.status in ['delivered', 'completed'] %}bg-emerald-100 text-emerald-900
+                {% elif order.status == 'cancelled' %}bg-red-100 text-red-900
+                {% else %}bg-gray-100 text-gray-800{% endif %}">
                 {{ order.status|capitalize }}
               </span>
             </td>
-            <td class="px-6 py-4">
+            <td class="px-5 py-3.5 text-right">
               <a href="{{ url_for('admin_order_details', order_id=order.id) }}"
-                class="text-blue-600 hover:text-blue-800 text-sm font-medium">View</a>
+                class="inline-flex items-center justify-center min-h-[44px] px-3 text-sm font-semibold text-primary hover:text-primary-dark underline underline-offset-4">
+                View
+              </a>
             </td>
           </tr>
           {% endfor %}
           {% else %}
           <tr>
-            <td colspan="5" class="px-6 py-10 text-center text-gray-500">
-              <i class="fas fa-inbox text-4xl mb-3 opacity-50"></i>
-              <p>No orders yet</p>
+            <td colspan="5" class="px-6 py-12 text-center text-muted">
+              <i class="fas fa-inbox text-3xl mb-2 block text-primary/60" aria-hidden="true"></i>
+              <span>No orders placed yet.</span>
             </td>
           </tr>
           {% endif %}
         </tbody>
       </table>
     </div>
-  </div>
+  </section>
 
-  <!-- Quick Actions & Pending Requests -->
+  <!-- Quick Actions & Pending Summary -->
   <div class="space-y-6">
-    <!-- Quick Actions -->
-    <div class="bg-white rounded-xl shadow-sm p-6">
-      <h3 class="text-lg font-bold text-gray-800 mb-4"><i class="fas fa-bolt text-yellow-500 mr-2"></i>Quick Actions
-      </h3>
+    <section class="bg-white rounded-xl border border-gray-200 p-6">
+      <h2 class="text-lg font-heading font-bold text-primary-dark mb-4">Quick Actions</h2>
       <div class="space-y-3">
         <a href="{{ url_for('products_upload') }}"
-          class="flex items-center p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition">
-          <i class="fas fa-plus-circle text-blue-600 mr-3"></i>
-          <span class="font-medium text-blue-800">Add New Product</span>
+          class="flex items-center gap-3 min-h-[44px] px-4 py-2.5 bg-light hover:bg-secondary/50 border border-secondary rounded-lg text-sm font-semibold text-primary-dark transition">
+          <i class="fas fa-plus-circle text-primary" aria-hidden="true"></i>
+          <span>Add New Product</span>
         </a>
         <a href="{{ url_for('orders_manage') }}"
-          class="flex items-center p-3 bg-orange-50 rounded-lg hover:bg-orange-100 transition">
-          <i class="fas fa-clipboard-list text-orange-600 mr-3"></i>
-          <span class="font-medium text-orange-800">Manage Orders</span>
+          class="flex items-center gap-3 min-h-[44px] px-4 py-2.5 bg-light hover:bg-secondary/50 border border-secondary rounded-lg text-sm font-semibold text-primary-dark transition">
+          <i class="fas fa-clipboard-list text-accent" aria-hidden="true"></i>
+          <span>Manage Orders</span>
         </a>
         <a href="{{ url_for('farmers_manage') }}"
-          class="flex items-center p-3 bg-green-50 rounded-lg hover:bg-green-100 transition">
-          <i class="fas fa-user-check text-green-600 mr-3"></i>
-          <span class="font-medium text-green-800">Review Farmer Requests</span>
+          class="flex items-center gap-3 min-h-[44px] px-4 py-2.5 bg-light hover:bg-secondary/50 border border-secondary rounded-lg text-sm font-semibold text-primary-dark transition">
+          <i class="fas fa-user-check text-primary" aria-hidden="true"></i>
+          <span>Review Farmer Applications</span>
         </a>
       </div>
-    </div>
+    </section>
 
-    <!-- Pending Requests Summary -->
-    <div class="bg-white rounded-xl shadow-sm p-6">
-      <h3 class="text-lg font-bold text-gray-800 mb-4"><i class="fas fa-hourglass-half text-orange-500 mr-2"></i>Pending
-        Requests</h3>
+    <section class="bg-white rounded-xl border border-gray-200 p-6">
+      <h2 class="text-lg font-heading font-bold text-primary-dark mb-4">Pending Approvals</h2>
       <ul class="space-y-3">
-        <li class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-          <span class="text-gray-700">Farmer Registrations</span>
-          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">{{ stats.pending_farmers
-            }}</span>
+        <li class="flex items-center justify-between p-3.5 bg-light rounded-lg border border-secondary/70">
+          <span class="text-sm font-medium text-dark">Farmer Applications</span>
+          <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full text-sm font-bold tabular-nums">
+            {{ stats.pending_farmers }}
+          </span>
         </li>
-        <li class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-          <span class="text-gray-700">Partner Requests</span>
-          <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold">{{ stats.pending_partners
-            }}</span>
+        <li class="flex items-center justify-between p-3.5 bg-light rounded-lg border border-secondary/70">
+          <span class="text-sm font-medium text-dark">Partner Applications</span>
+          <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full text-sm font-bold tabular-nums">
+            {{ stats.pending_partners }}
+          </span>
         </li>
       </ul>
-    </div>
+    </section>
   </div>
 </div>
 {% endblock %}

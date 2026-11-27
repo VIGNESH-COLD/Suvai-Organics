@@ -1,61 +1,67 @@
 {% extends "admin-layout.html" %}
 {% set admin_active_page = 'products' %}
 
-{% block title %}Products Management - Suvai Admin{% endblock %}
+{% block title %}Products Management - Suvai Organics Admin{% endblock %}
 
 {% block page_title %}Products Management{% endblock %}
 
 {% block content %}
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-  <!-- Add Product Form -->
-  <div class="lg:col-span-1">
-    <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
-      <h3 class="text-lg font-bold text-gray-800 mb-4">
-        <i class="fas fa-plus-circle text-admin-accent mr-2"></i>Add New Product
-      </h3>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+  <!-- Add New Product Form -->
+  <section class="bg-white rounded-xl border border-gray-200 p-6">
+    <h2 class="text-lg font-heading font-bold text-primary-dark mb-5">Add New Product</h2>
+    <form action="{{ url_for('products_upload') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-      <form action="{{ url_for('products_upload') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div>
+        <label for="upload-sku" class="block text-sm font-semibold text-dark mb-1">
+          SKU Code <span class="text-red-700" aria-hidden="true">*</span>
+        </label>
+        <input type="text" id="upload-sku" name="sku" required placeholder="e.g. SO-OIL-001"
+          class="w-full min-h-[44px] px-3.5 py-2 border border-gray-300 rounded-lg text-sm text-dark bg-white">
+      </div>
+
+      <div>
+        <label for="upload-name" class="block text-sm font-semibold text-dark mb-1">
+          Product Name <span class="text-red-700" aria-hidden="true">*</span>
+        </label>
+        <input type="text" id="upload-name" name="name" required placeholder="e.g. Wood-Pressed Sesame Oil"
+          class="w-full min-h-[44px] px-3.5 py-2 border border-gray-300 rounded-lg text-sm text-dark bg-white">
+      </div>
+
+      <div>
+        <label for="upload-description" class="block text-sm font-semibold text-dark mb-1">Description</label>
+        <textarea id="upload-description" name="description" rows="3" placeholder="Brief sourcing and use notes..."
+          class="w-full px-3.5 py-2 border border-gray-300 rounded-lg text-sm text-dark bg-white"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Product SKU</label>
-          <input type="text" name="sku" required
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-admin-accent focus:border-transparent"
-            placeholder="e.g., RICE-001">
+          <label for="upload-price" class="block text-sm font-semibold text-dark mb-1">
+            Price (₹) <span class="text-red-700" aria-hidden="true">*</span>
+          </label>
+          <input type="number" id="upload-price" name="price" step="0.01" min="0.01" required placeholder="0.00"
+            class="w-full min-h-[44px] px-3.5 py-2 border border-gray-300 rounded-lg text-sm text-dark bg-white tabular-nums">
         </div>
-
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
-          <input type="text" name="name" required
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-admin-accent focus:border-transparent"
-            placeholder="e.g., Organic Basmati Rice">
+          <label for="upload-stock" class="block text-sm font-semibold text-dark mb-1">Stock</label>
+          <input type="number" id="upload-stock" name="stock" min="0" value="0"
+            class="w-full min-h-[44px] px-3.5 py-2 border border-gray-300 rounded-lg text-sm text-dark bg-white tabular-nums">
         </div>
+      </div>
 
+      <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
-          <textarea name="description" rows="3"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-admin-accent focus:border-transparent resize-none"
-            placeholder="Product description..."></textarea>
+          <label for="upload-unit" class="block text-sm font-semibold text-dark mb-1">Pack Unit</label>
+          <input type="text" id="upload-unit" name="unit" value="pack" placeholder="e.g. 500 ml, 1 kg"
+            class="w-full min-h-[44px] px-3.5 py-2 border border-gray-300 rounded-lg text-sm text-dark bg-white">
         </div>
-
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Price (₹)</label>
-            <input type="number" name="price" step="0.01" required
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-admin-accent focus:border-transparent"
-              placeholder="0.00">
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Stock</label>
-            <input type="number" name="stock" value="0"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-admin-accent focus:border-transparent"
-              placeholder="0">
-          </div>
-        </div>
-
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
-          <select name="category" required
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-admin-accent focus:border-transparent">
+          <label for="upload-category" class="block text-sm font-semibold text-dark mb-1">
+            Category <span class="text-red-700" aria-hidden="true">*</span>
+          </label>
+          <select id="upload-category" name="category" required
+            class="w-full min-h-[44px] px-3 py-2 border border-gray-300 rounded-lg text-sm text-dark bg-white">
             <option value="">Select Category</option>
             <option value="Rice">Rice</option>
             <option value="Millets">Millets</option>
@@ -66,86 +72,84 @@
             <option value="Other">Other</option>
           </select>
         </div>
-
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Product Image</label>
-          <input type="file" name="image" accept="image/*"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-admin-accent focus:border-transparent text-sm">
-          <p class="text-xs text-gray-500 mt-1">Max 2MB. JPG, PNG, GIF</p>
-        </div>
-
-        <button type="submit"
-          class="w-full bg-admin-primary text-white py-3 rounded-lg hover:bg-admin-secondary transition font-medium">
-          <i class="fas fa-upload mr-2"></i>Add Product
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Products List -->
-  <div class="lg:col-span-2">
-    <div class="bg-white rounded-xl shadow-sm">
-      <div class="p-4 border-b flex justify-between items-center">
-        <h3 class="font-bold text-gray-800">All Products ({{ products|length if products else 0 }})</h3>
       </div>
 
-      <div class="p-4">
-        {% if products %}
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {% for product in products %}
-          <div class="border rounded-lg overflow-hidden hover:shadow-md transition group">
-            <div class="h-40 bg-gray-100 relative">
-              {% if product.image_filename %}
-              <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}" alt="{{ product.name }}"
-                class="w-full h-full object-cover">
-              {% else %}
-              <div class="w-full h-full flex items-center justify-center text-gray-400">
-                <i class="fas fa-image text-4xl"></i>
-              </div>
-              {% endif %}
-              <span class="absolute top-2 right-2 px-2 py-1 bg-white/90 text-xs font-bold rounded">
-                {{ product.sku }}
+      <div>
+        <label for="upload-image" class="block text-sm font-semibold text-dark mb-1">Product Image</label>
+        <input type="file" id="upload-image" name="image" accept="image/*"
+          class="w-full min-h-[44px] px-3 py-2 border border-gray-300 rounded-lg text-xs text-dark bg-white file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-secondary file:text-primary-dark file:font-semibold">
+      </div>
+
+      <button type="submit"
+        class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-semibold py-2.5 rounded-lg transition flex items-center justify-center gap-2">
+        <i class="fas fa-upload" aria-hidden="true"></i>
+        <span>Add Product</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- Existing Catalog -->
+  <section class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between gap-4">
+      <h2 class="text-lg font-heading font-bold text-primary-dark">Existing Products ({{ products|length }})</h2>
+    </div>
+
+    {% if products %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5">
+      {% for product in products %}
+      <article class="border border-gray-200 rounded-xl p-4 flex flex-col justify-between gap-4 bg-white">
+        <div class="flex gap-4 items-start">
+          {% if product.image_filename %}
+          <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
+            alt="{{ product.name }}" loading="lazy"
+            class="w-20 h-20 object-cover rounded-lg border border-gray-200 shrink-0">
+          {% else %}
+          <div class="w-20 h-20 rounded-lg bg-light border border-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+            <i class="fas fa-box-open text-primary/60 text-xl"></i>
+          </div>
+          {% endif %}
+
+          <div class="min-w-0 flex-1">
+            <span class="inline-block text-xs font-mono bg-gray-100 text-muted px-2 py-0.5 rounded mb-1 tabular-nums">
+              {{ product.sku }}
+            </span>
+            <h3 class="font-heading font-bold text-primary-dark text-base truncate">{{ product.name }}</h3>
+            <p class="text-xs text-muted mt-0.5">{{ product.category }} &bull; {{ product.unit or 'pack' }}</p>
+            <div class="flex items-center justify-between mt-2">
+              <span class="text-base font-bold text-primary-dark tabular-nums">₹{{ "%.2f"|format(product.price) }}</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full tabular-nums {{ 'bg-emerald-100 text-emerald-900' if product.stock > 5 else ('bg-amber-100 text-amber-900' if product.stock > 0 else 'bg-red-100 text-red-900') }}">
+                Stock: {{ product.stock }}
               </span>
             </div>
-            <div class="p-4">
-              <div class="flex justify-between items-start mb-2">
-                <h4 class="font-bold text-gray-900">{{ product.name }}</h4>
-                <span class="text-green-600 font-bold">₹{{ "%.2f"|format(product.price) }}</span>
-              </div>
-              <p class="text-gray-500 text-sm mb-2">{{ product.category }}</p>
-              <div class="flex justify-between items-center">
-                <span
-                  class="text-sm {% if product.stock > 5 %}text-green-600{% elif product.stock > 0 %}text-yellow-600{% else %}text-red-600{% endif %}">
-                  Stock: {{ product.stock }}
-                </span>
-                <div class="flex items-center gap-2">
-                  <a href="{{ url_for('product_edit', product_id=product.id) }}" class="text-blue-600 hover:text-blue-800 text-sm p-1" title="Edit Product">
-                    <i class="fas fa-edit"></i>
-                  </a>
-                  <form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" class="inline"
-                    onsubmit="return confirm('Remove this product from the store?')">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" class="text-red-500 hover:text-red-700 text-sm p-1" title="Remove Product">
-                      <i class="fas fa-trash"></i>
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </div>
           </div>
-          {% endfor %}
         </div>
-        {% else %}
-        <div class="text-center py-12">
-          <div class="bg-gray-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
-            <i class="fas fa-box-open text-3xl text-gray-400"></i>
-          </div>
-          <h3 class="text-lg font-medium text-gray-700 mb-1">No products yet</h3>
-          <p class="text-gray-500">Add your first product using the form.</p>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-gray-100">
+          <a href="{{ url_for('product_edit', product_id=product.id) }}"
+            aria-label="Edit {{ product.name }}"
+            class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg bg-light hover:bg-secondary/60 text-primary-dark text-sm font-semibold border border-secondary transition">
+            <i class="fas fa-edit" aria-hidden="true"></i>
+            <span>Edit</span>
+          </a>
+          <form action="{{ url_for('delete_product', product_id=product.id) }}" method="POST" class="inline"
+            onsubmit="return confirm('Delete this product from the catalog?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" aria-label="Delete {{ product.name }}"
+              class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-800 text-sm font-semibold border border-red-200 transition">
+              <i class="fas fa-trash" aria-hidden="true"></i>
+              <span>Delete</span>
+            </button>
+          </form>
         </div>
-        {% endif %}
-      </div>
+      </article>
+      {% endfor %}
     </div>
-  </div>
+    {% else %}
+    <div class="p-12 text-center text-muted">
+      <i class="fas fa-box-open text-4xl text-primary/50 mb-3 block" aria-hidden="true"></i>
+      <p class="font-semibold text-dark">No products uploaded yet.</p>
+    </div>
+    {% endif %}
+  </section>
 </div>
 {% endblock %}

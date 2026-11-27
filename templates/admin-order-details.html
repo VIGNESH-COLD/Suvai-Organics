@@ -1,208 +1,160 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "admin-layout.html" %}
+{% set admin_active_page = 'orders' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order #{{ order.id }} - Suvai Organics Admin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
+{% block title %}Order #{{ order.id }} - Suvai Organics Admin{% endblock %}
 
-<body class="bg-gray-100 font-sans">
-    <div class="flex h-screen">
-        <!-- Sidebar -->
-        <aside class="w-64 bg-green-800 text-white flex flex-col">
-            <div class="p-6 text-2xl font-bold border-b border-green-700">
-                Suvai Admin
-            </div>
-            <nav class="flex-1 p-4">
-                <ul class="space-y-4">
-                    <li><a href="{{ url_for('admin_dashboard')}}" class="block p-2 rounded hover:bg-green-700">📊
-                            Dashboard</a></li>
-                    <li><a href="{{ url_for('products_upload')}}" class="block p-2 rounded hover:bg-green-700">🛒
-                            Products</a></li>
-                    <li><a href="{{ url_for('farmers_manage')}}" class="block p-2 rounded hover:bg-green-700">👩‍🌾
-                            Farmers</a></li>
-                    <li><a href="{{ url_for('gallery_manage')}}" class="block p-2 rounded hover:bg-green-700">🖼
-                            Gallery</a></li>
-                    <li><a href="{{ url_for('partners_manage')}}" class="block p-2 rounded hover:bg-green-700">🤝
-                            Partners</a></li>
-                    <li><a href="{{ url_for('orders_manage')}}" class="block p-2 rounded bg-green-700">📦 Orders</a>
-                    </li>
-                </ul>
-            </nav>
-            <div class="p-4 border-t border-green-700">
-                <a href="{{ url_for('admin_logout') }}"
-                    class="block w-full bg-red-500 text-center py-2 rounded hover:bg-red-600">🚪 Logout</a>
-            </div>
-        </aside>
+{% block page_title %}Order #{{ order.id }}{% endblock %}
 
-        <!-- Main Content -->
-        <main class="flex-1 p-8 overflow-y-auto">
-            <div class="max-w-4xl mx-auto">
-                <!-- Header -->
-                <div class="flex justify-between items-center mb-6">
-                    <div class="flex items-center">
-                        <a href="{{ url_for('orders_manage') }}" class="mr-4 text-gray-500 hover:text-green-700">
-                            <i class="fas fa-arrow-left text-xl"></i>
-                        </a>
-                        <h1 class="text-3xl font-bold text-green-900">Order #{{ order.id }}</h1>
-                    </div>
+{% block content %}
+<div class="max-w-5xl mx-auto space-y-6">
+  <!-- Breadcrumb & Current Status Header -->
+  <div class="flex flex-wrap items-center justify-between gap-4 bg-white rounded-xl border border-gray-200 px-5 py-4">
+    <a href="{{ url_for('orders_manage') }}"
+      class="inline-flex items-center gap-2 min-h-[44px] px-3 text-sm font-semibold text-primary hover:text-primary-dark underline-offset-4 hover:underline">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i>
+      <span>Back to Orders</span>
+    </a>
 
-                    <!-- Status Badge -->
-                    <div class="flex items-center space-x-4">
-                        <span class="px-4 py-2 rounded-full font-bold text-sm
-                            {% if order.status in ['delivered', 'completed'] %} bg-green-100 text-green-800
-                            {% elif order.status == 'shipped' %} bg-purple-100 text-purple-800
-                            {% elif order.status == 'processing' %} bg-blue-100 text-blue-800
-                            {% elif order.status == 'cancelled' %} bg-red-100 text-red-800
-                            {% else %} bg-yellow-100 text-yellow-800 {% endif %}">
-                            {{ order.status|upper }}
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Flash Messages -->
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                {% for category, message in messages %}
-                <div
-                    class="mb-4 p-4 rounded {% if category == 'success' %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
-                    {{ message }}
-                </div>
-                {% endfor %}
-                {% endif %}
-                {% endwith %}
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Left Column: Order Info & Items -->
-                    <div class="md:col-span-2 space-y-6">
-                        <!-- Items -->
-                        <div class="bg-white rounded-lg shadow overflow-hidden">
-                            <div class="p-6 border-b border-gray-100">
-                                <h2 class="text-xl font-bold text-gray-800">Order Items</h2>
-                            </div>
-                            <table class="min-w-full divide-y divide-gray-200">
-                                <thead class="bg-gray-50">
-                                    <tr>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                                            Product</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                                            Price</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Qty
-                                        </th>
-                                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">
-                                            Total</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="bg-white divide-y divide-gray-200">
-                                    {% for item in order.items %}
-                                    <tr>
-                                        <td class="px-6 py-4">
-                                            <div class="text-sm font-medium text-gray-900">{{ item.display_name }}</div>
-                                            <div class="text-xs text-gray-500">SKU: {{ item.display_sku }}</div>
-                                        </td>
-                                        <td class="px-6 py-4 text-sm text-gray-500">₹{{ "%.2f"|format(item.price) }}
-                                        </td>
-                                        <td class="px-6 py-4 text-sm text-gray-900">{{ item.quantity }}</td>
-                                        <td class="px-6 py-4 text-sm font-bold text-right">₹{{ "%.2f"|format(item.price
-                                            * item.quantity) }}</td>
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                                <tfoot class="bg-gray-50 text-sm">
-                                    <tr>
-                                        <td colspan="3" class="px-6 py-2 text-right text-gray-600">Subtotal</td>
-                                        <td class="px-6 py-2 text-right font-medium text-gray-800">₹{{ "%.2f"|format(order.subtotal if order.subtotal else (order.total_amount / 1.18 if order.tax_amount else order.total_amount)) }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="3" class="px-6 py-2 text-right text-gray-600">GST (18%)</td>
-                                        <td class="px-6 py-2 text-right font-medium text-gray-800">₹{{ "%.2f"|format(order.tax_amount if order.tax_amount else 0.0) }}</td>
-                                    </tr>
-                                    <tr class="border-t">
-                                        <td colspan="3" class="px-6 py-3 text-right font-bold text-gray-800">Total Amount</td>
-                                        <td class="px-6 py-3 text-right font-bold text-green-700 text-xl">₹{{ "%.2f"|format(order.total_amount) }}</td>
-                                    </tr>
-                                </tfoot>
-                            </table>
-                        </div>
-
-                        <!-- Customer Notes -->
-                        {% if order.notes %}
-                        <div class="bg-white rounded-lg shadow p-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Customer Notes</h2>
-                            <p class="text-gray-600 italic bg-gray-50 p-4 rounded border border-gray-200">"{{
-                                order.notes }}"</p>
-                        </div>
-                        {% endif %}
-                    </div>
-
-                    <!-- Right Column: Customer & Actions -->
-                    <div class="space-y-6">
-                        <!-- Customer Details -->
-                        <div class="bg-white rounded-lg shadow p-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Customer Details</h2>
-                            <div class="space-y-3">
-                                <div>
-                                    <p class="text-xs text-gray-500 uppercase">Name</p>
-                                    <p class="font-medium">{{ order.customer_name }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-gray-500 uppercase">Phone</p>
-                                    <p class="font-medium">{{ order.phone }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-gray-500 uppercase">Order Date</p>
-                                    <p class="font-medium">{{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-gray-500 uppercase">Payment Method</p>
-                                    <p class="font-medium">{{ order.payment_method }}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Shipping Address -->
-                        <div class="bg-white rounded-lg shadow p-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Shipping Address</h2>
-                            <p class="text-gray-700 whitespace-pre-line">{{ order.shipping_address }}</p>
-                            <p class="text-gray-700 mt-2">{{ order.city }} - {{ order.pin_code }}</p>
-                        </div>
-
-                        <!-- Actions -->
-                        <div class="bg-white rounded-lg shadow p-6">
-                            <h2 class="text-xl font-bold text-gray-800 mb-4">Update Status</h2>
-                            <form action="{{ url_for('update_order_status', order_id=order.id) }}" method="POST"
-                                class="space-y-3">
-                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                <button name="status" value="processing" type="submit"
-                                    class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition flex items-center justify-center {% if order.status == 'processing' %}ring-2 ring-blue-400{% endif %}">
-                                    <i class="fas fa-box-open mr-2"></i> Mark as Processing
-                                </button>
-                                <button name="status" value="shipped" type="submit"
-                                    class="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700 transition flex items-center justify-center {% if order.status == 'shipped' %}ring-2 ring-purple-400{% endif %}">
-                                    <i class="fas fa-truck mr-2"></i> Mark as Shipped
-                                </button>
-                                <button name="status" value="delivered" type="submit"
-                                    class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition flex items-center justify-center {% if order.status in ['delivered', 'completed'] %}ring-2 ring-green-400{% endif %}">
-                                    <i class="fas fa-check-circle mr-2"></i> Mark as Delivered
-                                </button>
-                                <button name="status" value="cancelled" type="submit"
-                                    class="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700 transition flex items-center justify-center {% if order.status == 'cancelled' %}ring-2 ring-red-400{% endif %}">
-                                    <i class="fas fa-times-circle mr-2"></i> Cancel Order
-                                </button>
-                                <button name="status" value="pending" type="submit"
-                                    class="w-full bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600 transition flex items-center justify-center {% if order.status == 'pending' %}ring-2 ring-yellow-400{% endif %}">
-                                    <i class="fas fa-undo mr-2"></i> Revert to Pending
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </main>
+    <div class="flex items-center gap-3">
+      <span class="text-sm text-muted">Current Status:</span>
+      <span class="px-4 py-1.5 rounded-full font-bold text-xs tracking-wide uppercase
+        {% if order.status in ['delivered', 'completed'] %}bg-emerald-100 text-emerald-900
+        {% elif order.status == 'shipped' %}bg-indigo-100 text-indigo-900
+        {% elif order.status == 'processing' %}bg-blue-100 text-blue-900
+        {% elif order.status == 'cancelled' %}bg-red-100 text-red-900
+        {% else %}bg-amber-100 text-amber-900{% endif %}">
+        {{ order.status }}
+      </span>
     </div>
-</body>
+  </div>
 
-</html>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+    <!-- Left Column: Items & Notes -->
+    <div class="lg:col-span-2 space-y-6">
+      <section class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200">
+          <h2 class="text-lg font-heading font-bold text-primary-dark">Order Items</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[480px] divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-muted uppercase">Product</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-muted uppercase">Price</th>
+                <th class="px-5 py-3 text-left text-xs font-semibold text-muted uppercase">Qty</th>
+                <th class="px-5 py-3 text-right text-xs font-semibold text-muted uppercase">Total</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              {% for item in order.items %}
+              <tr>
+                <td class="px-5 py-4">
+                  <div class="text-sm font-semibold text-dark">{{ item.display_name }}</div>
+                  <div class="text-xs text-muted tabular-nums">SKU: {{ item.display_sku }}</div>
+                </td>
+                <td class="px-5 py-4 text-sm text-dark tabular-nums">₹{{ "%.2f"|format(item.price) }}</td>
+                <td class="px-5 py-4 text-sm text-dark tabular-nums">{{ item.quantity }}</td>
+                <td class="px-5 py-4 text-sm font-bold text-dark text-right tabular-nums">₹{{ "%.2f"|format(item.price * item.quantity) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot class="bg-gray-50 text-sm">
+              <tr>
+                <td colspan="3" class="px-5 py-2.5 text-right text-muted">Subtotal</td>
+                <td class="px-5 py-2.5 text-right font-medium text-dark tabular-nums">
+                  ₹{{ "%.2f"|format(order.subtotal if order.subtotal else (order.total_amount / 1.18 if order.tax_amount else order.total_amount)) }}
+                </td>
+              </tr>
+              <tr>
+                <td colspan="3" class="px-5 py-2.5 text-right text-muted">GST (18%)</td>
+                <td class="px-5 py-2.5 text-right font-medium text-dark tabular-nums">
+                  ₹{{ "%.2f"|format(order.tax_amount if order.tax_amount else 0.0) }}
+                </td>
+              </tr>
+              <tr class="border-t border-gray-200">
+                <td colspan="3" class="px-5 py-3 text-right font-bold text-primary-dark">Total Amount</td>
+                <td class="px-5 py-3 text-right font-bold text-primary-dark text-lg tabular-nums">
+                  ₹{{ "%.2f"|format(order.total_amount) }}
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      {% if order.notes %}
+      <section class="bg-white rounded-xl border border-gray-200 p-6">
+        <h2 class="text-lg font-heading font-bold text-primary-dark mb-3">Customer Delivery Notes</h2>
+        <p class="text-dark bg-light p-4 rounded-lg border border-secondary/70 text-sm leading-relaxed">
+          {{ order.notes }}
+        </p>
+      </section>
+      {% endif %}
+    </div>
+
+    <!-- Right Column: Customer Info, Address, Status Controls -->
+    <div class="space-y-6">
+      <section class="bg-white rounded-xl border border-gray-200 p-6">
+        <h2 class="text-lg font-heading font-bold text-primary-dark mb-4">Customer Details</h2>
+        <dl class="space-y-3 text-sm">
+          <div>
+            <dt class="text-xs font-semibold text-muted uppercase">Name</dt>
+            <dd class="font-medium text-dark mt-0.5">{{ order.customer_name }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold text-muted uppercase">Phone</dt>
+            <dd class="font-medium text-dark mt-0.5 tabular-nums">{{ order.phone }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold text-muted uppercase">Order Date</dt>
+            <dd class="font-medium text-dark mt-0.5 tabular-nums">{{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold text-muted uppercase">Payment Method</dt>
+            <dd class="font-medium text-dark mt-0.5">{{ order.payment_method }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="bg-white rounded-xl border border-gray-200 p-6">
+        <h2 class="text-lg font-heading font-bold text-primary-dark mb-3">Shipping Address</h2>
+        <p class="text-sm text-dark whitespace-pre-line leading-relaxed">{{ order.shipping_address }}</p>
+        <p class="text-sm font-medium text-dark mt-2 tabular-nums">{{ order.city }} - {{ order.pin_code }}</p>
+      </section>
+
+      <section class="bg-white rounded-xl border border-gray-200 p-6">
+        <h2 class="text-lg font-heading font-bold text-primary-dark mb-4">Update Order Status</h2>
+        <form action="{{ url_for('update_order_status', order_id=order.id) }}" method="POST" class="space-y-2.5">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button name="status" value="processing" type="submit"
+            class="w-full min-h-[44px] bg-blue-700 hover:bg-blue-800 text-white font-medium text-sm rounded-lg transition flex items-center justify-center gap-2 {{ 'ring-2 ring-offset-2 ring-blue-700' if order.status == 'processing' else '' }}">
+            <i class="fas fa-box-open" aria-hidden="true"></i>
+            <span>Mark as Processing</span>
+          </button>
+          <button name="status" value="shipped" type="submit"
+            class="w-full min-h-[44px] bg-indigo-700 hover:bg-indigo-800 text-white font-medium text-sm rounded-lg transition flex items-center justify-center gap-2 {{ 'ring-2 ring-offset-2 ring-indigo-700' if order.status == 'shipped' else '' }}">
+            <i class="fas fa-truck" aria-hidden="true"></i>
+            <span>Mark as Shipped</span>
+          </button>
+          <button name="status" value="delivered" type="submit"
+            class="w-full min-h-[44px] bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-sm rounded-lg transition flex items-center justify-center gap-2 {{ 'ring-2 ring-offset-2 ring-emerald-700' if order.status in ['delivered', 'completed'] else '' }}">
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            <span>Mark as Delivered</span>
+          </button>
+          <button name="status" value="cancelled" type="submit"
+            class="w-full min-h-[44px] bg-red-700 hover:bg-red-800 text-white font-medium text-sm rounded-lg transition flex items-center justify-center gap-2 {{ 'ring-2 ring-offset-2 ring-red-700' if order.status == 'cancelled' else '' }}">
+            <i class="fas fa-times-circle" aria-hidden="true"></i>
+            <span>Cancel Order</span>
+          </button>
+          <button name="status" value="pending" type="submit"
+            class="w-full min-h-[44px] bg-amber-800 hover:bg-amber-900 text-white font-medium text-sm rounded-lg transition flex items-center justify-center gap-2 {{ 'ring-2 ring-offset-2 ring-amber-800' if order.status == 'pending' else '' }}">
+            <i class="fas fa-undo" aria-hidden="true"></i>
+            <span>Revert to Pending</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}

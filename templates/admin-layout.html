@@ -1,232 +1,219 @@
-{% set admin_active_page = admin_active_page or 'dashboard' %}
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{% block title %}Admin - Suvai Organics{% endblock %}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'admin-primary': '#1e3a2f',
-                        'admin-secondary': '#2d5a47',
-                        'admin-accent': '#4ade80',
-                        'admin-light': '#f0fdf4',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .sidebar-link {
-            transition: all 0.2s ease;
-        }
-
-        .sidebar-link:hover,
-        .sidebar-link.active {
-            background-color: rgba(74, 222, 128, 0.15);
-            border-left: 3px solid #4ade80;
-        }
-
-        .sidebar-link.active {
-            background-color: rgba(74, 222, 128, 0.2);
-        }
-
-        @media (max-width: 768px) {
-            .admin-sidebar {
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-
-            .admin-sidebar.open {
-                transform: translateX(0);
-            }
-        }
-    </style>
-    {% block styles %}{% endblock %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Dashboard - Suvai Organics{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block styles %}{% endblock %}
 </head>
 
-<body class="bg-gray-100 font-sans">
+<body class="bg-gray-100 text-dark font-body min-h-screen flex flex-col">
+  <a href="#admin-main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-primary-dark focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">
+    Skip to admin content
+  </a>
 
-    <div class="flex min-h-screen">
-        <!-- Sidebar -->
-        <aside id="sidebar"
-            class="admin-sidebar fixed md:static inset-y-0 left-0 z-50 w-64 bg-admin-primary text-white flex flex-col shadow-xl">
-            <!-- Logo -->
-            <div class="p-5 border-b border-admin-secondary flex items-center justify-between">
-                <div class="flex items-center">
-                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Admin Logo"
-                        class="w-10 h-10 rounded-lg mr-3 object-cover">
-                    <div>
-                        <h1 class="text-lg font-bold">Suvai Admin</h1>
-                        <p class="text-xs text-gray-400">Management Panel</p>
-                    </div>
-                </div>
-                <button id="closeSidebar" class="md:hidden text-gray-400 hover:text-white">
-                    <i class="fas fa-times text-xl"></i>
-                </button>
-            </div>
+  <div class="flex flex-1 min-h-screen relative">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/50 z-40 md:hidden"></div>
 
-            <!-- Navigation -->
-            <nav class="flex-1 py-4 overflow-y-auto">
-                <div class="px-4 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Main</div>
-                <ul class="space-y-1 px-3">
-                    <li>
-                        <a href="{{ url_for('admin_dashboard') }}"
-                            class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'dashboard' %}active{% endif %}">
-                            <i class="fas fa-chart-pie w-5 mr-3 text-admin-accent"></i>
-                            <span>Dashboard</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('orders_manage') }}"
-                            class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'orders' %}active{% endif %}">
-                            <i class="fas fa-shopping-bag w-5 mr-3 text-admin-accent"></i>
-                            <span>Orders</span>
-                            {% if pending_orders_count is defined and pending_orders_count > 0 %}
-                            <span class="ml-auto bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">{{
-                                pending_orders_count }}</span>
-                            {% endif %}
-                        </a>
-                    </li>
-                </ul>
+    <!-- Fixed Sidebar -->
+    <aside id="sidebar" aria-label="Admin Navigation"
+      class="bg-admin-primary text-white w-64 min-h-screen flex flex-col fixed md:sticky md:top-0 md:h-screen z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out shrink-0">
+      <div class="px-5 py-4 border-b border-admin-secondary flex items-center justify-between gap-3">
+        <a href="{{ url_for('admin_dashboard') }}" class="flex items-center gap-3 min-h-[44px] focus-visible:outline-white rounded-lg">
+          <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
+            width="40" height="40" class="w-10 h-10 rounded-full object-cover border border-admin-accent/60">
+          <div>
+            <span class="block text-lg font-heading font-bold text-white leading-tight">Suvai Organics</span>
+            <span class="block text-xs text-admin-accent">Admin Portal</span>
+          </div>
+        </a>
+        <button type="button" id="closeSidebar" aria-label="Close admin sidebar"
+          class="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-white hover:bg-admin-secondary rounded-lg focus-visible:outline-white">
+          <i class="fas fa-times text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
 
-                <div class="px-4 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Catalog</div>
-                <ul class="space-y-1 px-3">
-                    <li>
-                        <a href="{{ url_for('products_upload') }}"
-                            class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'products' %}active{% endif %}">
-                            <i class="fas fa-box w-5 mr-3 text-admin-accent"></i>
-                            <span>Products</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('gallery_manage') }}"
-                            class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'gallery' %}active{% endif %}">
-                            <i class="fas fa-images w-5 mr-3 text-admin-accent"></i>
-                            <span>Gallery</span>
-                        </a>
-                    </li>
-                </ul>
+      <nav class="flex-1 py-4 px-3 overflow-y-auto" aria-label="Admin sections">
+        <ul class="space-y-1.5">
+          <li>
+            <a href="{{ url_for('admin_dashboard') }}"
+              {% if admin_active_page == 'dashboard' %}aria-current="page"{% endif %}
+              class="admin-sidebar-link {{ 'active font-semibold' if admin_active_page == 'dashboard' else 'text-[#dbe5d3]' }} flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded-lg text-sm focus-visible:outline-white">
+              <i class="fas fa-tachometer-alt w-5 text-center text-admin-accent" aria-hidden="true"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('orders_manage') }}"
+              {% if admin_active_page == 'orders' %}aria-current="page"{% endif %}
+              class="admin-sidebar-link {{ 'active font-semibold' if admin_active_page == 'orders' else 'text-[#dbe5d3]' }} flex items-center justify-between gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-sm focus-visible:outline-white">
+              <span class="flex items-center gap-3">
+                <i class="fas fa-shopping-cart w-5 text-center text-admin-accent" aria-hidden="true"></i>
+                <span>Orders</span>
+              </span>
+              {% if pending_orders_count and pending_orders_count > 0 %}
+              <span class="bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full tabular-nums">
+                {{ pending_orders_count }}
+              </span>
+              {% endif %}
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('products_upload') }}"
+              {% if admin_active_page == 'products' %}aria-current="page"{% endif %}
+              class="admin-sidebar-link {{ 'active font-semibold' if admin_active_page == 'products' else 'text-[#dbe5d3]' }} flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded-lg text-sm focus-visible:outline-white">
+              <i class="fas fa-box-open w-5 text-center text-admin-accent" aria-hidden="true"></i>
+              <span>Products</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('gallery_manage') }}"
+              {% if admin_active_page == 'gallery' %}aria-current="page"{% endif %}
+              class="admin-sidebar-link {{ 'active font-semibold' if admin_active_page == 'gallery' else 'text-[#dbe5d3]' }} flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded-lg text-sm focus-visible:outline-white">
+              <i class="fas fa-images w-5 text-center text-admin-accent" aria-hidden="true"></i>
+              <span>Gallery</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('farmers_manage') }}"
+              {% if admin_active_page == 'farmers' %}aria-current="page"{% endif %}
+              class="admin-sidebar-link {{ 'active font-semibold' if admin_active_page == 'farmers' else 'text-[#dbe5d3]' }} flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded-lg text-sm focus-visible:outline-white">
+              <i class="fas fa-tractor w-5 text-center text-admin-accent" aria-hidden="true"></i>
+              <span>Farmers</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('partners_manage') }}"
+              {% if admin_active_page == 'partners' %}aria-current="page"{% endif %}
+              class="admin-sidebar-link {{ 'active font-semibold' if admin_active_page == 'partners' else 'text-[#dbe5d3]' }} flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded-lg text-sm focus-visible:outline-white">
+              <i class="fas fa-handshake w-5 text-center text-admin-accent" aria-hidden="true"></i>
+              <span>Partners</span>
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('contact_queries_manage') }}"
+              {% if admin_active_page == 'contacts' %}aria-current="page"{% endif %}
+              class="admin-sidebar-link {{ 'active font-semibold' if admin_active_page == 'contacts' else 'text-[#dbe5d3]' }} flex items-center justify-between gap-2 min-h-[44px] px-4 py-2.5 rounded-lg text-sm focus-visible:outline-white">
+              <span class="flex items-center gap-3">
+                <i class="fas fa-envelope w-5 text-center text-admin-accent" aria-hidden="true"></i>
+                <span>Inquiries</span>
+              </span>
+              {% if unread_queries_count and unread_queries_count > 0 %}
+              <span class="bg-amber-300 text-primary-dark text-xs font-bold px-2 py-0.5 rounded-full tabular-nums">
+                {{ unread_queries_count }}
+              </span>
+              {% endif %}
+            </a>
+          </li>
+        </ul>
 
-                <div class="px-4 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Community</div>
-                <ul class="space-y-1 px-3">
-                    <li>
-                        <a href="{{ url_for('farmers_manage') }}"
-                            class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'farmers' %}active{% endif %}">
-                            <i class="fas fa-tractor w-5 mr-3 text-admin-accent"></i>
-                            <span>Farmers</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('partners_manage') }}"
-                            class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'partners' %}active{% endif %}">
-                            <i class="fas fa-handshake w-5 mr-3 text-admin-accent"></i>
-                            <span>Partners</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ url_for('contact_queries_manage') }}"
-                            class="sidebar-link flex items-center px-4 py-3 rounded-lg {% if admin_active_page == 'contacts' %}active{% endif %}">
-                            <i class="fas fa-envelope w-5 mr-3 text-admin-accent"></i>
-                            <span>Inquiries</span>
-                            {% if unread_queries_count is defined and unread_queries_count > 0 %}
-                            <span class="ml-auto bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full">{{ unread_queries_count }}</span>
-                            {% endif %}
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-
-            <!-- User & Logout -->
-            <div class="p-4 border-t border-admin-secondary">
-                <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 rounded-full bg-admin-secondary flex items-center justify-center mr-3">
-                        <i class="fas fa-user-shield text-admin-accent"></i>
-                    </div>
-                    <div>
-                        <p class="font-medium text-sm">{{ current_user.username if current_user.is_authenticated else
-                            'Admin' }}</p>
-                        <p class="text-xs text-gray-400">Administrator</p>
-                    </div>
-                </div>
-                <a href="{{ url_for('admin_logout') }}"
-                    class="flex items-center justify-center w-full bg-red-500/20 text-red-400 py-2.5 rounded-lg hover:bg-red-500 hover:text-white transition">
-                    <i class="fas fa-sign-out-alt mr-2"></i>
-                    <span>Logout</span>
-                </a>
-            </div>
-        </aside>
-
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col">
-            <!-- Top Bar -->
-            <header class="bg-white shadow-sm sticky top-0 z-40">
-                <div class="flex items-center justify-between px-4 py-3 md:px-6">
-                    <div class="flex items-center">
-                        <button id="openSidebar" class="md:hidden mr-4 text-gray-600 hover:text-admin-primary">
-                            <i class="fas fa-bars text-xl"></i>
-                        </button>
-                        <h2 class="text-xl font-bold text-gray-800">{% block page_title %}Dashboard{% endblock %}</h2>
-                    </div>
-                    <div class="flex items-center space-x-4">
-                        <a href="{{ url_for('home') }}" target="_blank" rel="noopener noreferrer"
-                            class="text-gray-500 hover:text-admin-primary transition" title="View Website">
-                            <i class="fas fa-external-link-alt"></i>
-                        </a>
-                        <span class="text-sm text-gray-500">{{ current_user.email if current_user.is_authenticated else
-                            '' }}</span>
-                    </div>
-                </div>
-            </header>
-
-            <!-- Page Content -->
-            <main class="flex-1 p-4 md:p-6 overflow-y-auto">
-                {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
-                <div class="mb-6">
-                    {% for category, message in messages %}
-                    <div
-                        class="p-4 rounded-lg mb-2 {% if category == 'success' %}bg-green-100 text-green-800 border border-green-200{% elif category == 'error' %}bg-red-100 text-red-800 border border-red-200{% else %}bg-blue-100 text-blue-800 border border-blue-200{% endif %}">
-                        <i
-                            class="fas {% if category == 'success' %}fa-check-circle{% elif category == 'error' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %} mr-2"></i>
-                        {{ message }}
-                    </div>
-                    {% endfor %}
-                </div>
-                {% endif %}
-                {% endwith %}
-
-                {% block content %}{% endblock %}
-            </main>
-
-            <!-- Footer -->
-            <footer class="bg-white border-t px-6 py-3 text-center text-sm text-gray-500">
-                &copy; 2024 Suvai Organics Admin Panel
-            </footer>
+        <div class="mt-6 pt-5 border-t border-admin-secondary">
+          <a href="{{ url_for('home') }}"
+            class="admin-sidebar-link text-[#dbe5d3] flex items-center gap-3 min-h-[44px] px-4 py-2.5 rounded-lg text-sm focus-visible:outline-white">
+            <i class="fas fa-external-link-alt w-5 text-center text-admin-accent" aria-hidden="true"></i>
+            <span>View Storefront</span>
+          </a>
         </div>
+      </nav>
+
+      <div class="p-4 border-t border-admin-secondary">
+        <a href="{{ url_for('admin_logout') }}"
+          class="flex items-center justify-center gap-2 min-h-[44px] w-full bg-red-700 hover:bg-red-800 text-white font-medium text-sm rounded-lg transition focus-visible:outline-white">
+          <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+        <div class="flex items-center justify-between gap-4 px-4 sm:px-6 py-3.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" id="openSidebar" aria-label="Open admin navigation" aria-controls="sidebar" aria-expanded="false"
+              class="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg border border-gray-300 text-primary-dark hover:bg-gray-50 transition">
+              <i class="fas fa-bars text-lg" aria-hidden="true"></i>
+            </button>
+            <h1 class="text-xl sm:text-2xl font-heading font-bold text-primary-dark truncate">
+              {% block page_title %}Admin Dashboard{% endblock %}
+            </h1>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="hidden sm:inline-block text-sm text-muted">
+              Signed in as <strong class="text-dark">{{ current_user.username if current_user.is_authenticated else 'Admin' }}</strong>
+            </span>
+            <div class="w-10 h-10 rounded-full bg-admin-primary text-white font-semibold flex items-center justify-center" aria-hidden="true">
+              {{ current_user.username[0].upper() if current_user.is_authenticated and current_user.username else 'A' }}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="px-4 sm:px-6 pt-4 space-y-2">
+        {% for category, message in messages %}
+        <div role="{{ 'alert' if category == 'error' else 'status' }}"
+          class="p-4 rounded-xl border text-sm font-medium flex items-center gap-3 {{ 'bg-emerald-50 text-emerald-900 border-emerald-300' if category == 'success' else ('bg-blue-50 text-blue-900 border-blue-300' if category == 'info' else 'bg-red-50 text-red-900 border-red-300') }}">
+          <i class="fas {{ 'fa-check-circle text-emerald-700' if category == 'success' else ('fa-info-circle text-blue-700' if category == 'info' else 'fa-exclamation-circle text-red-700') }}" aria-hidden="true"></i>
+          <span>{{ message }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      <main id="admin-main" class="flex-1 p-4 sm:p-6">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="bg-white border-t border-gray-200 py-4 px-4 sm:px-6 text-center text-xs sm:text-sm text-muted">
+        &copy; {{ current_year }} Suvai Organics Admin Panel
+      </footer>
     </div>
+  </div>
 
-    <!-- Sidebar Toggle Script -->
-    <script>
-        const sidebar = document.getElementById('sidebar');
-        const openBtn = document.getElementById('openSidebar');
-        const closeBtn = document.getElementById('closeSidebar');
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const openBtn = document.getElementById('openSidebar');
+      const closeBtn = document.getElementById('closeSidebar');
+      if (!sidebar || !backdrop || !openBtn) return;
 
-        if (openBtn) {
-            openBtn.addEventListener('click', () => sidebar.classList.add('open'));
+      function setOpen(isOpen) {
+        sidebar.classList.toggle('-translate-x-full', !isOpen);
+        backdrop.classList.toggle('hidden', !isOpen);
+        openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen && closeBtn) closeBtn.focus();
+      }
+
+      openBtn.addEventListener('click', () => setOpen(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => {
+        setOpen(false);
+        openBtn.focus();
+      });
+      backdrop.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && openBtn.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          openBtn.focus();
         }
-        if (closeBtn) {
-            closeBtn.addEventListener('click', () => sidebar.classList.remove('open'));
-        }
-    </script>
-    {% block scripts %}{% endblock %}
+      });
+    })();
+  </script>
+  {% block scripts %}{% endblock %}
 </body>
 
 </html>

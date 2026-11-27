@@ -251,6 +251,7 @@ class Product(db.Model):
     name = db.Column(db.String(150), nullable=False)
     description = db.Column(db.Text, nullable=True)
     price = db.Column(db.Float, nullable=False)
+    unit = db.Column(db.String(40), nullable=True, default='pack')
     category = db.Column(db.String(50), nullable=False)
     stock = db.Column(db.Integer, default=0)
     image_filename = db.Column(db.String(200), nullable=True)
@@ -358,7 +359,7 @@ class PasswordResetToken(db.Model):
 # ---------------------------- Helpers & Validation ----------------------------
 
 EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-VALID_PAYMENT_METHODS = {'cod', 'upi', 'card'}
+VALID_PAYMENT_METHODS = {'cod', 'upi'}
 VALID_ORDER_STATUSES = {'pending', 'processing', 'shipped', 'delivered', 'completed', 'cancelled'}
 
 
@@ -460,12 +461,13 @@ def parse_product_form(form):
     name = (form.get('name') or '').strip()
     description = (form.get('description') or '').strip()
     price_str = (form.get('price') or '').strip()
+    unit = (form.get('unit') or '').strip() or 'pack'
     category = (form.get('category') or '').strip()
     stock_str = (form.get('stock') or '').strip()
 
     if not sku or not name or not price_str or not category:
         raise ValueError('SKU, Name, Category, and Price are required.')
-    if len(sku) > 50 or len(name) > 150 or len(category) > 50 or len(description) > 5000:
+    if len(sku) > 50 or len(name) > 150 or len(unit) > 40 or len(category) > 50 or len(description) > 5000:
         raise ValueError('One or more product fields exceed maximum allowed length.')
 
     try:
@@ -487,6 +489,7 @@ def parse_product_form(form):
         'name': name,
         'description': description,
         'price': round(price, 2),
+        'unit': unit,
         'category': category,
         'stock': stock,
     }
@@ -610,6 +613,8 @@ def run_db_migrations():
                 prod_cols = [c['name'] for c in insp.get_columns('product')]
                 if 'is_active' not in prod_cols:
                     db.session.execute(text("ALTER TABLE product ADD COLUMN is_active BOOLEAN NOT NULL DEFAULT 1"))
+                if 'unit' not in prod_cols:
+                    db.session.execute(text("ALTER TABLE product ADD COLUMN unit VARCHAR(40) DEFAULT 'pack'"))
 
             # order_item table migrations
             if insp.has_table('order_item'):
@@ -702,9 +707,23 @@ def inject_admin_stats():
             unread_queries = ContactQuery.query.filter_by(status='unread').count()
         except Exception:
             pass
+
+    cart = session.get('cart') if isinstance(session.get('cart'), list) else []
+    cart_item_count = 0
+    for item in cart:
+        if isinstance(item, dict):
+            try:
+                qty = int(item.get('quantity', 0))
+                if qty > 0:
+                    cart_item_count += qty
+            except (ValueError, TypeError):
+                pass
+
     return {
         'pending_orders_count': pending_orders,
-        'unread_queries_count': unread_queries
+        'unread_queries_count': unread_queries,
+        'cart_item_count': cart_item_count,
+        'current_year': datetime.now(timezone.utc).year,
     }
 
 
@@ -736,7 +755,9 @@ def about():
 @app.route('/contact', methods=['GET', 'POST'])
 @rate_limit(limit=10, window_seconds=900)
 def contact():
+    form_data = {}
     if request.method == 'POST':
+        form_data = request.form
         name = (request.form.get('name') or '').strip()
         email = (request.form.get('email') or '').strip().lower()
         message = (request.form.get('message') or '').strip()
@@ -752,7 +773,7 @@ def contact():
             flash('Your message has been sent! We will contact you soon.', 'success')
             return redirect(url_for('contact'))
 
-    return render_template('contact.html')
+    return render_template('contact.html', form_data=form_data)
 
 
 @app.route('/gallery')
@@ -808,6 +829,41 @@ def products():
     )
 
 
+@app.route('/products/<int:product_id>')
+def product_detail(product_id):
+    product = Product.query.filter_by(id=product_id, is_active=True).first_or_404()
+    related_products = (
+        Product.query.filter(
+            Product.is_active == True,
+            Product.id != product.id,
+            Product.category == product.category,
+        )
+        .order_by(Product.created_at.desc())
+        .limit(3)
+        .all()
+    )
+    return render_template('product-detail.html', product=product, related_products=related_products)
+
+
+@app.route('/favicon.ico')
+def favicon():
+    return send_from_directory(
+        os.path.join(app.root_path, 'static', 'images'),
+        'favicon.png',
+        mimetype='image/png',
+    )
+
+
+@app.route('/terms')
+def terms():
+    return render_template('legal.html', policy_type='terms')
+
+
+@app.route('/privacy')
+def privacy():
+    return render_template('legal.html', policy_type='privacy')
+
+
 # ---------------------------- Cart Routes ----------------------------
 
 @app.route('/cart')
@@ -832,6 +888,7 @@ def view_cart():
             item_copy['quantity'] = qty
             item_copy['price'] = float(prod.price)
             item_copy['name'] = prod.name
+            item_copy['unit'] = prod.unit or 'pack'
             item_copy['image'] = prod.image_filename
             item_copy['stock'] = prod.stock
             valid_cart.append(item_copy)
@@ -845,13 +902,37 @@ def view_cart():
     return render_template('cart.html', cart_items=valid_cart, total=subtotal, tax=tax_amount, grand_total=total_price)
 
 
+def _cart_return_redirect(product_id):
+    return_to = (request.form.get('return_to') or '').strip()
+    if return_to == 'detail':
+        return redirect(url_for('product_detail', product_id=product_id))
+    if return_to == 'home':
+        return redirect(url_for('home'))
+    search_val = (request.form.get('search') or '').strip()[:100]
+    category_val = (request.form.get('category') or '').strip()[:50]
+    params = {}
+    if search_val:
+        params['search'] = search_val
+    if category_val:
+        params['category'] = category_val
+    return redirect(url_for('products', **params))
+
+
 @app.route('/add-to-cart/<int:product_id>', methods=['POST'])
 def add_to_cart(product_id):
     product = Product.query.filter_by(id=product_id, is_active=True).first_or_404()
 
     if product.stock <= 0:
         flash(f'Sorry, {product.name} is currently out of stock.', 'error')
-        return redirect(url_for('products'))
+        return _cart_return_redirect(product.id)
+
+    try:
+        add_qty = int(request.form.get('quantity', 1))
+    except (ValueError, TypeError):
+        add_qty = 1
+    if add_qty < 1:
+        flash('Quantity must be at least 1.', 'error')
+        return _cart_return_redirect(product.id)
 
     if 'cart' not in session or not isinstance(session['cart'], list):
         session['cart'] = []
@@ -860,25 +941,30 @@ def add_to_cart(product_id):
     found = False
     for item in cart:
         if isinstance(item, dict) and item.get('id') == product.id:
-            if item.get('quantity', 0) + 1 > product.stock:
+            new_qty = item.get('quantity', 0) + add_qty
+            if new_qty > product.stock:
                 flash(f'Cannot add more of {product.name}. Only {product.stock} left in stock.', 'error')
-                return redirect(url_for('products'))
-            item['quantity'] = item.get('quantity', 0) + 1
+                return _cart_return_redirect(product.id)
+            item['quantity'] = new_qty
             found = True
             break
 
     if not found:
+        if add_qty > product.stock:
+            flash(f'Cannot add {add_qty} of {product.name}. Only {product.stock} left in stock.', 'error')
+            return _cart_return_redirect(product.id)
         cart.append({
             'id': product.id,
             'name': product.name,
             'price': float(product.price),
+            'unit': product.unit or 'pack',
             'image': product.image_filename,
-            'quantity': 1
+            'quantity': add_qty
         })
 
     session.modified = True
     flash(f'{product.name} added to cart!', 'success')
-    return redirect(url_for('products'))
+    return _cart_return_redirect(product.id)
 
 
 @app.route('/remove-from-cart/<int:product_id>', methods=['POST'])
@@ -925,6 +1011,51 @@ def profile():
     return render_template('user-profile.html', user=current_user, orders=orders)
 
 
+@app.route('/reorder/<int:order_id>', methods=['POST'])
+@login_required
+def reorder(order_id):
+    order = db.get_or_404(Order, order_id)
+    if order.user_id != current_user.id and current_user.role != 'admin':
+        abort(403)
+
+    if 'cart' not in session or not isinstance(session['cart'], list):
+        session['cart'] = []
+
+    cart = session['cart']
+    added = 0
+    skipped = []
+    for order_item in order.items:
+        prod = Product.query.filter_by(id=order_item.product_id, is_active=True).first()
+        if not prod or prod.stock <= 0:
+            skipped.append(order_item.display_name)
+            continue
+        existing = next((c for c in cart if isinstance(c, dict) and c.get('id') == prod.id), None)
+        current_qty = existing.get('quantity', 0) if existing else 0
+        target_qty = min(prod.stock, current_qty + order_item.quantity)
+        if target_qty <= current_qty:
+            skipped.append(prod.name)
+            continue
+        if existing:
+            existing['quantity'] = target_qty
+        else:
+            cart.append({
+                'id': prod.id,
+                'name': prod.name,
+                'price': float(prod.price),
+                'unit': prod.unit or 'pack',
+                'image': prod.image_filename,
+                'quantity': target_qty,
+            })
+        added += 1
+
+    session.modified = True
+    if added:
+        flash(f'Added {added} item(s) from Order #{order.id} to your cart.', 'success')
+    if skipped:
+        flash(f'Unavailable or at stock limit: {", ".join(skipped)}.', 'error')
+    return redirect(url_for('view_cart'))
+
+
 @app.route('/checkout', methods=['GET', 'POST'])
 def checkout():
     if 'cart' not in session or not session['cart']:
@@ -967,7 +1098,7 @@ def checkout():
 
         if not (full_name and phone and shipping_address and city and pin_code):
             flash('Please fill in all required shipping fields.', 'error')
-            return render_template('checkout.html', cart_items=session['cart'], total=subtotal)
+            return render_template('checkout.html', cart_items=session['cart'], total=subtotal, tax=tax_amount, grand_total=total_amount, form_data=request.form)
 
         if (
             len(full_name) > 150
@@ -978,11 +1109,11 @@ def checkout():
             or len(notes) > 1000
         ):
             flash('One or more shipping fields exceed allowed lengths.', 'error')
-            return render_template('checkout.html', cart_items=session['cart'], total=subtotal)
+            return render_template('checkout.html', cart_items=session['cart'], total=subtotal, tax=tax_amount, grand_total=total_amount, form_data=request.form)
 
         if payment_method not in VALID_PAYMENT_METHODS:
             flash('Invalid payment method selected.', 'error')
-            return render_template('checkout.html', cart_items=session['cart'], total=subtotal)
+            return render_template('checkout.html', cart_items=session['cart'], total=subtotal, tax=tax_amount, grand_total=total_amount, form_data=request.form)
 
         user_id = current_user.id if current_user.is_authenticated else None
         access_token = secrets.token_urlsafe(32)
@@ -1055,7 +1186,7 @@ def checkout():
             flash('An error occurred while placing your order. Please try again.', 'error')
             return redirect(url_for('view_cart'))
 
-    return render_template('checkout.html', cart_items=session['cart'], total=subtotal)
+    return render_template('checkout.html', cart_items=session['cart'], total=subtotal, tax=tax_amount, grand_total=total_amount, form_data={})
 
 
 @app.route('/order-confirmation/<int:order_id>')
@@ -1288,7 +1419,7 @@ def add_security_headers(response):
     response.headers.setdefault(
         'Content-Security-Policy',
         "default-src 'self'; "
-        "script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; "
+        "script-src 'self' 'unsafe-inline'; "
         "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com; "
         "font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com data:; "
         "img-src 'self' data: https:; "
@@ -1539,6 +1670,7 @@ def products_upload():
             name=fields['name'],
             description=fields['description'],
             price=fields['price'],
+            unit=fields['unit'],
             category=fields['category'],
             stock=fields['stock'],
             image_filename=image_filename,
@@ -1596,6 +1728,7 @@ def product_edit(product_id):
         product.name = fields['name']
         product.description = fields['description']
         product.price = fields['price']
+        product.unit = fields['unit']
         product.category = fields['category']
         product.stock = fields['stock']
 

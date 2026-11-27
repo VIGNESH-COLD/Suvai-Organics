@@ -2,172 +2,75 @@
 
 {% block title %}Customer Login - Suvai Organics{% endblock %}
 
-{% block styles %}
-<style>
-    .login-hero {
-        background: linear-gradient(rgba(42, 62, 34, 0.85), rgba(42, 62, 34, 0.85)), url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
-        background-size: cover;
-        background-position: center;
-    }
-</style>
+{% block content %}
+<section class="py-12">
+    <div class="container mx-auto px-4 max-w-md">
+        <div class="bg-surface rounded-2xl border border-[#dce3d5] shadow-sm p-8">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-user text-primary-dark text-xl" aria-hidden="true"></i>
+                </div>
+                <h1 class="text-2xl font-heading font-bold text-primary-dark">Customer Login</h1>
+                <p class="text-sm text-muted mt-1">Sign in to view your orders and reorder staples</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('customer_login') }}" class="space-y-5">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div>
+                    <label for="login-username" class="block text-sm font-medium text-dark mb-1.5">Email or Username</label>
+                    <input id="login-username" type="text" name="username" required autocomplete="username"
+                        placeholder="Enter your email or username"
+                        class="w-full min-h-[44px] px-4 py-2.5 border border-[#b7c4ac] rounded-lg bg-white text-dark placeholder:text-muted">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="login-password" class="block text-sm font-medium text-dark">Password</label>
+                        <a href="{{ url_for('forgot_password') }}" class="text-xs font-medium text-primary hover:underline">
+                            Forgot password?
+                        </a>
+                    </div>
+                    <div class="relative">
+                        <input id="login-password" type="password" name="password" required autocomplete="current-password"
+                            placeholder="Enter your password"
+                            class="w-full min-h-[44px] px-4 py-2.5 pr-12 border border-[#b7c4ac] rounded-lg bg-white text-dark placeholder:text-muted">
+                        <button type="button" onclick="togglePassword('login-password', this)"
+                            aria-label="Show password" aria-pressed="false"
+                            class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-primary rounded-lg hover:bg-secondary/30">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full min-h-[48px] bg-primary text-white py-3 px-6 rounded-full hover:bg-primary-dark transition font-medium text-base">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-[#dce3d5] text-center text-sm text-muted">
+                New to Suvai Organics?
+                <a href="{{ url_for('register_customer') }}" class="text-primary font-semibold hover:underline">
+                    Create an account
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
 
-{% block content %}
-<!-- Hero Section -->
-<section class="login-hero py-20 text-center relative text-white">
-    <div class="container mx-auto px-4">
-        <div class="max-w-2xl mx-auto">
-            <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6">Welcome Back</h1>
-            <p class="text-xl opacity-90">Login to your Suvai Organics account to continue shopping</p>
-        </div>
-    </div>
-</section>
-
-<!-- Login Form Section -->
-<section class="py-16 bg-light">
-    <div class="container mx-auto px-4">
-        <div class="max-w-md mx-auto">
-            <div class="bg-white rounded-2xl shadow-xl p-8 transform hover:-translate-y-1 transition duration-500">
-                <div class="text-center mb-8">
-                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-user text-primary text-3xl"></i>
-                    </div>
-                    <h2 class="text-2xl font-heading font-bold text-primary">Customer Login</h2>
-                    <p class="text-gray-600 mt-2">Access your organic shopping experience</p>
-                </div>
-
-                <form method="POST" class="space-y-6">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <div>
-                        <label for="username" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-envelope text-primary mr-2"></i>
-                            Email or Username
-                        </label>
-                        <input type="text" id="username" name="username" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                            placeholder="Enter your email or username">
-                    </div>
-
-                    <div>
-                        <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-lock text-primary mr-2"></i>
-                            Password
-                        </label>
-                        <div class="relative">
-                            <input type="password" id="password" name="password" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition pr-12"
-                                placeholder="Enter your password">
-                            <button type="button"
-                                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary focus:outline-none"
-                                onclick="togglePassword('password')">
-                                <i class="fas fa-eye" id="icon-password"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center justify-between">
-                        <label class="flex items-center cursor-pointer">
-                            <input type="checkbox"
-                                class="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary">
-                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
-                        </label>
-                        <a href="{{ url_for('forgot_password') }}"
-                            class="text-sm text-primary hover:text-dark transition font-medium">Forgot
-                            password?</a>
-                    </div>
-
-                    <button type="submit"
-                        class="w-full bg-primary text-white py-3 px-6 rounded-lg hover:bg-dark transition font-medium text-lg shadow-md flex items-center justify-center">
-                        <i class="fas fa-sign-in-alt mr-2"></i>
-                        Login
-                    </button>
-                </form>
-
-                <div class="mt-8 text-center">
-                    <p class="text-gray-600">
-                        Don't have an account?
-                        <a href="{{ url_for('register_customer') }}"
-                            class="text-primary hover:text-dark font-bold transition">
-                            Register here
-                        </a>
-                    </p>
-                </div>
-
-                <div class="mt-6 pt-6 border-t border-gray-100">
-                    <div class="text-center">
-                        <p class="text-sm text-gray-500 mb-3">Or continue with</p>
-                        <div class="flex space-x-4 justify-center">
-                            <button
-                                class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition flex items-center justify-center shadow-sm">
-                                <i class="fab fa-facebook-f mr-2"></i>
-                                Facebook
-                            </button>
-                            <button
-                                class="flex-1 bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700 transition flex items-center justify-center shadow-sm">
-                                <i class="fab fa-google mr-2"></i>
-                                Google
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Benefits Section -->
-<section class="py-16 bg-white border-t border-gray-200">
-    <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto text-center mb-12">
-            <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-6">Why Login?</h2>
-            <p class="text-lg text-gray-700">Unlock exclusive benefits and personalized shopping experience</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="text-center">
-                <div
-                    class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
-                    <i class="fas fa-shopping-cart text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-heading font-bold text-primary mb-2">Quick Checkout</h3>
-                <p class="text-gray-600">Save your details for faster, hassle-free shopping</p>
-            </div>
-
-            <div class="text-center">
-                <div
-                    class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
-                    <i class="fas fa-heart text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-heading font-bold text-primary mb-2">Order History</h3>
-                <p class="text-gray-600">Track your previous orders and reorder favorites</p>
-            </div>
-
-            <div class="text-center">
-                <div
-                    class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4 text-primary">
-                    <i class="fas fa-gift text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-heading font-bold text-primary mb-2">Exclusive Offers</h3>
-                <p class="text-gray-600">Get access to member-only discounts and promotions</p>
-            </div>
-        </div>
-    </div>
-</section>
-
+{% block scripts %}
 <script>
-    function togglePassword(inputId) {
+    function togglePassword(inputId, btn) {
         const input = document.getElementById(inputId);
-        const icon = document.getElementById('icon-' + inputId);
-
-        if (input.type === 'password') {
-            input.type = 'text';
-            icon.classList.remove('fa-eye');
-            icon.classList.add('fa-eye-slash');
-        } else {
-            input.type = 'password';
-            icon.classList.remove('fa-eye-slash');
-            icon.classList.add('fa-eye');
-        }
+        const icon = btn.querySelector('i');
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        btn.setAttribute('aria-pressed', String(!showing));
+        btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        icon.classList.toggle('fa-eye', showing);
+        icon.classList.toggle('fa-eye-slash', !showing);
     }
 </script>
 {% endblock %}

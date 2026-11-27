@@ -1,86 +1,56 @@
 {% extends "layout.html" %}
 
-{% block title %}Suvai Organics - Home{% endblock %}
-
-{% block styles %}
-<style>
-    .hero-bg {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234a6c3c" opacity="0.05"/><path d="M20,20 Q40,5 60,20 T100,20 Q85,40 100,60 T80,100 Q60,85 40,100 T0,80 Q5,60 0,40 T20,20" fill="none" stroke="%23a8c48f" stroke-width="1" opacity="0.2"/></svg>');
-        background-size: 300px;
-    }
-
-    .farm-pattern {
-        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="20" cy="20" r="3" fill="%234a6c3c" opacity="0.2"/><circle cx="50" cy="20" r="3" fill="%234a6c3c" opacity="0.2"/><circle cx="80" cy="20" r="3" fill="%234a6c3c" opacity="0.2"/><circle cx="20" cy="50" r="3" fill="%234a6c3c" opacity="0.2"/><circle cx="50" cy="50" r="3" fill="%234a6c3c" opacity="0.2"/><circle cx="80" cy="50" r="3" fill="%234a6c3c" opacity="0.2"/><circle cx="20" cy="80" r="3" fill="%234a6c3c" opacity="0.2"/><circle cx="50" cy="80" r="3" fill="%234a6c3c" opacity="0.2"/><circle cx="80" cy="80" r="3" fill="%234a6c3c" opacity="0.2"/></svg>');
-        background-size: 150px;
-    }
-
-    .animate-on-scroll {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-    }
-
-    .animate-on-scroll.animated {
-        opacity: 1;
-        transform: translateY(0);
-    }
-</style>
-{% endblock %}
+{% block title %}Suvai Organics - Taste the Purity of Nature{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
-<section id="hero-section" class="hero-bg py-16 md:py-24">
-    <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
-        <div class="md:w-1/2 mb-10 md:mb-0">
-            <div class="bg-white bg-opacity-80 rounded-2xl p-6 md:p-8 shadow-lg animate-on-scroll">
-                <h2 class="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-primary mb-4">Taste the Purity
-                    of Nature</h2>
-                <p class="text-lg md:text-xl text-gray-700 mb-6">Welcome to Suvai Organics — your trusted partner for
-                    natural foods and sustainable living. Experience the taste of tradition while supporting farmers and
-                    the earth.</p>
+<section class="py-12 md:py-20 bg-light border-b border-[#dce3d5]">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <h1 class="text-4xl md:text-5xl font-heading font-bold text-primary-dark leading-tight">
+                    Taste the Purity of Nature
+                </h1>
+                <p class="text-lg text-dark leading-relaxed max-w-prose">
+                    Traditional Tamil Nadu pantry staples sourced directly from partner farms: marachekku wood-pressed oils, unpolished millets, heirloom red and black rice, wild forest honey, and palm karupatti.
+                </p>
 
-                <div class="mb-6 space-y-3">
-                    <div class="flex items-center">
-                        <div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center mr-3">
-                            <i class="fas fa-check text-xs text-primary"></i>
-                        </div>
-                        <span class="text-gray-700">Pure, farm-fresh organic products</span>
-                    </div>
-                    <div class="flex items-center">
-                        <div class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center mr-3">
-                            <i class="fas fa-check text-xs text-primary"></i>
-                        </div>
-                        <span class="text-gray-700">Supporting natural farming and empowering local farmers</span>
-                    </div>
-                </div>
+                <ul class="space-y-3 text-dark">
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fas fa-check text-xs text-primary-dark" aria-hidden="true"></i>
+                        </span>
+                        <span>Small-batch cold-pressed oils and stone-ground spices without chemical refining</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="w-6 h-6 rounded-full bg-secondary flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fas fa-check text-xs text-primary-dark" aria-hidden="true"></i>
+                        </span>
+                        <span>Transparent farm-origin sourcing supporting local natural farming communities</span>
+                    </li>
+                </ul>
 
-                <div class="flex flex-wrap gap-4">
+                <div class="flex flex-wrap gap-4 pt-2">
                     <a href="{{ url_for('products') }}"
-                        class="bg-primary text-white px-6 py-3 rounded-full hover:bg-dark transition shadow-lg flex items-center">
-                        <i class="fas fa-shopping-cart mr-2"></i> Shop Now
+                        class="inline-flex items-center justify-center min-h-[48px] bg-primary text-white px-7 py-3 rounded-full hover:bg-primary-dark transition font-medium shadow-sm">
+                        <i class="fas fa-shopping-basket mr-2" aria-hidden="true"></i>Shop Pantry Staples
                     </a>
                     <a href="{{ url_for('about') }}"
-                        class="border-2 border-primary text-primary px-6 py-3 rounded-full hover:bg-primary hover:text-white transition flex items-center">
-                        Learn More
+                        class="inline-flex items-center justify-center min-h-[48px] border-2 border-primary text-primary px-7 py-3 rounded-full hover:bg-primary hover:text-white transition font-medium">
+                        Our Story
                     </a>
                 </div>
             </div>
-        </div>
-        <div class="md:w-1/2 pl-0 md:pl-10">
-            <div class="relative animate-on-scroll">
-                <div
-                    class="absolute -top-10 -right-10 w-32 h-32 bg-accent rounded-full opacity-20 filter blur-xl animate-pulse">
-                </div>
-                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                    alt="Organic farming"
-                    class="rounded-2xl shadow-2xl relative z-10 transform hover:scale-[1.02] transition duration-500">
-                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg z-20 flex items-center">
-                    <div class="bg-primary text-white p-3 rounded-full mr-3">
-                        <i class="fas fa-leaf text-xl"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm text-gray-500">Certified</p>
-                        <p class="font-bold text-primary">100% Organic</p>
+
+            <div class="lg:col-span-6">
+                <div class="rounded-2xl overflow-hidden border border-[#dce3d5] shadow-lg bg-surface">
+                    <img src="{{ url_for('static', filename='uploads/gallery/gallery_wood_press.jpg') }}"
+                        alt="Traditional wooden marachekku cold-press extracting natural cooking oil"
+                        width="1200" height="800"
+                        class="w-full h-72 sm:h-96 object-cover">
+                    <div class="px-5 py-3.5 bg-surface flex items-center justify-between text-sm">
+                        <span class="font-medium text-primary-dark">Traditional Marachekku Cold-Pressing</span>
+                        <a href="{{ url_for('gallery') }}" class="text-accent font-medium hover:underline">View Farm Gallery &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -88,126 +58,130 @@
     </div>
 </section>
 
-<!-- Featured Products Section -->
-<section class="py-16">
+<!-- Featured Products -->
+<section class="py-16 bg-surface">
     <div class="container mx-auto px-4">
-        <div class="text-center mb-12 animate-on-scroll">
-            <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">Featured Products</h2>
-            <div class="w-24 h-1 bg-accent mx-auto"></div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <h2 class="text-3xl font-heading font-bold text-primary-dark">Featured Pantry Staples</h2>
+                <p class="text-muted mt-2">Freshly stocked essentials ready for household delivery.</p>
+            </div>
+            <a href="{{ url_for('products') }}" class="inline-flex items-center min-h-[44px] text-primary font-semibold hover:underline">
+                Browse All Products <i class="fas fa-arrow-right ml-2" aria-hidden="true"></i>
+            </a>
         </div>
 
         {% if featured_products %}
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             {% for product in featured_products %}
-            <div
-                class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2 animate-on-scroll">
-                <div class="h-64 overflow-hidden relative group">
+            <article class="bg-light rounded-xl border border-[#dce3d5] overflow-hidden flex flex-col">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="block h-56 bg-white overflow-hidden">
                     {% if product.image_filename %}
                     <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
-                        alt="{{ product.name }}"
-                        class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        alt="{{ product.name }}" loading="lazy" decoding="async"
+                        class="w-full h-full object-cover hover:scale-[1.03] transition duration-300">
                     {% else %}
-                    <div class="bg-gray-200 w-full h-full flex items-center justify-center">
-                        <span class="text-gray-400">No Image</span>
+                    <div class="w-full h-full flex items-center justify-center bg-secondary/40">
+                        <i class="fas fa-leaf text-4xl text-primary" aria-hidden="true"></i>
                     </div>
                     {% endif %}
+                </a>
 
-                    <div
-                        class="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
-                        <a href="{{ url_for('products') }}"
-                            class="bg-white text-primary px-6 py-2 rounded-full font-bold transform translate-y-4 group-hover:translate-y-0 transition duration-300">View
-                            Details</a>
+                <div class="p-6 flex flex-col flex-grow">
+                    <div class="flex items-center justify-between gap-2 text-xs font-medium mb-2">
+                        <span class="px-2.5 py-1 rounded-full bg-secondary text-primary-dark">{{ product.category }}</span>
+                        <span class="{{ 'text-primary-dark' if product.stock > 0 else 'text-red-800' }}">
+                            {{ 'In stock (' ~ product.stock ~ ')' if product.stock > 0 else 'Out of stock' }}
+                        </span>
                     </div>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between items-start mb-2">
-                        <h3 class="text-xl font-bold text-primary">{{ product.name }}</h3>
-                        <span class="text-accent font-bold">₹{{ "%.2f"|format(product.price) }}</span>
-                    </div>
-                    <p class="text-gray-600 mb-4 line-clamp-2">{{ product.description }}</p>
-                    <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit"
-                            class="w-full bg-primary text-white py-2 rounded-full hover:bg-dark transition flex items-center justify-center">
-                            <i class="fas fa-shopping-bag mr-2"></i> Add to Cart
+
+                    <h3 class="text-xl font-heading font-bold text-dark mb-2">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="hover:text-primary transition">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    <p class="text-muted text-sm mb-4 line-clamp-2 flex-grow">
+                        {{ product.description or 'Pure natural staple sourced from our partner farms.' }}
+                    </p>
+
+                    <div class="pt-4 border-t border-[#dce3d5] flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xl font-bold text-primary-dark tabular-nums">₹{{ "%.2f"|format(product.price) }}</span>
+                            <span class="text-xs text-muted">/ {{ product.unit or 'pack' }}</span>
+                        </div>
+
+                        {% if product.stock > 0 %}
+                        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="return_to" value="home">
+                            <button type="submit"
+                                class="inline-flex items-center justify-center min-h-[44px] bg-primary text-white px-4 py-2 rounded-full hover:bg-primary-dark transition text-sm font-medium">
+                                <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                            </button>
+                        </form>
+                        {% else %}
+                        <button type="button" disabled
+                            class="inline-flex items-center justify-center min-h-[44px] bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium cursor-not-allowed">
+                            Unavailable
                         </button>
-                    </form>
+                        {% endif %}
+                    </div>
                 </div>
-            </div>
+            </article>
             {% endfor %}
         </div>
         {% else %}
-        <div class="text-center py-10">
-            <p class="text-gray-500 text-lg">Browse our shop to see what's in store!</p>
-            <a href="{{ url_for('products') }}" class="inline-block mt-4 text-primary font-bold hover:underline">Go to
-                Shop</a>
+        <div class="bg-light rounded-xl border border-[#dce3d5] p-10 text-center">
+            <h3 class="text-xl font-heading font-bold text-primary-dark mb-2">Fresh Harvest Stocking Soon</h3>
+            <p class="text-muted mb-6">Our seasonal catalog is being updated. Check the full store or reach out to our team.</p>
+            <a href="{{ url_for('products') }}" class="inline-flex items-center min-h-[44px] bg-primary text-white px-6 py-2.5 rounded-full hover:bg-primary-dark transition font-medium">
+                View Catalog
+            </a>
         </div>
         {% endif %}
-
-        <div class="text-center mt-12">
-            <a href="{{ url_for('products') }}"
-                class="inline-block border-2 border-primary text-primary px-8 py-3 rounded-full hover:bg-primary hover:text-white transition font-medium">View
-                All Products</a>
-        </div>
     </div>
 </section>
 
-<!-- Values Section (Static) -->
-<section class="py-16 bg-light farm-pattern">
+<!-- Craft & Sourcing Pillars -->
+<section class="py-16 bg-light border-t border-[#dce3d5]">
     <div class="container mx-auto px-4">
-        <div class="max-w-4xl mx-auto text-center mb-16 animate-on-scroll">
-            <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-6">Why Choose Suvai Organics?</h2>
-            <p class="text-lg text-gray-700">Our commitment to purity and sustainability sets us apart</p>
+        <div class="max-w-2xl mb-10">
+            <h2 class="text-3xl font-heading font-bold text-primary-dark mb-3">Why Households Choose Suvai</h2>
+            <p class="text-muted">Honest sourcing and traditional processing across every staple category.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div
-                class="bg-white rounded-xl p-8 shadow-md text-center hover:shadow-lg transition transform hover:-translate-y-1 animate-on-scroll">
-                <div class="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-seedling text-primary text-2xl"></i>
+            <div class="bg-surface p-7 rounded-xl border border-[#dce3d5]">
+                <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-4">
+                    <i class="fas fa-seedling text-primary-dark text-xl" aria-hidden="true"></i>
                 </div>
-                <h3 class="text-xl font-heading font-bold text-primary mb-3">Chemical-Free Information</h3>
-                <p class="text-gray-700">We verify that all our sources use 100% natural farming methods without
-                    synthetic inputs.</p>
-            </div>
-            <div
-                class="bg-white rounded-xl p-8 shadow-md text-center hover:shadow-lg transition transform hover:-translate-y-1 animate-on-scroll">
-                <div class="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-hand-holding-heart text-primary text-2xl"></i>
-                </div>
-                <h3 class="text-xl font-heading font-bold text-primary mb-3">Farmer Focused</h3>
-                <p class="text-gray-700">We work directly with farmers to ensure fair trade and sustainable livelihoods.
+                <h3 class="text-xl font-heading font-bold text-dark mb-2">Natural Farming Roots</h3>
+                <p class="text-muted text-sm leading-relaxed">
+                    Grown without synthetic chemical fertilizers or harsh pesticides, preserving soil vitality and natural grain aroma.
                 </p>
             </div>
-            <div
-                class="bg-white rounded-xl p-8 shadow-md text-center hover:shadow-lg transition transform hover:-translate-y-1 animate-on-scroll">
-                <div class="w-16 h-16 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6">
-                    <i class="fas fa-carrot text-primary text-2xl"></i>
+
+            <div class="bg-surface p-7 rounded-xl border border-[#dce3d5]">
+                <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-4">
+                    <i class="fas fa-mortar-pestle text-primary-dark text-xl" aria-hidden="true"></i>
                 </div>
-                <h3 class="text-xl font-heading font-bold text-primary mb-3">Nutrient Rich</h3>
-                <p class="text-gray-700">Our traditional varieties are packed with natural nutrients and authentic
-                    flavor.</p>
+                <h3 class="text-xl font-heading font-bold text-dark mb-2">Traditional Processing</h3>
+                <p class="text-muted text-sm leading-relaxed">
+                    Wood-pressed (marachekku) cooking oils, sun-dried unpolished millets, and stone-ground spice blends made in small batches.
+                </p>
+            </div>
+
+            <div class="bg-surface p-7 rounded-xl border border-[#dce3d5]">
+                <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-4">
+                    <i class="fas fa-tractor text-primary-dark text-xl" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-xl font-heading font-bold text-dark mb-2">Direct Farmer Network</h3>
+                <p class="text-muted text-sm leading-relaxed">
+                    Every farmer and distributor in our directory is reviewed before listing so households know where their food originates.
+                </p>
             </div>
         </div>
     </div>
 </section>
-
-<script>
-    // Simple animation on scroll (Page Specific)
-    document.addEventListener('DOMContentLoaded', () => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animated');
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-
-        document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-            observer.observe(el);
-        });
-    });
-</script>
 {% endblock %}

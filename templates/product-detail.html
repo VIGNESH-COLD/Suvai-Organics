@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ product.name }} - Suvai Organics{% endblock %}
+
+{% block content %}
+<section class="py-10">
+    <div class="container mx-auto px-4">
+        <nav aria-label="Breadcrumb" class="mb-6 text-sm">
+            <a href="{{ url_for('products') }}" class="inline-flex items-center min-h-[44px] text-primary font-medium hover:underline">
+                <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i>Back to Products
+            </a>
+        </nav>
+
+        <div class="bg-surface rounded-2xl border border-[#dce3d5] shadow-sm overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 p-6 md:p-8 items-start">
+                <div class="rounded-xl overflow-hidden bg-light border border-[#dce3d5]">
+                    {% if product.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
+                        alt="{{ product.name }}" class="w-full h-80 md:h-[420px] object-cover">
+                    {% else %}
+                    <div class="w-full h-80 flex items-center justify-center bg-secondary/40">
+                        <i class="fas fa-leaf text-6xl text-primary" aria-hidden="true"></i>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+                        <span class="px-3 py-1 rounded-full bg-secondary text-primary-dark">{{ product.category }}</span>
+                        <span class="text-muted">SKU: {{ product.sku }}</span>
+                    </div>
+
+                    <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-dark">{{ product.name }}</h1>
+
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-primary-dark tabular-nums">₹{{ "%.2f"|format(product.price) }}</span>
+                        <span class="text-sm text-muted">per {{ product.unit or 'pack' }} (18% GST calculated at checkout)</span>
+                    </div>
+
+                    <p class="text-dark leading-relaxed">
+                        {{ product.description or 'Pure natural staple sourced directly from partner farms.' }}
+                    </p>
+
+                    <div class="p-4 rounded-xl bg-light border border-[#dce3d5] text-sm">
+                        <span class="font-semibold {{ 'text-primary-dark' if product.stock > 0 else 'text-red-800' }}">
+                            {{ 'Available: ' ~ product.stock ~ ' in stock' if product.stock > 0 else 'Currently out of stock' }}
+                        </span>
+                    </div>
+
+                    {% if product.stock > 0 %}
+                    <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" class="flex flex-wrap items-end gap-4 pt-2">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="return_to" value="detail">
+                        <div>
+                            <label for="detail-qty" class="block text-sm font-medium text-dark mb-1">Quantity</label>
+                            <input id="detail-qty" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"
+                                inputmode="numeric"
+                                class="w-24 min-h-[44px] px-3 py-2 border border-[#b7c4ac] rounded-lg bg-white text-dark tabular-nums">
+                        </div>
+                        <button type="submit"
+                            class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[48px] bg-primary text-white px-8 py-3 rounded-full hover:bg-primary-dark transition font-medium">
+                            <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
+                        </button>
+                    </form>
+                    {% else %}
+                    <button type="button" disabled
+                        class="inline-flex items-center justify-center min-h-[48px] bg-gray-200 text-gray-700 px-8 py-3 rounded-full font-medium cursor-not-allowed">
+                        Currently Out of Stock
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if related_products %}
+        <div class="mt-12">
+            <h2 class="text-2xl font-heading font-bold text-primary-dark mb-6">More in {{ product.category }}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                {% for rel in related_products %}
+                <a href="{{ url_for('product_detail', product_id=rel.id) }}"
+                    class="bg-surface rounded-xl border border-[#dce3d5] p-4 flex items-center gap-4 hover:border-primary transition">
+                    {% if rel.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/' + rel.image_filename) }}" alt="{{ rel.name }}"
+                        loading="lazy" decoding="async" class="w-16 h-16 rounded-lg object-cover shrink-0">
+                    {% else %}
+                    <div class="w-16 h-16 rounded-lg bg-secondary/40 flex items-center justify-center shrink-0">
+                        <i class="fas fa-leaf text-primary" aria-hidden="true"></i>
+                    </div>
+                    {% endif %}
+                    <div class="min-w-0">
+                        <h3 class="font-heading font-bold text-dark truncate">{{ rel.name }}</h3>
+                        <p class="text-sm font-semibold text-primary-dark tabular-nums">₹{{ "%.2f"|format(rel.price) }} / {{ rel.unit or 'pack' }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

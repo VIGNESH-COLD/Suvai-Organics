@@ -1,659 +1,217 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery - Suvai Organics | Taste the Purity of Nature</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#4a6c3c',
-                        secondary: '#a8c48f',
-                        accent: '#d4a76a',
-                        light: '#f8f5e9',
-                        dark: '#2c3e22',
-                    },
-                    fontFamily: {
-                        heading: ['Playfair Display', 'serif'],
-                        body: ['Poppins', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.8s ease-out forwards',
-                        'slide-up': 'slideUp 0.8s ease-out forwards',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: 0 },
-                            '100%': { opacity: 1 }
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(20px)', opacity: 0 },
-                            '100%': { transform: 'translateY(0)', opacity: 1 }
-                        },
-                        pulse: {
-                            '0%, 100%': { opacity: 1 },
-                            '50%': { opacity: 0.6 }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
+{% block title %}Farm Gallery - Suvai Organics{% endblock %}
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
+{% block content %}
+<!-- Hero Header -->
+<section class="bg-primary-dark text-white py-12 md:py-16">
+  <div class="container mx-auto px-4">
+    <div class="max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white mb-4">
+        Our Farm &amp; Harvest Gallery
+      </h1>
+      <p class="text-lg text-[#e5eadf] leading-relaxed">
+        Moments from soil preparation, indigenous harvests, wood-pressed oil extraction, and bee-friendly orchards across our partner farms.
+      </p>
+    </div>
+  </div>
+</section>
 
-        @media (max-width: 640px) {
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+<!-- Category Filter Bar -->
+{% if gallery_items %}
+<section class="py-6 bg-white border-b border-secondary/60" aria-label="Gallery category filters">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-3" role="group" aria-label="Filter photos by category">
+      <button type="button" data-category="all" aria-pressed="true"
+        class="gallery-filter-btn min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold bg-primary text-white transition">
+        All Photos
+      </button>
+      {% for category in categories %}
+      <button type="button" data-category="{{ category }}" aria-pressed="false"
+        class="gallery-filter-btn min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold bg-light text-primary-dark border border-secondary hover:bg-secondary/60 transition">
+        {{ category }}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 
-        .gallery-item {
-            transition: all 0.3s ease;
-            overflow: hidden;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            position: relative;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .animate-gallery-item {
-            animation: fadeIn 0.8s ease-out forwards, slideUp 0.8s ease-out forwards;
-        }
-
-        .gallery-item:nth-child(1) {
-            animation-delay: 0.1s;
-        }
-
-        .gallery-item:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .gallery-item:nth-child(3) {
-            animation-delay: 0.3s;
-        }
-
-        .gallery-item:nth-child(4) {
-            animation-delay: 0.4s;
-        }
-
-        .gallery-item:nth-child(5) {
-            animation-delay: 0.5s;
-        }
-
-        .gallery-item:nth-child(6) {
-            animation-delay: 0.6s;
-        }
-
-        .gallery-item:nth-child(7) {
-            animation-delay: 0.7s;
-        }
-
-        .gallery-item:nth-child(8) {
-            animation-delay: 0.8s;
-        }
-
-        .gallery-item:nth-child(9) {
-            animation-delay: 0.9s;
-        }
-
-        .gallery-item:nth-child(10) {
-            animation-delay: 1s;
-        }
-
-        .gallery-item:nth-child(11) {
-            animation-delay: 1.1s;
-        }
-
-        .gallery-item:nth-child(12) {
-            animation-delay: 1.2s;
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(42, 62, 34, 0.85);
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 1.5rem;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .gallery-tag {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: #d4a76a;
-            color: white;
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-weight: 600;
-            z-index: 10;
-        }
-
-        .gallery-hero {
-            background: linear-gradient(rgba(42, 62, 34, 0.85), rgba(42, 62, 34, 0.85));
-            background-size: cover;
-            background-position: center;
-        }
-
-        .category-btn {
-            transition: all 0.3s ease;
-            border: 2px solid #a8c48f;
-            transform-origin: center;
-        }
-
-        .category-btn:hover,
-        .category-btn.active {
-            background: #a8c48f;
-            color: white;
-            transform: scale(1.05);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .gallery-img {
-            width: 100%;
-            height: 260px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover .gallery-img {
-            transform: scale(1.05);
-        }
-
-        .nav-link {
-            position: relative;
-            display: inline-block;
-        }
-
-        .nav-link:after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #4a6c3c;
-            transition: width 0.4s ease;
-        }
-
-        .nav-link:hover:after {
-            width: 100%;
-        }
-
-        /* Mobile menu styling */
-        .mobile-menu {
-            transform: translateX(100%);
-            transition: transform 0.4s ease-in-out;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: white;
-            z-index: 50;
-            padding-top: 2rem;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .mobile-menu.open {
-            transform: translateX(0);
-        }
-
-        .scroll-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .scroll-section.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .btn-animate {
-            transition: all 0.3s ease;
-            transform-origin: center;
-        }
-
-        .btn-animate:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .loading-dot {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: #4a6c3c;
-            margin: 0 4px;
-            animation: pulse-slow 1.5s infinite;
-        }
-
-        .loading-dot:nth-child(2) {
-            animation-delay: 0.3s;
-        }
-
-        .loading-dot:nth-child(3) {
-            animation-delay: 0.6s;
-        }
-    </style>
-</head>
-
-<body class="font-body text-dark bg-light">
-    <!-- Header -->
-    <header class="sticky top-0 z-50 bg-white shadow-md">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center">
-                    <a href="{{ url_for('home') }}" class="flex items-center">
-                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-                            class="w-10 h-10 rounded-full mr-3 object-cover">
-                        <h1 class="text-xl md:text-2xl font-heading font-bold text-primary">Suvai Organics</h1>
-                    </a>
-                </div>
-
-                <nav class="hidden md:flex space-x-6 xl:space-x-8">
-                    <a href="{{ url_for('home') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Home</a>
-                    <a href="{{ url_for('about') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">About Us</a>
-                    <a href="{{ url_for('products') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Our Products</a>
-                    <a href="{{ url_for('natural_farming') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Natural Farming</a>
-                    <a href="{{ url_for('farmers') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Our Farmers</a>
-                    <a href="{{ url_for('gallery') }}"
-                        class="font-medium text-primary hover:text-accent transition nav-link">Gallery</a>
-                    <a href="{{ url_for('contact') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Contact Us</a>
-                </nav>
-
-                <div class="flex items-center space-x-4">
-                    {% if current_user.is_authenticated %}
-                    <a href="{{ url_for('profile') }}"
-                        class="hidden md:block text-gray-600 hover:text-primary transition" title="My Profile">
-                        <i class="fas fa-user-circle text-xl"></i>
-                    </a>
-                    <a href="{{ url_for('customer_logout') }}"
-                        class="hidden md:block bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition text-sm">Logout</a>
-                    {% else %}
-                    <a href="{{ url_for('customer_login') }}"
-                        class="hidden md:block text-gray-600 hover:text-primary transition font-medium">Login</a>
-                    <a href="{{ url_for('register_customer') }}"
-                        class="hidden md:block bg-primary text-white px-4 py-2 rounded-full hover:bg-dark transition text-sm">Register</a>
-                    {% endif %}
-
-                    <a href="{{ url_for('view_cart') }}" class="relative text-gray-600 hover:text-primary transition">
-                        <i class="fas fa-shopping-cart text-xl"></i>
-                        <span
-                            class="absolute -top-2 -right-2 bg-accent text-white text-xs font-bold px-1.5 py-0.5 rounded-full cart-count">0</span>
-                    </a>
-
-                    <button id="mobileMenuButton" class="md:hidden text-gray-600">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="mobile-menu md:hidden bg-white overflow-y-auto">
-            <div class="container mx-auto px-4 py-4">
-                <div class="flex justify-between items-center mb-8">
-                    <div class="flex items-center">
-                        <a href="{{ url_for('home') }}" class="flex items-center">
-                            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-                                class="w-10 h-10 rounded-full mr-3 object-cover">
-                            <h1 class="text-xl font-heading font-bold text-primary">Suvai Organics</h1>
-                        </a>
-                    </div>
-                    <button id="closeMobileMenu" class="text-gray-600 text-2xl">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-
-                <div class="flex flex-col space-y-4">
-                    <a href="{{ url_for('home') }}"
-                        class="font-medium text-gray-600 hover:text-primary py-2 px-4 border-b border-gray-100 transition duration-300 hover:bg-light">Home</a>
-                    <a href="{{ url_for('about') }}"
-                        class="font-medium text-gray-600 hover:text-primary py-2 px-4 border-b border-gray-100 transition duration-300 hover:bg-light">About
-                        Us</a>
-                    <a href="{{ url_for('products') }}"
-                        class="font-medium text-gray-600 hover:text-primary py-2 px-4 border-b border-gray-100 transition duration-300 hover:bg-light">Products</a>
-                    <a href="{{ url_for('natural_farming') }}"
-                        class="font-medium text-gray-600 hover:text-primary py-2 px-4 border-b border-gray-100 transition duration-300 hover:bg-light">Natural
-                        Farming</a>
-                    <a href="{{ url_for('farmers') }}"
-                        class="font-medium text-gray-600 hover:text-primary py-2 px-4 border-b border-gray-100 transition duration-300 hover:bg-light">Farmers</a>
-                    <a href="{{ url_for('gallery') }}"
-                        class="font-medium text-primary hover:text-accent py-2 px-4 border-b border-gray-100 transition duration-300 hover:bg-light">Gallery</a>
-                    <a href="{{ url_for('contact') }}"
-                        class="font-medium text-gray-600 hover:text-primary py-2 px-4 border-b border-gray-100 transition duration-300 hover:bg-light">Contact</a>
-                </div>
-
-                <div class="mt-8 pt-4 px-4">
-                    {% if current_user.is_authenticated %}
-                    <div class="flex items-center mb-6">
-                        <div
-                            class="bg-primary/10 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-primary">
-                            {{ current_user.username[0].upper() }}
-                        </div>
-                        <div>
-                            <p class="font-medium text-gray-800">{{ current_user.username }}</p>
-                            <p class="text-xs text-gray-500">{{ current_user.email }}</p>
-                        </div>
-                    </div>
-                    <a href="{{ url_for('profile') }}"
-                        class="block text-center w-full border border-gray-300 text-gray-700 px-6 py-3 rounded-full hover:bg-gray-50 transition mb-3">My
-                        Profile</a>
-                    <a href="{{ url_for('customer_logout') }}"
-                        class="block text-center w-full bg-red-50 text-red-600 px-6 py-3 rounded-full hover:bg-red-100 transition">Logout</a>
-                    {% else %}
-                    <a href="{{ url_for('customer_login') }}"
-                        class="block text-center w-full border border-primary text-primary px-6 py-3 rounded-full hover:bg-primary/5 transition mb-3">Login</a>
-                    <a href="{{ url_for('register_customer') }}"
-                        class="block text-center w-full bg-primary text-white px-6 py-3 rounded-full hover:bg-dark transition">Register</a>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="gallery-hero py-20 text-center text-white scroll-section">
-        <div class="container mx-auto px-4">
-            <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6 animate-fade-in">Our Gallery</h1>
-            <p class="text-xl max-w-3xl mx-auto animate-fade-in animate-delay-300">Witness the journey from soil to
-                shelf through our lens</p>
-        </div>
-    </section>
-
-    <!-- Gallery Navigation -->
-    <section class="py-8 bg-light scroll-section">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-wrap justify-center gap-3">
-                <button class="category-btn active px-4 sm:px-6 py-2 rounded-full font-medium"
-                    data-category="all">All</button>
-                {% for category in categories %}
-                <button class="category-btn px-4 sm:px-6 py-2 rounded-full font-medium"
-                    data-category="{{ category }}">{{ category }}</button>
-                {% endfor %}
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Grid -->
-    <section class="py-12 scroll-section">
-        <div class="container mx-auto px-4">
-            {% if gallery_items %}
-            <div class="gallery-grid">
-                {% for item in gallery_items %}
-                <div class="gallery-item" data-category="{{ item.category }}">
-                    <div class="gallery-tag">{{ item.category }}</div>
-                    <img src="{{ url_for('static', filename='uploads/gallery/' + item.filename) }}"
-                        alt="{{ item.caption }}" class="gallery-img rounded-xl w-full h-64 object-cover">
-                    <div class="gallery-overlay">
-                        <h3 class="text-xl font-heading font-bold text-white mb-2">{{ item.caption if item.caption else
-                            'Suvai Organics' }}</h3>
-                        <p class="text-secondary">{{ item.category }}</p>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-            {% else %}
-            <div class="text-center py-16">
-                <div
-                    class="bg-gray-200 border-2 border-dashed rounded-xl w-32 h-32 mx-auto mb-6 flex items-center justify-center">
-                    <i class="fas fa-images text-4xl text-gray-400"></i>
-                </div>
-                <h3 class="text-2xl font-bold text-gray-600 mb-3">Gallery is Empty</h3>
-                <p class="text-gray-500 mb-6">Check back soon for updates from our farms</p>
-            </div>
+<!-- Gallery Grid -->
+<section class="py-12 md:py-16">
+  <div class="container mx-auto px-4">
+    {% if gallery_items %}
+    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for item in gallery_items %}
+      <article class="gallery-item bg-white rounded-2xl overflow-hidden shadow-sm border border-secondary/80 flex flex-col"
+        data-category="{{ item.category or 'General' }}">
+        <button type="button"
+          class="gallery-lightbox-trigger group block w-full text-left overflow-hidden focus:outline-none"
+          data-src="{{ url_for('static', filename='uploads/gallery/' + item.filename) }}"
+          data-caption="{{ item.caption or 'Suvai Organics partner farm scene' }}"
+          data-category="{{ item.category or 'Farm Life' }}"
+          aria-label="View larger photo: {{ item.caption or 'Suvai Organics farm photo' }}">
+          <img src="{{ url_for('static', filename='uploads/gallery/' + item.filename) }}"
+            alt="{{ item.caption or 'Suvai Organics partner farm scene' }}"
+            loading="lazy"
+            class="w-full h-64 object-cover transition duration-300 group-hover:scale-105">
+        </button>
+        <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+          <div>
+            {% if item.category %}
+            <span class="inline-block px-3 py-1 rounded-full bg-secondary text-primary-dark text-xs font-semibold mb-2">
+              {{ item.category }}
+            </span>
             {% endif %}
-
-            <!-- Load More Button -->
-            <div class="text-center mt-12">
-                <button id="load-more-btn"
-                    class="bg-primary text-white px-8 py-3 rounded-full hover:bg-dark transition font-medium btn-animate">
-                    <i class="fas fa-plus mr-2"></i> Load More Images
-                </button>
-                <div id="loading-indicator" class="mt-4 hidden">
-                    <span class="loading-dot"></span>
-                    <span class="loading-dot"></span>
-                    <span class="loading-dot"></span>
-                </div>
-            </div>
+            <h2 class="text-lg font-heading font-bold text-primary-dark">
+              {{ item.caption or 'Suvai Organics Farm Moment' }}
+            </h2>
+          </div>
+          {% if item.created_at %}
+          <p class="text-xs text-muted mt-2 tabular-nums">
+            Added {{ item.created_at.strftime('%b %Y') }}
+          </p>
+          {% endif %}
         </div>
-    </section>
+      </article>
+      {% endfor %}
+    </div>
 
+    <div id="gallery-empty-filter" class="hidden text-center py-12 bg-white rounded-2xl border border-secondary/80 max-w-lg mx-auto">
+      <p class="text-primary-dark font-semibold mb-3">No photos found in this category.</p>
+      <button type="button" id="reset-gallery-filter"
+        class="inline-flex items-center justify-center min-h-[44px] bg-primary text-white px-5 py-2 rounded-full text-sm font-semibold">
+        Show All Photos
+      </button>
+    </div>
+    {% else %}
+    <div class="max-w-lg mx-auto text-center bg-white rounded-2xl p-10 border border-secondary/80">
+      <i class="fas fa-images text-4xl text-primary mb-4" aria-hidden="true"></i>
+      <h2 class="text-xl font-heading font-bold text-primary-dark mb-2">Gallery Updates Coming Soon</h2>
+      <p class="text-muted mb-5">Fresh harvest and field stories are added regularly by our team.</p>
+      <a href="{{ url_for('products') }}"
+        class="inline-flex items-center justify-center min-h-[44px] bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-2.5 rounded-full transition">
+        Shop Our Products
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
 
-    <!-- Call to Action -->
-    <section class="py-16 bg-primary scroll-section">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-3xl md:text-4xl font-heading font-bold text-white mb-6">Experience Our Farm Firsthand</h2>
-            <p class="text-xl text-secondary max-w-3xl mx-auto mb-8">Join our farm tour program to see natural farming
-                in action and connect with the source of your food.</p>
-            <a href="{{ url_for('contact') }}"
-                class="inline-block bg-accent text-white px-8 py-4 rounded-full hover:bg-amber-700 transition font-medium btn-animate">
-                Book a Farm Visit
-            </a>
-        </div>
-    </section>
+<!-- CTA Band -->
+<section class="py-12 md:py-16 bg-secondary/40 border-t border-secondary">
+  <div class="container mx-auto px-4 text-center max-w-2xl">
+    <h2 class="text-2xl sm:text-3xl font-heading font-bold text-primary-dark mb-3">
+      Want to Know More About Our Harvests?
+    </h2>
+    <p class="text-dark/90 mb-6">
+      Ask about seasonal harvests, farm partnerships, or pantry availability through our contact desk.
+    </p>
+    <a href="{{ url_for('contact') }}"
+      class="inline-flex items-center justify-center min-h-[44px] bg-primary hover:bg-primary-dark text-white font-semibold px-7 py-3 rounded-full transition">
+      Contact Our Team
+    </a>
+  </div>
+</section>
 
+<!-- Accessible Lightbox Modal -->
+<div id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption"
+  class="hidden fixed inset-0 z-50 bg-black/80 p-4 flex items-center justify-center">
+  <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl">
+    <div class="flex items-center justify-between px-5 py-3.5 border-b border-secondary/70">
+      <div>
+        <span id="lightbox-category" class="text-xs font-semibold uppercase tracking-wide text-accent block"></span>
+        <h2 id="lightbox-caption" class="text-base sm:text-lg font-heading font-bold text-primary-dark"></h2>
+      </div>
+      <button type="button" id="lightbox-close" aria-label="Close photo preview"
+        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-primary-dark hover:bg-light transition">
+        <i class="fas fa-times text-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div id="lightbox-stage" class="bg-light flex items-center justify-center max-h-[75vh] overflow-hidden p-2"></div>
+  </div>
+</div>
+{% endblock %}
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white pt-16 pb-8 scroll-section">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 text-center md:text-left">
+{% block scripts %}
+<script>
+  (function () {
+    const filterButtons = document.querySelectorAll('.gallery-filter-btn');
+    const items = document.querySelectorAll('.gallery-item');
+    const emptyFilter = document.getElementById('gallery-empty-filter');
+    const resetFilterBtn = document.getElementById('reset-gallery-filter');
 
-                <!-- Brand Section -->
-                <div class="flex flex-col items-center md:items-start">
-                    <div class="flex items-center mb-4">
-                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-                            class="w-10 h-10 rounded-full mr-3 object-cover">
-                        <h3 class="text-xl font-heading font-bold text-white">Suvai Organics</h3>
-                    </div>
-                    <div class="flex space-x-6">
-                        <a href="#" class="text-gray-300 hover:text-accent transition transform hover:scale-110">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#" class="text-gray-300 hover:text-accent transition transform hover:scale-110">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="text-gray-300 hover:text-accent transition transform hover:scale-110">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                        <a href="#" class="text-gray-300 hover:text-accent transition transform hover:scale-110">
-                            <i class="fab fa-youtube"></i>
-                        </a>
-                    </div>
-                </div>
+    function applyFilter(category) {
+      let visibleCount = 0;
+      items.forEach((card) => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('hidden', !match);
+        if (match) visibleCount += 1;
+      });
+      if (emptyFilter) {
+        emptyFilter.classList.toggle('hidden', visibleCount > 0);
+      }
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.category === category;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('bg-primary', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-light', !active);
+        btn.classList.toggle('text-primary-dark', !active);
+      });
+    }
 
-                <!-- Quick Links -->
-                <div class="flex flex-col items-center md:items-start">
-                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="{{ url_for('home') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">Home</a>
-                        </li>
-                        <li><a href="{{ url_for('about') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">About
-                                Us</a></li>
-                        <li><a href="{{ url_for('products') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">Our
-                                Products</a></li>
-                        <li><a href="{{ url_for('natural_farming') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">Natural
-                                Farming</a></li>
-                        <li><a href="{{ url_for('farmers') }}"
-                                class="text-gray-300 hover:text-accent transition-all duration-300 hover:translate-x-1">Our
-                                Farmers</a></li>
-                    </ul>
-                </div>
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.category));
+    });
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener('click', () => applyFilter('all'));
+    }
 
-                <!-- Contact Us -->
-                <div class="flex flex-col items-center md:items-start">
-                    <h4 class="text-lg font-bold mb-4">Contact Us</h4>
-                    <ul class="space-y-3">
-                        <li class="flex items-start justify-center md:justify-start">
-                            <i class="fas fa-envelope mt-1 mr-3 text-accent"></i>
-                            <span>contact@suvaiorganics.com</span>
-                        </li>
-                        <li class="flex items-start justify-center md:justify-start">
-                            <i class="fas fa-phone-alt mt-1 mr-3 text-accent"></i>
-                            <span>+91 98765 43210</span>
-                        </li>
-                        <li class="flex items-start justify-center md:justify-start">
-                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-accent"></i>
-                            <span>Tamil Nadu, India</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxStage = document.getElementById('lightbox-stage');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCat = document.getElementById('lightbox-category');
+    const closeBtn = document.getElementById('lightbox-close');
+    let lastTrigger = null;
 
-            <div class="pt-8 border-t border-gray-700 text-center">
-                <p class="text-gray-400">© 2023 Suvai Organics. All rights reserved.</p>
-                <p class="mt-2 text-gray-500 text-sm">Join us in building a healthier tomorrow.</p>
-            </div>
-        </div>
-    </footer>
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      if (lightboxStage) lightboxStage.textContent = '';
+      document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
+    }
 
-    <script>
-        // Simple gallery filter functionality
-        document.addEventListener('DOMContentLoaded', function () {
-            // Mobile menu functionality
-            const mobileMenuButton = document.getElementById('mobileMenuButton');
-            const closeMobileMenu = document.getElementById('closeMobileMenu');
-            const mobileMenu = document.getElementById('mobileMenu');
+    document.querySelectorAll('.gallery-lightbox-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!lightbox || !lightboxStage) return;
+        lastTrigger = trigger;
+        const img = document.createElement('img');
+        img.src = trigger.dataset.src || '';
+        img.alt = trigger.dataset.caption || '';
+        img.className = 'max-h-[75vh] w-auto object-contain rounded-lg';
+        lightboxStage.textContent = '';
+        lightboxStage.appendChild(img);
+        lightboxCaption.textContent = trigger.dataset.caption || '';
+        lightboxCat.textContent = trigger.dataset.category || '';
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+      });
+    });
 
-            if (mobileMenuButton) {
-                mobileMenuButton.addEventListener('click', function () {
-                    mobileMenu.classList.add('open');
-                    document.body.style.overflow = 'hidden';
-                });
-            }
-
-            if (closeMobileMenu) {
-                closeMobileMenu.addEventListener('click', function () {
-                    mobileMenu.classList.remove('open');
-                    document.body.style.overflow = '';
-                });
-            }
-
-            // Gallery filter functionality
-            const filterButtons = document.querySelectorAll('.category-btn');
-            const galleryItems = document.querySelectorAll('.gallery-item');
-
-            filterButtons.forEach(button => {
-                button.addEventListener('click', function () {
-                    // Remove active class from all buttons
-                    filterButtons.forEach(btn => btn.classList.remove('active'));
-
-                    // Add active class to clicked button
-                    this.classList.add('active');
-
-                    const filterValue = this.getAttribute('data-category');
-
-                    // Filter gallery items
-                    galleryItems.forEach(item => {
-                        if (filterValue === 'all') {
-                            item.style.display = 'block';
-                        } else {
-                            const itemCategory = item.getAttribute('data-category');
-                            item.style.display = itemCategory === filterValue ? 'block' : 'none';
-                        }
-                    });
-                });
-            });
-
-            // "Load More" functionality
-            const loadMoreBtn = document.getElementById('load-more-btn');
-            const loadingIndicator = document.getElementById('loading-indicator');
-
-            if (loadMoreBtn) {
-                loadMoreBtn.addEventListener('click', function () {
-                    // Show loading animation
-                    loadingIndicator.classList.remove('hidden');
-
-                    // Simulate loading delay
-                    setTimeout(function () {
-                        // In a real implementation, this would load more images from the server
-                        alert('In a complete implementation, this button would load additional gallery images.');
-
-                        // Hide loading indicator
-                        loadingIndicator.classList.add('hidden');
-                    }, 1500);
-                });
-            }
-
-            // Scroll animations for sections
-            const scrollSections = document.querySelectorAll('.scroll-section');
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            scrollSections.forEach(section => {
-                observer.observe(section);
-            });
-
-            // Animate gallery items when they become visible
-            const galleryObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('animate-gallery-item');
-                        galleryObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            galleryItems.forEach(item => {
-                galleryObserver.observe(item);
-            });
-        });
-    </script>
-</body>
-
-</html>
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  })();
+</script>
+{% endblock %}

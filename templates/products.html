@@ -1,160 +1,142 @@
 {% extends "layout.html" %}
 
-{% block title %}Our Products - Suvai Organics | Taste the Purity of Nature{% endblock %}
-
-{% block styles %}
-<style>
-    .product-card {
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    }
-
-    .product-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    .category-btn {
-        transition: all 0.3s ease;
-    }
-
-    .category-btn:hover,
-    .category-btn.active {
-        background-color: #4a6c3c;
-        color: white;
-    }
-
-    .hero-products {
-        background-color: #3d5a30;
-        background-image: linear-gradient(rgba(42, 62, 34, 0.9), rgba(42, 62, 34, 0.85)),
-            url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
-        background-size: cover;
-        background-position: center;
-    }
-
-    @media (max-width: 768px) {
-        .hero-products {
-            padding: 5rem 1rem;
-        }
-    }
-</style>
-{% endblock %}
+{% block title %}Products - Suvai Organics{% endblock %}
 
 {% block content %}
-<!-- Page Hero -->
-<section class="hero-products text-white py-24 md:py-32 text-center relative mb-12">
-    <div class="container mx-auto px-4 relative z-10">
-        <h1 class="text-3xl md:text-5xl lg:text-6xl font-heading font-bold mb-4 drop-shadow-md">Pure from Earth to Table
-        </h1>
-        <p class="text-lg md:text-xl opacity-90 max-w-2xl mx-auto drop-shadow">Explore our range of 100% organic,
-            chemical-free produce sourced directly from farmers.</p>
-    </div>
-</section>
-
-<!-- Search and Filter Section -->
-<section class="mb-12">
+<section class="bg-surface border-b border-[#dce3d5] py-8 md:py-10">
     <div class="container mx-auto px-4">
-        <!-- Search Bar -->
-        <div class="max-w-2xl mx-auto mb-10">
-            <form action="{{ url_for('products') }}" method="GET" class="relative">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-heading font-bold text-primary-dark">Organic Pantry Catalog</h1>
+                <p class="text-muted mt-2 max-w-2xl">
+                    Cold-pressed oils, unpolished millets, heritage rice, wild honey, spices, and natural sweeteners priced transparently in INR.
+                </p>
+            </div>
+
+            <!-- Search Bar -->
+            <form action="{{ url_for('products') }}" method="GET" class="w-full lg:w-96 flex gap-2">
                 {% if selected_category %}
                 <input type="hidden" name="category" value="{{ selected_category }}">
                 {% endif %}
-                <input type="text" name="search" value="{{ search_query if search_query else '' }}"
-                    placeholder="Search for rice, millet, oil..."
-                    class="w-full pl-6 pr-14 py-4 rounded-full border border-gray-200 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 shadow-sm text-lg">
-                <button type="submit"
-                    class="absolute right-2 top-2 bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-dark transition">
-                    <i class="fas fa-search"></i>
+                <label for="product-search" class="sr-only">Search products</label>
+                <input id="product-search" type="text" name="search" value="{{ search_query }}"
+                    placeholder="Search oils, millets, rice, SKU..."
+                    class="flex-1 min-h-[44px] px-4 py-2 rounded-lg border border-[#b7c4ac] bg-white text-dark placeholder:text-muted">
+                <button type="submit" aria-label="Search products"
+                    class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-4 bg-primary text-white rounded-lg hover:bg-primary-dark transition font-medium">
+                    <i class="fas fa-search" aria-hidden="true"></i>
                 </button>
             </form>
         </div>
 
-        {% if categories %}
         <!-- Category Filters -->
-        <div class="flex flex-wrap justify-center gap-3 mb-8">
-            <a href="{{ url_for('products', search=search_query) }}"
-                class="category-btn px-6 py-2 rounded-full border border-gray-300 {% if not selected_category %}active{% endif %}">
+        <div class="flex flex-wrap items-center gap-2 mt-6">
+            <a href="{{ url_for('products', search=search_query) if search_query else url_for('products') }}"
+                class="inline-flex items-center min-h-[44px] px-4 py-2 rounded-full text-sm font-medium transition {{ 'bg-primary text-white' if not selected_category else 'bg-light text-dark border border-[#dce3d5] hover:border-primary' }}">
                 All Products
             </a>
             {% for category in categories %}
-            <a href="{{ url_for('products', category=category, search=search_query) }}"
-                class="category-btn px-6 py-2 rounded-full border border-gray-300 {% if selected_category == category %}active{% endif %}">
+            <a href="{{ url_for('products', category=category, search=search_query) if search_query else url_for('products', category=category) }}"
+                class="inline-flex items-center min-h-[44px] px-4 py-2 rounded-full text-sm font-medium transition {{ 'bg-primary text-white' if selected_category|lower == category|lower else 'bg-light text-dark border border-[#dce3d5] hover:border-primary' }}">
                 {{ category }}
             </a>
             {% endfor %}
         </div>
-        {% endif %}
     </div>
 </section>
 
-<!-- Products Grid -->
-<section class="pb-16 organic-pattern">
+<section class="py-10">
     <div class="container mx-auto px-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 text-sm text-muted">
+            <p>
+                Showing <strong class="text-dark tabular-nums">{{ products|length }}</strong> product{{ 's' if products|length != 1 else '' }}
+                {% if selected_category %} in <strong class="text-dark">{{ selected_category }}</strong>{% endif %}
+                {% if search_query %} matching "<strong class="text-dark">{{ search_query }}</strong>"{% endif %}
+            </p>
+            {% if search_query or selected_category %}
+            <a href="{{ url_for('products') }}" class="text-primary font-medium hover:underline">Clear filters</a>
+            {% endif %}
+        </div>
+
         {% if products %}
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {% for product in products %}
-            <div class="product-card bg-white rounded-xl overflow-hidden group h-full flex flex-col">
-                <div class="relative h-64 overflow-hidden bg-gray-100">
+            <article class="bg-surface rounded-xl border border-[#dce3d5] shadow-sm overflow-hidden flex flex-col">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}" class="block h-56 bg-white overflow-hidden">
                     {% if product.image_filename %}
                     <img src="{{ url_for('static', filename='uploads/' + product.image_filename) }}"
-                        alt="{{ product.name }}"
-                        class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        alt="{{ product.name }}" loading="lazy" decoding="async"
+                        class="w-full h-full object-cover hover:scale-[1.03] transition duration-300">
                     {% else %}
-                    <div class="w-full h-full flex items-center justify-center text-gray-400">
-                        <i class="fas fa-leaf text-4xl opacity-50"></i>
+                    <div class="w-full h-full flex items-center justify-center bg-secondary/40">
+                        <i class="fas fa-leaf text-4xl text-primary" aria-hidden="true"></i>
                     </div>
                     {% endif %}
+                </a>
 
-                    <!-- Badges -->
-                    <div class="absolute top-4 left-4 flex flex-col gap-2">
-                        {% if product.stock <= 0 %} <span
-                            class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">Out of
-                            Stock</span>
-                            {% elif product.stock < 5 %} <span
-                                class="bg-accent text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">Low
-                                Stock</span>
-                                {% endif %}
+                <div class="p-5 flex flex-col flex-grow">
+                    <div class="flex items-center justify-between gap-2 text-xs font-medium mb-2">
+                        <span class="px-2.5 py-1 rounded-full bg-secondary text-primary-dark">{{ product.category }}</span>
+                        <span class="{{ 'text-primary-dark' if product.stock > 0 else 'text-red-800' }}">
+                            {{ product.stock ~ ' in stock' if product.stock > 0 else 'Out of stock' }}
+                        </span>
                     </div>
-                </div>
 
-                <div class="p-6 flex-grow flex flex-col">
-                    <div class="mb-1 text-xs font-bold text-accent uppercase tracking-wider">{{ product.category or
-                        'Organic' }}</div>
-                    <h3 class="text-xl font-bold text-primary mb-2 leading-tight">{{ product.name }}</h3>
-                    <p class="text-gray-600 text-sm mb-4 line-clamp-2 flex-grow">{{ product.description }}</p>
+                    <h2 class="text-lg font-heading font-bold text-dark mb-1.5">
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="hover:text-primary transition">
+                            {{ product.name }}
+                        </a>
+                    </h2>
 
-                    <div class="mt-auto pt-4 border-t border-gray-100 flex justify-between items-center">
-                        <div>
-                            <span class="text-2xl font-bold text-dark">₹{{ "%.2f"|format(product.price) }}</span>
-                            <span class="text-gray-400 text-sm">/ {{ product.unit or 'unit' }}</span>
+                    <p class="text-muted text-sm mb-4 line-clamp-2 flex-grow">
+                        {{ product.description or 'Pure natural food staple from partner farms.' }}
+                    </p>
+
+                    <div class="pt-4 border-t border-[#dce3d5] space-y-3">
+                        <div class="flex items-baseline justify-between">
+                            <div>
+                                <span class="text-xl font-bold text-primary-dark tabular-nums">₹{{ "%.2f"|format(product.price) }}</span>
+                                <span class="text-xs text-muted">/ {{ product.unit or 'pack' }}</span>
+                            </div>
+                            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="text-xs font-medium text-primary hover:underline">
+                                View Details
+                            </a>
                         </div>
 
-                        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                        {% if product.stock > 0 %}
+                        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" class="flex items-center gap-2">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="search" value="{{ search_query }}">
+                            <input type="hidden" name="category" value="{{ selected_category }}">
+                            <label for="qty-{{ product.id }}" class="sr-only">Quantity for {{ product.name }}</label>
+                            <input id="qty-{{ product.id }}" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"
+                                inputmode="numeric"
+                                class="w-16 min-h-[44px] px-2 text-center border border-[#b7c4ac] rounded-lg bg-white text-dark tabular-nums">
                             <button type="submit"
-                                class="w-12 h-12 rounded-full flex items-center justify-center transition shadow-md
-                                    {% if product.stock > 0 %} bg-primary text-white hover:bg-dark hover:scale-110 {% else %} bg-gray-300 text-gray-500 cursor-not-allowed {% endif %}"
-                                {% if product.stock <=0 %}disabled{% endif %}
-                                title="{% if product.stock > 0 %}Add to Cart{% else %}Out of Stock{% endif %}">
-                                <i class="fas fa-shopping-cart"></i>
+                                class="flex-1 inline-flex items-center justify-center min-h-[44px] bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition text-sm font-medium">
+                                <i class="fas fa-cart-plus mr-2" aria-hidden="true"></i>Add to Cart
                             </button>
                         </form>
+                        {% else %}
+                        <button type="button" disabled
+                            class="w-full min-h-[44px] bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium cursor-not-allowed">
+                            Out of Stock
+                        </button>
+                        {% endif %}
                     </div>
                 </div>
-            </div>
+            </article>
             {% endfor %}
         </div>
         {% else %}
-        <div class="text-center py-20 bg-white rounded-xl shadow-lg max-w-2xl mx-auto">
-            <div class="bg-gray-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                <i class="fas fa-search text-3xl text-gray-400"></i>
-            </div>
-            <h3 class="text-2xl font-bold text-gray-700 mb-2">No products found</h3>
-            <p class="text-gray-500 mb-8">We couldn't find any products matching your search criteria.</p>
+        <div class="bg-surface rounded-xl border border-[#dce3d5] p-12 text-center max-w-lg mx-auto">
+            <i class="fas fa-search text-3xl text-muted mb-4" aria-hidden="true"></i>
+            <h2 class="text-xl font-heading font-bold text-dark mb-2">No Matching Products Found</h2>
+            <p class="text-muted mb-6">Try clearing your search term or browsing all pantry categories.</p>
             <a href="{{ url_for('products') }}"
-                class="bg-primary text-white px-8 py-3 rounded-full hover:bg-dark transition shadow-lg">View All
-                Products</a>
+                class="inline-flex items-center min-h-[44px] bg-primary text-white px-6 py-2.5 rounded-full hover:bg-primary-dark transition font-medium">
+                Reset Filters
+            </a>
         </div>
         {% endif %}
     </div>

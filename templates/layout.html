@@ -6,157 +6,154 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{% block title %}Suvai Organics{% endblock %}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#4a6c3c',
-                        secondary: '#a8c48f',
-                        accent: '#d4a76a',
-                        light: '#f8f5e9',
-                        dark: '#2c3e22',
-                    },
-                    fontFamily: {
-                        heading: ['Playfair Display', 'serif'],
-                        body: ['Poppins', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .nav-link {
-            position: relative;
-            display: inline-block;
-        }
-
-        .nav-link:after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #4a6c3c;
-            transition: width 0.4s ease;
-        }
-
-        .nav-link:hover:after {
-            width: 100%;
-        }
-
-        /* Mobile menu styles */
-        .mobile-menu {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease-out;
-        }
-
-
-        .mobile-menu.active {
-            max-height: 500px;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
     {% block styles %}{% endblock %}
 </head>
 
-<body class="font-body text-dark bg-light flex flex-col min-h-screen">
-    <!-- Header -->
-    <header class="sticky top-0 z-50 bg-white shadow-md">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center">
-                    <a href="{{ url_for('home') }}" class="flex items-center">
-                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-                            class="w-10 h-10 rounded-full mr-3 object-cover">
-                        <h1 class="text-xl md:text-2xl font-heading font-bold text-primary">Suvai Organics</h1>
-                    </a>
-                </div>
+<body class="font-body text-dark bg-light flex flex-col min-h-screen antialiased">
+    <a href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">
+        Skip to main content
+    </a>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex space-x-8">
-                    <a href="{{ url_for('home') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Home</a>
-                    <a href="{{ url_for('about') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">About Us</a>
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-[#dce3d5] shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-2.5 gap-4">
+                <a href="{{ url_for('home') }}" class="flex items-center gap-3 min-h-[44px] py-1 rounded-lg shrink-0">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
+                        width="40" height="40" class="w-10 h-10 rounded-full object-cover border border-[#dce3d5]">
+                    <span class="text-xl md:text-2xl font-heading font-bold text-primary tracking-tight">Suvai Organics</span>
+                </a>
+
+                <!-- Desktop Navigation (5 primary links; brand links Home) -->
+                <nav aria-label="Primary navigation" class="hidden md:flex items-center space-x-6 lg:space-x-8">
                     <a href="{{ url_for('products') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Our Products</a>
-                    <a href="{{ url_for('natural_farming') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Natural Farming</a>
+                        {% if request.endpoint in ('products', 'product_detail') %}aria-current="page"{% endif %}
+                        class="nav-link font-medium transition {{ 'text-primary font-semibold' if request.endpoint in ('products', 'product_detail') else 'text-dark hover:text-primary' }}">
+                        Products
+                    </a>
+                    <a href="{{ url_for('about') }}"
+                        {% if request.endpoint == 'about' %}aria-current="page"{% endif %}
+                        class="nav-link font-medium transition {{ 'text-primary font-semibold' if request.endpoint == 'about' else 'text-dark hover:text-primary' }}">
+                        About Us
+                    </a>
                     <a href="{{ url_for('farmers') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Our Farmers</a>
+                        {% if request.endpoint == 'farmers' %}aria-current="page"{% endif %}
+                        class="nav-link font-medium transition {{ 'text-primary font-semibold' if request.endpoint == 'farmers' else 'text-dark hover:text-primary' }}">
+                        Farmers
+                    </a>
                     <a href="{{ url_for('gallery') }}"
-                        class="font-medium text-gray-600 hover:text-primary transition nav-link">Gallery</a>
+                        {% if request.endpoint == 'gallery' %}aria-current="page"{% endif %}
+                        class="nav-link font-medium transition {{ 'text-primary font-semibold' if request.endpoint == 'gallery' else 'text-dark hover:text-primary' }}">
+                        Gallery
+                    </a>
                     <a href="{{ url_for('contact') }}"
-                        class="font-medium text-primary hover:text-accent transition nav-link">Contact Us</a>
+                        {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}
+                        class="nav-link font-medium transition {{ 'text-primary font-semibold' if request.endpoint == 'contact' else 'text-dark hover:text-primary' }}">
+                        Contact
+                    </a>
                 </nav>
 
-                <div class="flex items-center space-x-4">
-                    <a href="{{ url_for('view_cart') }}" class="relative text-gray-600 hover:text-primary">
-                        <i class="fas fa-shopping-cart text-xl"></i>
-                        {% if session.get('cart') %}
-                        <span
-                            class="absolute -top-2 -right-2 bg-accent text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">{{
-                            session['cart']|length }}</span>
+                <!-- Utility & Account Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="{{ url_for('view_cart') }}"
+                        aria-label="Shopping cart, {{ cart_item_count }} item{{ 's' if cart_item_count != 1 else '' }}"
+                        class="relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-dark hover:text-primary hover:bg-secondary/40 transition">
+                        <i class="fas fa-shopping-cart text-lg" aria-hidden="true"></i>
+                        {% if cart_item_count > 0 %}
+                        <span class="absolute top-1 right-1 bg-accent text-white text-xs font-semibold rounded-full min-w-[20px] h-5 px-1 flex items-center justify-center tabular-nums">
+                            {{ cart_item_count }}
+                        </span>
                         {% endif %}
                     </a>
 
                     {% if current_user.is_authenticated %}
                     <a href="{{ url_for('profile') }}"
-                        class="hidden md:block text-primary font-medium hover:text-dark transition">Hi, {{
-                        current_user.username }}</a>
+                        class="hidden md:inline-flex items-center min-h-[44px] px-3 rounded-lg text-primary font-medium hover:bg-secondary/30 transition">
+                        Hi, {{ current_user.username }}
+                    </a>
                     <a href="{{ url_for('customer_logout') }}"
-                        class="hidden md:block bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition text-sm">Logout</a>
+                        class="hidden md:inline-flex items-center min-h-[44px] bg-red-700 text-white px-4 py-2 rounded-full hover:bg-red-800 transition text-sm font-medium">
+                        Logout
+                    </a>
                     {% else %}
                     <a href="{{ url_for('customer_login') }}"
-                        class="hidden md:block text-gray-600 hover:text-primary font-medium transition">Login</a>
+                        class="hidden md:inline-flex items-center min-h-[44px] px-3 rounded-lg text-dark hover:text-primary font-medium transition">
+                        Login
+                    </a>
                     <a href="{{ url_for('register_main') }}"
-                        class="hidden md:block bg-primary text-white px-4 py-2 rounded-full hover:bg-dark transition">Register</a>
+                        class="hidden md:inline-flex items-center min-h-[44px] bg-primary text-white px-5 py-2 rounded-full hover:bg-primary-dark transition text-sm font-medium">
+                        Register
+                    </a>
                     {% endif %}
 
-                    <button class="md:hidden text-gray-600" id="mobile-menu-button">
-                        <i class="fas fa-bars text-xl"></i>
+                    <button type="button" id="mobile-menu-button"
+                        aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                        class="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg text-dark hover:text-primary hover:bg-secondary/40 transition">
+                        <i class="fas fa-bars text-xl" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Mobile Navigation -->
-            <div class="mobile-menu md:hidden bg-white border-t mt-2" id="mobile-menu">
-                <div class="px-4 py-5 space-y-3">
+            <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-[#dce3d5] py-4" aria-label="Mobile navigation">
+                <nav class="space-y-1">
                     <a href="{{ url_for('home') }}"
-                        class="block font-medium text-gray-600 hover:text-primary transition">Home</a>
-                    <a href="{{ url_for('about') }}"
-                        class="block font-medium text-gray-600 hover:text-primary transition">About Us</a>
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium {{ 'bg-secondary/50 text-primary-dark font-semibold' if request.endpoint == 'home' else 'text-dark hover:bg-light' }}">
+                        Home
+                    </a>
                     <a href="{{ url_for('products') }}"
-                        class="block font-medium text-gray-600 hover:text-primary transition">Our Products</a>
-                    <a href="{{ url_for('natural_farming') }}"
-                        class="block font-medium text-gray-600 hover:text-primary transition">Natural Farming</a>
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium {{ 'bg-secondary/50 text-primary-dark font-semibold' if request.endpoint in ('products', 'product_detail') else 'text-dark hover:bg-light' }}">
+                        Products
+                    </a>
+                    <a href="{{ url_for('about') }}"
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium {{ 'bg-secondary/50 text-primary-dark font-semibold' if request.endpoint == 'about' else 'text-dark hover:bg-light' }}">
+                        About Us
+                    </a>
                     <a href="{{ url_for('farmers') }}"
-                        class="block font-medium text-gray-600 hover:text-primary transition">Our Farmers</a>
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium {{ 'bg-secondary/50 text-primary-dark font-semibold' if request.endpoint == 'farmers' else 'text-dark hover:bg-light' }}">
+                        Farmers
+                    </a>
+                    <a href="{{ url_for('natural_farming') }}"
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium {{ 'bg-secondary/50 text-primary-dark font-semibold' if request.endpoint == 'natural_farming' else 'text-dark hover:bg-light' }}">
+                        Natural Farming
+                    </a>
                     <a href="{{ url_for('gallery') }}"
-                        class="block font-medium text-gray-600 hover:text-primary transition">Gallery</a>
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium {{ 'bg-secondary/50 text-primary-dark font-semibold' if request.endpoint == 'gallery' else 'text-dark hover:bg-light' }}">
+                        Gallery
+                    </a>
                     <a href="{{ url_for('contact') }}"
-                        class="block font-medium text-primary hover:text-accent transition">Contact Us</a>
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium {{ 'bg-secondary/50 text-primary-dark font-semibold' if request.endpoint == 'contact' else 'text-dark hover:bg-light' }}">
+                        Contact
+                    </a>
+                </nav>
+                <div class="border-t border-[#dce3d5] mt-3 pt-3 space-y-2">
                     {% if current_user.is_authenticated %}
-                    <div class="border-t border-gray-100 pt-3 mt-3">
-                        <p class="text-sm text-gray-500 mb-2">Signed in as {{ current_user.username }}</p>
-                        <a href="{{ url_for('profile') }}"
-                            class="block font-medium text-primary hover:text-dark transition mb-2">My Profile</a>
-                        <a href="{{ url_for('customer_logout') }}"
-                            class="block font-medium text-red-500 hover:text-red-700 transition">Logout</a>
-                    </div>
+                    <p class="px-3 text-sm text-muted">Signed in as <strong class="text-dark">{{ current_user.username }}</strong></p>
+                    <a href="{{ url_for('profile') }}"
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium text-primary hover:bg-light">
+                        My Profile &amp; Orders
+                    </a>
+                    <a href="{{ url_for('customer_logout') }}"
+                        class="flex items-center min-h-[44px] px-3 rounded-lg font-medium text-red-700 hover:bg-red-50">
+                        Logout
+                    </a>
                     {% else %}
-                    <div class="border-t border-gray-100 pt-3 mt-3 flex flex-col space-y-2">
+                    <div class="grid grid-cols-2 gap-3 px-2">
                         <a href="{{ url_for('customer_login') }}"
-                            class="block text-center border border-primary text-primary px-4 py-2 rounded-full">Login</a>
+                            class="flex items-center justify-center min-h-[44px] border border-primary text-primary rounded-full font-medium">
+                            Login
+                        </a>
                         <a href="{{ url_for('register_main') }}"
-                            class="block text-center bg-primary text-white px-4 py-2 rounded-full">Register</a>
+                            class="flex items-center justify-center min-h-[44px] bg-primary text-white rounded-full font-medium">
+                            Register
+                        </a>
                     </div>
                     {% endif %}
                 </div>
@@ -165,13 +162,13 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow">
+    <main id="main-content" class="flex-grow overflow-x-hidden">
         {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-        <div class="container mx-auto px-4 mt-6">
+        <div class="container mx-auto px-4 mt-4 space-y-2">
             {% for category, message in messages %}
-            <div
-                class="p-4 rounded mb-4 {% if category == 'success' %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+            <div role="{{ 'alert' if category == 'error' else 'status' }}"
+                class="p-4 rounded-lg border text-sm font-medium {{ 'bg-emerald-50 text-emerald-900 border-emerald-300' if category == 'success' else ('bg-blue-50 text-blue-900 border-blue-200' if category == 'info' else 'bg-red-50 text-red-900 border-red-300') }}">
                 {{ message }}
             </div>
             {% endfor %}
@@ -183,68 +180,81 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-12 mt-12">
+    <footer class="bg-primary-dark text-white py-12 mt-16 border-t border-[#36502b]">
         <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div>
-                    <div class="flex items-center mb-4">
+                    <div class="flex items-center gap-3 mb-4">
                         <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Suvai Organics Logo"
-                            class="w-10 h-10 rounded-full mr-3 object-cover">
-                        <h3 class="text-xl font-heading font-bold">Suvai Organics</h3>
+                            width="40" height="40" class="w-10 h-10 rounded-full object-cover">
+                        <span class="text-xl font-heading font-bold text-white">Suvai Organics</span>
                     </div>
-                    <p class="text-gray-400 mb-4">Bringing the purity of nature straight to your table. Grown with love,
-                        served with care.</p>
+                    <p class="text-[#dbe5d3] leading-relaxed max-w-sm">
+                        Bringing traditional Tamil Nadu pantry staples (wood-pressed oils, unpolished millets, heirloom rice, and raw sweeteners) direct from partner farms to your table.
+                    </p>
                 </div>
+
                 <div>
-                    <h4 class="text-lg font-bold mb-4 text-accent">Quick Links</h4>
-                    <ul class="space-y-2">
-                        <li><a href="{{ url_for('home') }}" class="text-gray-400 hover:text-white transition">Home</a>
-                        </li>
-                        <li><a href="{{ url_for('products') }}"
-                                class="text-gray-400 hover:text-white transition">Shop</a></li>
-                        <li><a href="{{ url_for('farmers') }}"
-                                class="text-gray-400 hover:text-white transition">Farmers</a></li>
-                        <li><a href="{{ url_for('about') }}" class="text-gray-400 hover:text-white transition">About
-                                Us</a></li>
+                    <h2 class="text-lg font-semibold mb-4 text-accent-warm">Explore &amp; Community</h2>
+                    <ul class="space-y-1">
+                        <li><a href="{{ url_for('products') }}" class="inline-flex items-center min-h-[44px] py-1 text-[#e5eadf] hover:text-white underline-offset-4 hover:underline">Shop Pantry Staples</a></li>
+                        <li><a href="{{ url_for('natural_farming') }}" class="inline-flex items-center min-h-[44px] py-1 text-[#e5eadf] hover:text-white underline-offset-4 hover:underline">Natural Farming Practices</a></li>
+                        <li><a href="{{ url_for('farmers') }}" class="inline-flex items-center min-h-[44px] py-1 text-[#e5eadf] hover:text-white underline-offset-4 hover:underline">Our Farmers</a></li>
+                        <li><a href="{{ url_for('partners') }}" class="inline-flex items-center min-h-[44px] py-1 text-[#e5eadf] hover:text-white underline-offset-4 hover:underline">Retail Partners</a></li>
+                        <li><a href="{{ url_for('register_main') }}" class="inline-flex items-center min-h-[44px] py-1 text-[#e5eadf] hover:text-white underline-offset-4 hover:underline">Join as Customer, Farmer or Partner</a></li>
                     </ul>
                 </div>
+
                 <div>
-                    <h4 class="text-lg font-bold mb-4 text-accent">Contact</h4>
-                    <ul class="space-y-2 text-gray-400">
-                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Organic Way, Green Valley</li>
-                        <li><i class="fas fa-phone mr-2"></i> +91 98765 43210</li>
-                        <li><i class="fas fa-envelope mr-2"></i> hello@suvaiorganics.com</li>
+                    <h2 class="text-lg font-semibold mb-4 text-accent-warm">Support &amp; Policies</h2>
+                    <ul class="space-y-1 text-[#e5eadf]">
+                        <li class="py-2"><i class="fas fa-map-marker-alt mr-2 text-accent-warm" aria-hidden="true"></i>Tamil Nadu, India</li>
+                        <li><a href="{{ url_for('contact') }}" class="inline-flex items-center min-h-[44px] py-1 text-[#e5eadf] hover:text-white underline-offset-4 hover:underline"><i class="fas fa-envelope mr-2 text-accent-warm" aria-hidden="true"></i>Send an Inquiry</a></li>
+                        <li><a href="{{ url_for('terms') }}" class="inline-flex items-center min-h-[44px] py-1 text-[#e5eadf] hover:text-white underline-offset-4 hover:underline">Terms &amp; Conditions</a></li>
+                        <li><a href="{{ url_for('privacy') }}" class="inline-flex items-center min-h-[44px] py-1 text-[#e5eadf] hover:text-white underline-offset-4 hover:underline">Privacy Policy</a></li>
                     </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-bold mb-4 text-accent">Newsletter</h4>
-                    <p class="text-gray-400 mb-4">Subscribe for updates and healthy recipes.</p>
-                    <form class="flex">
-                        <input type="email" placeholder="Your email"
-                            class="px-4 py-2 rounded-l-lg w-full text-dark focus:outline-none">
-                        <button type="submit" class="bg-primary px-4 py-2 rounded-r-lg hover:bg-opacity-90 transition">
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </form>
                 </div>
             </div>
-            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-500">
-                <p>&copy; 2023 Suvai Organics. All rights reserved.</p>
+
+            <div class="border-t border-[#3b592e] mt-10 pt-6 text-center text-sm text-[#c8d3be]">
+                <p>&copy; {{ current_year }} Suvai Organics. Taste the Purity of Nature.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Mobile menu toggle
-        const btn = document.getElementById('mobile-menu-button');
-        const menu = document.getElementById('mobile-menu');
+        (function () {
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
 
-        if (btn && menu) {
+            function setOpen(open) {
+                if (open) {
+                    menu.classList.remove('hidden');
+                    menu.removeAttribute('inert');
+                    btn.setAttribute('aria-expanded', 'true');
+                } else {
+                    menu.classList.add('hidden');
+                    menu.setAttribute('inert', '');
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            setOpen(false);
             btn.addEventListener('click', () => {
-                menu.classList.toggle('active');
+                const isOpen = btn.getAttribute('aria-expanded') === 'true';
+                setOpen(!isOpen);
             });
-        }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+                    setOpen(false);
+                    btn.focus();
+                }
+            });
+        })();
     </script>
+    {% block scripts %}{% endblock %}
 </body>
 
 </html>
