@@ -568,7 +568,15 @@ def _ensure_mysql_database():
     db_name = engine_url.database
     if not db_name or not re.fullmatch(r'[A-Za-z0-9_]+', db_name):
         return
-    server_url = engine_url.set(database=None)
+    server_url = URL.create(
+        drivername=engine_url.drivername,
+        username=engine_url.username,
+        password=engine_url.password,
+        host=engine_url.host,
+        port=engine_url.port,
+        database=None,
+        query=engine_url.query,
+    )
     connect_args = app.config.get('SQLALCHEMY_ENGINE_OPTIONS', {}).get('connect_args', {})
     tmp_engine = create_engine(server_url, connect_args=connect_args, isolation_level='AUTOCOMMIT')
     try:
