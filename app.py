@@ -683,13 +683,13 @@ DEFAULT_PRODUCTS = [
     },
     {
         'sku': 'SUV-OIL-003',
-        'name': 'Chekku Groundnut Oil (Cold-Pressed)',
+        'name': 'Chekku Groundnut Oil & Native Peanuts (Cold-Pressed)',
         'category': 'Cold-Pressed Oils',
         'price': 280.0,
         'unit': '500 ml bottle',
         'stock': 55,
         'image_filename': 'suvai_groundnut_oil.jpg',
-        'description': 'Pure cold-pressed oil from native groundnut varieties. Unbleached with natural nutty flavor for deep frying, roasting, and daily meals.',
+        'description': 'Pure cold-pressed oil extracted from native red-skin groundnuts. Unbleached with natural nutty flavor for deep frying, roasting, and daily meals.',
     },
     {
         'sku': 'SUV-MIL-001',
@@ -835,11 +835,11 @@ DEFAULT_PRODUCTS = [
 
 DEFAULT_GALLERY = [
     ('gallery_paddy_fields.jpg', 'Golden Paddy Fields in Tamil Nadu Delta Region', 'Farming'),
-    ('gallery_wood_press.jpg', 'Traditional Marachekku (Wooden Oil Press) at Work', 'Process'),
-    ('gallery_bee_keeping.jpg', 'Wild Bee Keeping in the Western Ghats Forests', 'Nature'),
+    ('gallery_wood_press.jpg', 'Sun-Dried Coconut Copra for Cold-Pressed Oil', 'Process'),
+    ('gallery_bee_keeping.jpg', 'Natural Honeycomb & Wild Bee Keeping', 'Nature'),
     ('gallery_organic_harvest.jpg', 'Seasonal Produce Harvest from Partner Farms', 'Harvest'),
     ('gallery_native_cows.jpg', 'Native Kangayam Cows Grazing on Open Pastures', 'Livestock'),
-    ('gallery_soil_prep.jpg', 'Natural Soil Preparation and Composting', 'Process'),
+    ('gallery_soil_prep.jpg', 'Planting Seedlings in Living Compost Soil', 'Process'),
     ('gallery_millet_drying.jpg', 'Sun-Drying of Native Millets in Village Courtyard', 'Process'),
     ('gallery_spices_harvest.jpg', 'Freshly Harvested Spices: Turmeric & Chillies', 'Harvest'),
 ]
