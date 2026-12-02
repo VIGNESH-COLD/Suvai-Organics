@@ -678,17 +678,17 @@ DEFAULT_PRODUCTS = [
         'price': 380.0,
         'unit': '500 ml bottle',
         'stock': 40,
-        'image_filename': 'suvai_sesame_oil.jpg',
+        'image_filename': '6f55f68f9c154099bdf4c31802ad20c4_watermarked_img_10471302348720793906.png',
         'description': 'Authentic Tamil nallennai (gingelly oil) pressed in a wooden chekku with palm jaggery. Rich aroma suited for tempering, pickles, and everyday cooking.',
     },
     {
         'sku': 'SUV-OIL-003',
-        'name': 'Chekku Groundnut Oil & Native Peanuts (Cold-Pressed)',
+        'name': 'Kadalai Ennai: Wood-Pressed Groundnut Oil',
         'category': 'Cold-Pressed Oils',
         'price': 280.0,
         'unit': '500 ml bottle',
         'stock': 55,
-        'image_filename': 'suvai_groundnut_oil.jpg',
+        'image_filename': 'f847e04e40e64c7ba00c4738a3464d08_watermarked_img_5010077263566739613.png',
         'description': 'Pure cold-pressed oil extracted from native red-skin groundnuts. Unbleached with natural nutty flavor for deep frying, roasting, and daily meals.',
     },
     {
@@ -738,7 +738,7 @@ DEFAULT_PRODUCTS = [
         'price': 480.0,
         'unit': '500 g glass jar',
         'stock': 30,
-        'image_filename': 'suvai_wild_honey.jpg',
+        'image_filename': '7f8887bf2a5541dda4a1f8b9002d7f05_watermarked_img_10510290087628539434.png',
         'description': 'Raw multi-floral honey gathered sustainably from Western Ghats forest flora. Unheated and unfiltered with natural floral aroma.',
     },
     {
@@ -748,7 +748,7 @@ DEFAULT_PRODUCTS = [
         'price': 220.0,
         'unit': '500 g block',
         'stock': 45,
-        'image_filename': 'suvai_palm_jaggery.jpg',
+        'image_filename': '3433512b3465499ab058683097944ef1_KArupatti-2.webp',
         'description': 'Slow-simmered palmyra palm jaggery (karupatti) crafted in small rural batches with zero chemical clarifiers. Rich flavor for coffee and sweets.',
     },
     {
@@ -758,7 +758,7 @@ DEFAULT_PRODUCTS = [
         'price': 90.0,
         'unit': '1 kg pack',
         'stock': 65,
-        'image_filename': 'suvai_country_sugar.jpg',
+        'image_filename': 'eb5db2450a60434394ef6a9a7a331f32_watermarked_img_9475368164268811452.png',
         'description': 'Unrefined brown country sugar made from naturally grown sugarcane juice with no sulphur or bleaching agents.',
     },
     {
@@ -768,7 +768,7 @@ DEFAULT_PRODUCTS = [
         'price': 165.0,
         'unit': '250 g pack',
         'stock': 85,
-        'image_filename': 'suvai_turmeric.jpg',
+        'image_filename': 'ea18c5ca645c4f7d964c8fb205643c2d_turmeric-feature.jpg',
         'description': 'Sun-cured Salem turmeric fingers stone-ground at low temperature for vibrant golden color and rich natural aroma.',
     },
     {
@@ -788,7 +788,7 @@ DEFAULT_PRODUCTS = [
         'price': 120.0,
         'unit': '200 g jar',
         'stock': 50,
-        'image_filename': 'suvai_curry_leaf_powder.jpg',
+        'image_filename': '24205552ccbd4f0bad2d2ffa2dfad730_watermarked_img_12698136362199622442.png',
         'description': 'Fragrant shade-dried curry leaves slow-roasted with lentils and spices. Ready to mix with hot rice, ghee, idli, or dosa.',
     },
     {
@@ -828,32 +828,67 @@ DEFAULT_PRODUCTS = [
         'price': 195.0,
         'unit': '200 g pack',
         'stock': 40,
-        'image_filename': 'suvai_herbal_coffee.jpg',
+        'image_filename': 'fb72d9d9f3024da3b54b3278417a7d04_sukku_malli_coffee_under_2mb.jpg',
         'description': 'Soothing caffeine-free Tamil blend of roasted coriander seeds (malli), dry ginger (sukku), pepper, and palm jaggery.',
+    },
+    {
+        'sku': 'SUV-CRP-001',
+        'name': 'Handmade Coconut Oil Herbal Soap',
+        'category': 'Other',
+        'price': 140.0,
+        'unit': '100 g bar',
+        'stock': 45,
+        'image_filename': 'a2fa4caaf8b247f4b36305f1e804013e_watermarked_img_6784096735440008853.png',
+        'description': 'Cold-process handmade bath bar crafted with marachekku coconut oil and gentle natural botanicals.',
     },
 ]
 
 DEFAULT_GALLERY = [
     ('gallery_paddy_fields.jpg', 'Golden Paddy Fields in Tamil Nadu Delta Region', 'Farming'),
-    ('gallery_wood_press.jpg', 'Sun-Dried Coconut Copra for Cold-Pressed Oil', 'Process'),
+    ('gallery_wood_press.jpg', 'Traditional Marachekku (Wooden Oil Press) at Work', 'Process'),
     ('gallery_bee_keeping.jpg', 'Natural Honeycomb & Wild Bee Keeping', 'Nature'),
     ('gallery_organic_harvest.jpg', 'Seasonal Produce Harvest from Partner Farms', 'Harvest'),
     ('gallery_native_cows.jpg', 'Native Kangayam Cows Grazing on Open Pastures', 'Livestock'),
     ('gallery_soil_prep.jpg', 'Planting Seedlings in Living Compost Soil', 'Process'),
     ('gallery_millet_drying.jpg', 'Sun-Drying of Native Millets in Village Courtyard', 'Process'),
     ('gallery_spices_harvest.jpg', 'Freshly Harvested Spices: Turmeric & Chillies', 'Harvest'),
+    ('931ff8c06a1845afbf2c81badc1e4d47_images_1.jpg', 'Partner Farmers Tending Field Crops in Tamil Nadu', 'Farming'),
+    ('e491f7ab79f745d89e503c67e801661e_images.jpg', 'Sunlit Paddy Fields Bordered by Farm Groves', 'Farming'),
 ]
 
 
 def seed_default_catalog(force=False):
-    """Populate initial Tamil Nadu catalog and gallery records if tables are empty (or when forced)."""
+    """Populate initial catalog/gallery if empty, and sync commit 9560c7a media onto matching SKUs."""
+    legacy_image_swaps = {
+        'SUV-OIL-002': 'suvai_sesame_oil.jpg',
+        'SUV-OIL-003': 'suvai_groundnut_oil.jpg',
+        'SUV-HON-001': 'suvai_wild_honey.jpg',
+        'SUV-SWT-001': 'suvai_palm_jaggery.jpg',
+        'SUV-SWT-002': 'suvai_country_sugar.jpg',
+        'SUV-SPC-001': 'suvai_turmeric.jpg',
+        'SUV-SPC-003': 'suvai_curry_leaf_powder.jpg',
+        'SUV-HLT-001': 'suvai_herbal_coffee.jpg',
+    }
     with app.app_context():
         inserted_products = 0
-        if force or Product.query.count() == 0:
-            for item in DEFAULT_PRODUCTS:
-                if Product.query.filter_by(sku=item['sku']).first():
-                    continue
-                img_path = os.path.join(app.config['UPLOAD_FOLDER'], item['image_filename'])
+        updated_products = 0
+        empty_products = Product.query.count() == 0
+        for item in DEFAULT_PRODUCTS:
+            img_path = os.path.join(app.config['UPLOAD_FOLDER'], item['image_filename'])
+            existing = Product.query.filter_by(sku=item['sku']).first()
+            if existing:
+                if (
+                    os.path.exists(img_path)
+                    and (
+                        existing.image_filename in (None, '', legacy_image_swaps.get(item['sku']))
+                        or not os.path.exists(os.path.join(app.config['UPLOAD_FOLDER'], existing.image_filename))
+                    )
+                ):
+                    existing.image_filename = item['image_filename']
+                    existing.name = item['name']
+                    updated_products += 1
+                continue
+            if force or empty_products or item['sku'] == 'SUV-CRP-001':
                 prod = Product(
                     sku=item['sku'],
                     name=item['name'],
@@ -869,15 +904,15 @@ def seed_default_catalog(force=False):
                 inserted_products += 1
 
         inserted_gallery = 0
-        if force or GalleryItem.query.count() == 0:
-            for filename, caption, category in DEFAULT_GALLERY:
-                if GalleryItem.query.filter_by(filename=filename).first():
-                    continue
-                if os.path.exists(os.path.join(app.config['GALLERY_FOLDER'], filename)):
-                    db.session.add(GalleryItem(filename=filename, caption=caption, category=category))
-                    inserted_gallery += 1
+        empty_gallery = GalleryItem.query.count() == 0
+        for filename, caption, category in DEFAULT_GALLERY:
+            if GalleryItem.query.filter_by(filename=filename).first():
+                continue
+            if (force or empty_gallery or filename in ('931ff8c06a1845afbf2c81badc1e4d47_images_1.jpg', 'e491f7ab79f745d89e503c67e801661e_images.jpg')) and os.path.exists(os.path.join(app.config['GALLERY_FOLDER'], filename)):
+                db.session.add(GalleryItem(filename=filename, caption=caption, category=category))
+                inserted_gallery += 1
 
-        if inserted_products or inserted_gallery:
+        if inserted_products or updated_products or inserted_gallery:
             db.session.commit()
         return inserted_products, inserted_gallery
 
