@@ -1084,7 +1084,13 @@ def products():
         query = query.filter(func.lower(Product.category) == selected_category.lower())
 
     products_list = query.order_by(Product.created_at.desc()).all()
-    categories = sorted(set(p.category for p in Product.query.filter_by(is_active=True).all() if p.category))
+    categories = sorted(
+        c for (c,) in db.session.query(Product.category)
+        .filter(Product.is_active == True, Product.category.isnot(None))
+        .distinct()
+        .all()
+        if c
+    )
 
     return render_template(
         'products.html',
@@ -1666,9 +1672,13 @@ def admin_logout():
 
 @app.after_request
 def add_security_headers(response):
-    # Prevent caching on authenticated pages and sensitive routes
+    # Cache static assets (CSS, images, favicon) for 7 days; prevent caching on authenticated/sensitive HTML routes
     sensitive_endpoints = {'checkout', 'order_confirmation', 'customer_login', 'admin_login', 'reset_password', 'forgot_password'}
-    if current_user.is_authenticated or request.endpoint in sensitive_endpoints:
+    if request.endpoint in {'static', 'favicon'}:
+        response.headers['Cache-Control'] = 'public, max-age=604800'
+        response.headers.pop('Pragma', None)
+        response.headers.pop('Expires', None)
+    elif current_user.is_authenticated or request.endpoint in sensitive_endpoints:
         response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate, private'
         response.headers['Pragma'] = 'no-cache'
         response.headers['Expires'] = '0'
