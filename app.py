@@ -1737,6 +1737,8 @@ def reset_password(token):
         db.session.commit()
 
         flash('Your password has been reset successfully! You can now login.', 'success')
+        if user.role == 'admin':
+            return redirect(url_for('admin_login'))
         return redirect(url_for('customer_login'))
 
     return render_template('reset-password.html', token=token)

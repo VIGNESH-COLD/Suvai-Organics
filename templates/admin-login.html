@@ -48,9 +48,22 @@
       </div>
 
       <div>
-        <label for="admin-password" class="block text-sm font-semibold text-dark mb-1.5">Password</label>
-        <input type="password" id="admin-password" name="password" required autocomplete="current-password"
-          class="w-full min-h-[44px] px-4 py-2.5 border border-gray-300 rounded-lg text-dark bg-white">
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="admin-password" class="block text-sm font-semibold text-dark">Password</label>
+          <a href="{{ url_for('forgot_password') }}"
+            class="inline-flex items-center min-h-[44px] text-xs font-medium text-primary hover:text-primary-dark hover:underline">
+            Forgot password?
+          </a>
+        </div>
+        <div class="relative">
+          <input type="password" id="admin-password" name="password" required autocomplete="current-password"
+            class="w-full min-h-[44px] px-4 py-2.5 pr-12 border border-gray-300 rounded-lg text-dark bg-white">
+          <button type="button" id="toggle-admin-password"
+            aria-label="Show password" aria-pressed="false"
+            class="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-primary rounded-lg hover:bg-secondary/30">
+            <i class="fas fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
 
       <button type="submit"
@@ -66,6 +79,24 @@
       </a>
     </div>
   </main>
+  <script>
+    (function () {
+      const btn = document.getElementById('toggle-admin-password');
+      const input = document.getElementById('admin-password');
+      if (!btn || !input) return;
+      btn.addEventListener('click', function () {
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        btn.setAttribute('aria-pressed', String(!showing));
+        btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        const icon = btn.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-eye', showing);
+          icon.classList.toggle('fa-eye-slash', !showing);
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>
