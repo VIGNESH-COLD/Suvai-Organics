@@ -32,7 +32,7 @@
                 </a>
 
                 <!-- Desktop Navigation (5 primary links; brand links Home) -->
-                <nav aria-label="Primary navigation" class="hidden md:flex items-center space-x-6 lg:space-x-8">
+                <nav aria-label="Primary navigation" class="hidden lg:flex items-center space-x-6 xl:space-x-8">
                     <a href="{{ url_for('products') }}"
                         {% if request.endpoint in ('products', 'product_detail') %}aria-current="page"{% endif %}
                         class="nav-link font-medium transition {{ 'text-primary font-semibold' if request.endpoint in ('products', 'product_detail') else 'text-dark hover:text-primary' }}">
@@ -75,34 +75,34 @@
 
                     {% if current_user.is_authenticated %}
                     <a href="{{ url_for('profile') }}"
-                        class="hidden md:inline-flex items-center min-h-[44px] px-3 rounded-lg text-primary font-medium hover:bg-secondary/30 transition">
+                        class="hidden lg:inline-flex items-center min-h-[44px] px-3 rounded-lg text-primary font-medium hover:bg-secondary/30 transition">
                         Hi, {{ current_user.username }}
                     </a>
                     <a href="{{ url_for('customer_logout') }}"
-                        class="hidden md:inline-flex items-center min-h-[44px] bg-red-700 text-white px-4 py-2 rounded-full hover:bg-red-800 transition text-sm font-medium">
+                        class="hidden lg:inline-flex items-center min-h-[44px] bg-red-700 text-white px-4 py-2 rounded-full hover:bg-red-800 transition text-sm font-medium">
                         Logout
                     </a>
                     {% else %}
                     <a href="{{ url_for('customer_login') }}"
-                        class="hidden md:inline-flex items-center min-h-[44px] px-3 rounded-lg text-dark hover:text-primary font-medium transition">
+                        class="hidden lg:inline-flex items-center min-h-[44px] px-3 rounded-lg text-dark hover:text-primary font-medium transition">
                         Login
                     </a>
                     <a href="{{ url_for('register_main') }}"
-                        class="hidden md:inline-flex items-center min-h-[44px] bg-primary text-white px-5 py-2 rounded-full hover:bg-primary-dark transition text-sm font-medium">
+                        class="hidden lg:inline-flex items-center min-h-[44px] bg-primary text-white px-5 py-2 rounded-full hover:bg-primary-dark transition text-sm font-medium">
                         Register
                     </a>
                     {% endif %}
 
                     <button type="button" id="mobile-menu-button"
                         aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"
-                        class="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg text-dark hover:text-primary hover:bg-secondary/40 transition">
+                        class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg text-dark hover:text-primary hover:bg-secondary/40 transition">
                         <i class="fas fa-bars text-xl" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Mobile Navigation -->
-            <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-[#dce3d5] py-4" aria-label="Mobile navigation">
+            <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-[#dce3d5] py-4" aria-label="Mobile navigation">
                 <nav class="space-y-1">
                     <a href="{{ url_for('home') }}"
                         class="flex items-center min-h-[44px] px-3 rounded-lg font-medium {{ 'bg-secondary/50 text-primary-dark font-semibold' if request.endpoint == 'home' else 'text-dark hover:bg-light' }}">
